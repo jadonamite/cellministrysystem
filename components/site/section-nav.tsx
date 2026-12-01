@@ -26,6 +26,16 @@ export function HeroNav() {
   const bar = useRef<HTMLElement>(null);
   const [docked, setDocked] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  // the docked bar steps aside once the footer has risen into view
+  const [footerIn, setFooterIn] = useState(false);
+
+  useEffect(() => {
+    const f = document.querySelector(".site-footer");
+    if (!f) return;
+    const io = new IntersectionObserver(([e]) => setFooterIn(e.isIntersecting), { rootMargin: "0px 0px -40% 0px" });
+    io.observe(f);
+    return () => io.disconnect();
+  }, []);
   // false during SSR, true in the browser: the portal target only exists client-side
   const mounted = useSyncExternalStore(noop, () => true, () => false);
 
@@ -72,7 +82,7 @@ export function HeroNav() {
         createPortal(
           // portalled: the hero isolates its stacking context, which would trap this under later sections
           <AnimatePresence>
-            {docked && (
+            {docked && !footerIn && (
               <motion.nav
                 aria-label="Sections"
                 initial={{ opacity: 0, y: 32 }}

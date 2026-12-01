@@ -12,6 +12,7 @@ import {
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 import stage from "@/public/images/zoneg/live/hero-stage.jpg";
 import { HeroNav } from "./section-nav";
+import { FitWord } from "./front/FitWord";
 
 const ARRIVE = [0.22, 1, 0.36, 1] as const;
 const WORDS = ["Giving", "your", "life", "a"];
@@ -21,10 +22,11 @@ const CROP = "object-cover object-[50%_48%]";
  * Immersive multi-plane hero:
  * Far plane: the lit auditorium stage, drifting with mouse and scroll.
  * Atmosphere: deep dark obsidian vignette with radial stage glow.
+ * Name: ZONE G in outline, edge to edge, on top of the photo.
  * Typography: bold display statement floating in 3D depth.
  * Bottom transition: seamless gradient flowing dark into the light sections below.
  */
-export function Hero() {
+export function Hero({ opened = true }: { opened?: boolean }) {
   const reduce = useReducedMotionSafe();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -80,36 +82,42 @@ export function Hero() {
         className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_110%_80%_at_50%_35%,rgb(7_10_18/0.45)_0%,rgb(7_10_18/0.82)_75%),linear-gradient(180deg,rgb(7_10_18/0.75)_0%,rgb(7_10_18/0.25)_40%,rgb(7_10_18/0.65)_85%,var(--color-cream)_100%)]"
       />
 
-      {/* Floating middle plane: commanding headline */}
+      {/* The zone's name in outline, edge to edge, over the photo */}
+      <motion.div
+        style={reduce ? undefined : { y: wordsY, opacity: wordsFade }}
+        className="pt-[max(13svh,calc(env(safe-area-inset-top)+72px))]"
+      >
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={opened ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.9, ease: ARRIVE }}
+        >
+          <FitWord className="hero-stroke" text="Zone G" />
+        </motion.div>
+      </motion.div>
+
+      {/* Headline: bottom left, in the display face, just above the bar */}
       <motion.div
         style={reduce ? undefined : { y: wordsY, x: wordsX, opacity: wordsFade }}
-        className="px-4 pt-[max(14svh,calc(env(safe-area-inset-top)+72px))] text-center sm:px-10 sm:pt-[12svh]"
+        className="mt-auto px-4 sm:px-10"
       >
-        <h1 className="display mx-auto max-w-[15ch] text-[clamp(3.25rem,9vw,8rem)] leading-[0.92] text-white [text-shadow:0_4px_36px_rgb(0_0_0/0.7)]">
-          {WORDS.map((w, i) => (
+        <h1 className="hero-q">
+          {WORDS.concat("meaning.").map((w, i) => (
             <motion.span
               key={w}
               initial={reduce ? false : { opacity: 0, y: "0.35em", filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              animate={opened ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
               transition={{ duration: 0.7, delay: 0.1 + i * 0.08, ease: ARRIVE }}
-              className="inline-block"
+              className={w === "meaning." ? "inline-block text-[var(--z-gold)]" : "inline-block"}
             >
               {w}&nbsp;
             </motion.span>
           ))}
-          <motion.span
-            initial={reduce ? false : { opacity: 0, y: "0.35em", filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, delay: 0.45, ease: ARRIVE }}
-            className="serif-highlight inline-block text-[1.06em] text-white/95 drop-shadow-[0_0_25px_rgb(255_255_255/0.25)]"
-          >
-            meaning.
-          </motion.span>
         </h1>
       </motion.div>
 
       {/* Navigation bar docked at bottom of hero */}
-      <div className="relative mt-auto">
+      <div className="relative">
         <HeroNav />
       </div>
     </header>

@@ -1,3 +1,5 @@
+import { PillLink } from "@/components/ui/kit/PillButton";
+import { GoldDot } from "./front/GoldDot";
 import Image from "next/image";
 import { INSTAGRAM_URL, LIVE_EVENT } from "@/lib/site-content";
 import { FlyerButton } from "./flyer-button";
@@ -20,7 +22,7 @@ export function LiveEvent() {
           </FlyerButton>
 
           <div className="flex flex-col justify-center gap-6 p-6 sm:p-10">
-            <span className="inline-flex self-start rounded-full bg-ink px-4 py-1.5 text-[0.875rem] font-semibold text-white">
+            <span className="inline-flex self-start rounded-full bg-[var(--z-magenta)] px-4 py-1.5 text-[0.875rem] font-semibold text-white">
               Coming up
             </span>
             <div>
@@ -46,14 +48,7 @@ export function LiveEvent() {
                 <dd className="mt-1">{e.date}</dd>
               </div>
             </dl>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center self-start rounded-full bg-ink px-6 text-[0.9375rem] font-semibold text-white transition-opacity duration-150 hover:bg-black"
-            >
-              Follow for updates
-            </a>
+            <PillLink href={INSTAGRAM_URL} target="_blank" rel="noreferrer" mark={<GoldDot />} className="self-start">Follow for updates</PillLink>
           </div>
         </div>
       </div>

@@ -1,53 +1,45 @@
-import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { Wordmark } from "./cell-mark";
+import { CookieIcon, ScrollIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr";
+import { PillLink } from "@/components/ui/kit/PillButton";
+import { FitWord } from "./front/FitWord";
+import { GoldDot } from "./front/GoldDot";
+import { VENUE } from "@/lib/site-content";
+import "./front/footer.css";
 
 const LINKS = [
-  { href: "/terms", label: "Terms" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/cookies", label: "Cookies" },
-  { href: "/login", label: "Sign in" },
+  { href: "/terms", label: "Terms and conditions", Icon: ScrollIcon },
+  { href: "/privacy", label: "Privacy policy", Icon: ShieldCheckIcon },
+  { href: "/cookies", label: "Cookie policy", Icon: CookieIcon },
 ];
 
-/** `onWhite` pins light colours for the landing page, which always ends on cream. */
-export function SiteFooter({ onWhite }: { onWhite?: boolean }) {
+// The landing page closes on an invitation and the zone's name edge to edge; other pages get the legal row only.
+export function SiteFooter({ landing = false }: { landing?: boolean }) {
   return (
-    <footer
-      className={cn(
-        "px-4 pt-8 pb-[max(112px,calc(env(safe-area-inset-bottom)+96px))] sm:px-10",
-        onWhite && "bg-cream text-ink",
+    <footer className="site-footer" data-landing={landing}>
+      {landing && (
+        <div className="footer-close">
+          <p className="footer-question">Come worship with us this Sunday.</p>
+          <div className="footer-actions">
+            <PillLink href={VENUE.mapsUrl} target="_blank" rel="noreferrer" mark={<GoldDot />}>Get directions</PillLink>
+            <a className="footer-signin" href="/login">Cell leaders: sign in</a>
+          </div>
+        </div>
       )}
-    >
-      <div
-        className={cn(
-          "flex flex-col gap-6 border-t pt-8 sm:flex-row sm:items-center sm:justify-between",
-          onWhite ? "border-ink/12" : "border-border",
-        )}
-      >
-        <Link href="/" aria-label="BLWZONEG home" className="inline-flex min-h-11 items-center self-start">
-          <Wordmark />
-        </Link>
-        <nav aria-label="Legal and account">
-          <ul className="flex flex-wrap gap-x-2 gap-y-1">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className={cn(
-                    "inline-flex min-h-11 items-center rounded-full px-3 text-[0.9375rem] transition-colors duration-150",
-                    onWhite ? "text-ink/75 hover:text-ink" : "text-label-2 hover:text-foreground",
-                  )}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <div className="footer-row">
+        <p className="footer-legal">BLW Campus Ministry, Zone G, FUTA Akure</p>
+        <nav aria-label="Legal">
+          {LINKS.map(({ href, label, Icon }) => (
+            <a key={href} href={href} aria-label={label} title={label} className="footer-icon">
+              <Icon weight="fill" size={20} aria-hidden="true" />
+            </a>
+          ))}
         </nav>
       </div>
-      <p className={cn("mt-4 text-[0.8125rem]", onWhite ? "text-ink/65" : "text-label-3")}>
-        © {new Date().getFullYear()} BLWZONEG
-      </p>
+      {landing && (
+        <div className="footer-mark" aria-hidden="true">
+          <FitWord className="footer-word" text="Zone G" gutter={0} phoneGutter={0} />
+          <svg className="footer-dot" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" /></svg>
+        </div>
+      )}
     </footer>
   );
 }

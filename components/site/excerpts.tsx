@@ -1,6 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { PillLink } from "@/components/ui/kit/PillButton";
+import { GoldDot } from "./front/GoldDot";
 import Image from "next/image";
 import { EXCERPTS, INSTAGRAM_URL, type ExcerptSet } from "@/lib/site-content";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
@@ -10,31 +13,63 @@ import { FlyerButton } from "./flyer-button";
 const SLIDE = { width: 1480, height: 1600 };
 
 /**
- * The media team's designed slides from each service: recaps and excerpts,
- * one swipeable row per set, in the order they were posted.
+ * The media team's designed slides from each service. Each set is a full-screen
+ * panel that swings in and lands on the one before it; the last panel points to
+ * Instagram for new sets.
  */
 export function Excerpts() {
+  const reduce = useReducedMotionSafe();
+  const panels = [
+    ...EXCERPTS.map((set) => ({ key: set.title, tone: "paper" as const, body: <Row set={set} /> })),
+    {
+      key: "more",
+      tone: "midnight" as const,
+      body: (
+        <div className="flex flex-col items-start gap-6 px-4 sm:px-10">
+          <p className="display max-w-[14ch] text-[clamp(2.25rem,5.5vw,4.5rem)] text-[var(--z-cream)]">
+            New sets after every service
+          </p>
+          <PillLink href={INSTAGRAM_URL} target="_blank" rel="noreferrer" mark={<GoldDot />}>
+            Follow @globalzoneg
+          </PillLink>
+        </div>
+      ),
+    },
+  ];
   return (
-    <section id="excerpts" className="scroll-mt-4 bg-white py-24 text-ink sm:py-32">
+    <section id="excerpts" className="scroll-mt-4 pt-24 text-ink sm:pt-32">
       <div className="px-4 sm:px-10">
         <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-ink/70 uppercase">From the service</p>
         <h2 className="display mt-4 max-w-[16ch] text-[clamp(2.75rem,6.5vw,5.25rem)]">
           Recaps and <span className="serif-highlight text-ink">excerpts</span>
         </h2>
       </div>
-      <div className="mt-14 space-y-16 sm:mt-20 sm:space-y-20">
-        {EXCERPTS.map((set) => (
-          <Row key={set.title} set={set} />
+      <div className="swing-stack mt-12">
+        {panels.map((p, i) => (
+          <SwingPanel key={p.key} index={i} tone={p.tone} still={reduce}>
+            {p.body}
+          </SwingPanel>
         ))}
       </div>
-      <p className="mt-14 px-4 text-[1rem] text-ink/75 sm:px-10">
-        New sets go up after each service on{" "}
-        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="font-semibold text-ink underline underline-offset-4 hover:opacity-80">
-          @globalzoneg
-        </a>
-        .
-      </p>
     </section>
+  );
+}
+
+// One full-screen panel: it tilts in from the lower right as it arrives, then holds while the next lands on it.
+function SwingPanel({ index, tone, still, children }: { index: number; tone: "paper" | "midnight"; still: boolean; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
+  const rotate = useTransform(scrollYProgress, [0, 1], [index === 0 ? 0 : 9, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [index === 0 ? 0 : 80, 0]);
+  return (
+    <div ref={ref} className="swing-slot">
+      <motion.div
+        style={still ? undefined : { rotate, y }}
+        className={`swing-panel swing-${tone}`}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 

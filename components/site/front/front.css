@@ -1,0 +1,81 @@
+/* Public site. Three brand colours: stage blue for actions, gold for the chip and key numbers,
+   magenta for small markers only. Midnight frames the hero and footer, cream carries the reading. */
+.site-root {
+  --z-midnight: #070b24; --z-deep: #04061a; --z-cream: #f6ebde; --z-paper: #fbf6ef;
+  --z-blue: #1e40d8; --z-gold: #e9b949; --z-magenta: #c2187a;
+  --z-ink: #0b1030; --z-muted: rgb(11 16 48 / 0.62); --z-hair: rgb(11 16 48 / 0.14);
+  --font-ui: var(--font-public-sans), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-show: var(--font-archivo), "Arial Black", sans-serif;
+  --gutter: 2rem;
+  --color-cream: var(--z-cream);
+
+  --pill-bg: var(--z-ink); --pill-fg: var(--z-cream);
+  --pill-accent: var(--z-blue); --pill-accent-fg: #ffffff;
+  --pill-chip-bg: var(--z-gold); --pill-chip-fg: var(--z-ink);
+  --pill-glow: rgb(30 64 216 / 0.45); --pill-line: rgb(11 16 48 / 0.16);
+  --pill-font: var(--font-ui);
+
+  background: var(--z-cream); color: var(--z-ink);
+}
+.site-root .bg-cream { background: var(--z-cream); }
+.site-root .bg-white { background: var(--z-paper); }
+/* Cream pills over the dark hero. */
+.site-root header { --pill-bg: var(--z-cream); --pill-fg: var(--z-ink); }
+
+/* Section headings and copy below the hero use the display face; the hero keeps its own type. */
+.site-root section { font-family: var(--font-ui); }
+.site-root section .display {
+  font-family: var(--font-show); font-weight: 900; font-variation-settings: "wdth" 108;
+  line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase;
+}
+.site-root section .serif-highlight { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; color: var(--z-blue) !important; }
+.site-root .card-3d { box-shadow: none; border: 1px solid var(--z-hair); background: var(--z-paper); }
+.site-root .card-3d-hover:hover { transform: none; box-shadow: none; }
+.site-root .flyer-3d { box-shadow: 0 24px 48px -28px rgb(4 6 26 / 0.45); }
+
+/* ZONE G in outline, edge to edge, on the hero photo. */
+.hero-stroke span { display: inline-block; }
+.hero-stroke {
+  margin: 0; text-align: center; white-space: nowrap;
+  font-family: var(--font-show); font-weight: 900; font-variation-settings: "wdth" 125;
+  line-height: 0.8; letter-spacing: -0.02em; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 1.5px rgb(246 235 222 / 0.85);
+}
+@media (max-width: 600px) { .hero-stroke { -webkit-text-stroke-width: 1px; } }
+/* The headline: bottom left, heavy and uppercase. */
+.hero-q {
+  margin: 0; max-width: 11ch; text-align: left; color: #fff;
+  font-family: var(--font-show); font-weight: 900; font-variation-settings: "wdth" 108;
+  font-size: clamp(2.25rem, 5.2vw, 5rem); line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase;
+  text-shadow: 0 4px 36px rgb(0 0 0 / 0.6);
+}
+
+/* Footer takeover: the gallery holds still and the footer rises over it. */
+.takeover-under { position: sticky; top: var(--hold-top, 0px); z-index: 0; }
+.takeover-over { position: relative; z-index: 1; }
+
+/* Opening. */
+.preloader { position: fixed; inset: 0; z-index: 60; }
+.preloader svg { display: block; }
+.pl-ground { fill: var(--z-deep); }
+.pl-ring { stroke: var(--z-gold); stroke-width: 3; }
+.pl-word { fill: var(--z-cream); font-family: var(--font-show); font-weight: 900; font-variation-settings: "wdth" 120; font-size: 1.75rem; letter-spacing: 0.02em; }
+
+@media (max-width: 600px) { .site-root { --gutter: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .takeover-under { position: static; } }
+
+/* Swing-stack panels: each panel sticks to the top and the next swings in over it. */
+.swing-stack { overflow-x: clip; }
+.swing-slot { position: sticky; top: 0; height: 100svh; padding: 0.75rem; }
+.swing-panel {
+  height: 100%; display: flex; flex-direction: column; justify-content: center;
+  border-radius: 28px; transform-origin: 0% 100%; overflow: hidden;
+  box-shadow: 0 -20px 50px -24px rgb(4 6 26 / 0.35);
+}
+.swing-paper { background: var(--z-paper); border: 1px solid var(--z-hair); }
+.swing-midnight { background: var(--z-midnight); color: var(--z-cream); --pill-bg: var(--z-cream); --pill-fg: var(--z-ink); }
+@media (prefers-reduced-motion: reduce) { .swing-slot { position: static; height: auto; min-height: 70svh; } }
+
+/* Background shift: sections let the page colour show, and the colour follows the section in view. */
+.site-root { transition: background-color 700ms cubic-bezier(.2, .8, .2, 1); background-color: var(--page-bg, var(--z-cream)); }
+.site-root #join-us, .site-root #excerpts, .site-root #listen-in, .site-root #live-event, .site-root #gallery { background: transparent; }

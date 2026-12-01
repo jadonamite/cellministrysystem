@@ -1,5 +1,7 @@
 "use client";
 
+import { PillLink } from "@/components/ui/kit/PillButton";
+import { GoldDot } from "./front/GoldDot";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
@@ -85,14 +87,7 @@ export function JoinUs() {
         <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-ink/70 uppercase">The venue</p>
         <p className="display mt-3 text-[2.5rem]">{VENUE.name}</p>
         <p className="mt-3 text-[1rem] leading-[1.45] text-ink/75">{VENUE.address}</p>
-        <a
-          href={VENUE.mapsUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-6 inline-flex min-h-11 items-center self-start rounded-full bg-ink px-5 text-[0.9375rem] font-semibold text-white shadow-md transition-all duration-150 hover:bg-black hover:scale-105 active:scale-95"
-        >
-          Get directions
-        </a>
+        <PillLink href={VENUE.mapsUrl} target="_blank" rel="noreferrer" mark={<GoldDot />} className="mt-6 self-start">Get directions</PillLink>
       </li>
     </>
   );
@@ -119,7 +114,7 @@ export function JoinUs() {
           {items}
         </motion.ul>
         <div aria-hidden className="absolute inset-x-4 bottom-[max(100px,calc(env(safe-area-inset-bottom)+92px))] h-[3px] overflow-hidden rounded-full bg-ink/10 sm:inset-x-10">
-          <motion.div style={{ scaleX: progress }} className="h-full origin-left rounded-full bg-ink" />
+          <motion.div style={{ scaleX: progress }} className="h-full origin-left rounded-full bg-[var(--z-gold)]" />
         </div>
       </div>
     </section>

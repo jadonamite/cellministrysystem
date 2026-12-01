@@ -1,5 +1,7 @@
 "use client";
 
+import { PillLink } from "@/components/ui/kit/PillButton";
+import { GoldDot } from "./front/GoldDot";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -114,14 +116,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3 px-4">
         <PageButton label="Previous photo" onClick={() => page(-1)} flip />
         <PageButton label="Next photo" onClick={() => page(1)} />
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-[0.9375rem] font-semibold text-white transition-opacity duration-150 hover:bg-black"
-        >
-          More on @globalzoneg
-        </a>
+        <PillLink href={INSTAGRAM_URL} target="_blank" rel="noreferrer" mark={<GoldDot />}>More on @globalzoneg</PillLink>
       </div>
     </section>
   );

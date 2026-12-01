@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/site/hero";
+import { FrontPage } from "@/components/site/front/FrontPage";
+import { Takeover } from "@/components/site/front/Takeover";
 import { JoinUs } from "@/components/site/join-us";
 import { Excerpts } from "@/components/site/excerpts";
 import { ListenIn } from "@/components/site/listen-in";
@@ -16,18 +17,17 @@ export const metadata: Metadata = {
 // re-rendered hourly, so the gallery picks up new uploads and its next rotation
 export const revalidate = 3600;
 
-// the photo hero, then light sections down to a cream footer
+// opening and photo hero, the cream sections, then the footer rising over the gallery
 export default async function LandingPage() {
   const photos = await galleryNow();
   return (
-    <div className="bg-cream">
-      <Hero />
+    <>
+      <FrontPage />
       <JoinUs />
       <Excerpts />
       <ListenIn />
       <LiveEvent />
-      <Gallery photos={photos} />
-      <SiteFooter onWhite />
-    </div>
+      <Takeover under={<Gallery photos={photos} />} over={<SiteFooter landing />} />
+    </>
   );
 }

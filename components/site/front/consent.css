@@ -1,0 +1,19 @@
+/* Cookie notice: a small midnight panel, bottom right, button from the pill kit. */
+.consent {
+  position: fixed; z-index: 50;
+  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  max-width: 22rem; margin-left: 1rem;
+  display: grid; gap: 0.75rem; padding: 1rem;
+  background: rgb(7 11 36 / 0.92); color: #f6ebde;
+  border: 1px solid rgb(255 255 255 / 0.12); border-radius: 18px;
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  font-size: 0.875rem; line-height: 1.45;
+  --pill-bg: #f6ebde; --pill-fg: #0b1030; --pill-accent: #e9b949; --pill-accent-fg: #0b1030; --pill-glow: rgb(233 185 73 / 0.35);
+}
+.consent p { margin: 0; color: rgb(246 235 222 / 0.82); }
+.consent a { color: #f6ebde; text-underline-offset: 3px; }
+.consent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+@media (max-width: 480px) {
+  .consent { right: max(0.75rem, env(safe-area-inset-right)); left: max(0.75rem, env(safe-area-inset-left)); max-width: none; margin-left: 0; padding: 0.75rem; }
+}
