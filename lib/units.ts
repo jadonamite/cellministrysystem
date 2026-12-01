@@ -19,6 +19,7 @@ export function toApiGroup(unit: Unit, levels: Map<string, Level>): ApiGroup {
     level: level?.name ?? "Unit",
     levelRank: level?.rank ?? 999,
     parentId: unit.parentId,
+    kind: unit.kind ?? "cell",
     createdAt: unit.createdAt,
     promotedAt: unit.promotedAt,
   };

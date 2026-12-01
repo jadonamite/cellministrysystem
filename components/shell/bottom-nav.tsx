@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { activeHref, navFor } from "./nav-items";
+import { activeHref, navFor, type NavUnit } from "./nav-items";
 
 // Phones: the tab bar sits on the frame below the paper panel. Current tab is a cream pill.
-export function BottomNav({ role }: { role?: string }) {
+export function BottomNav({ role, unit }: { role?: string; unit?: NavUnit }) {
   const pathname = usePathname();
-  const items = navFor(role);
+  const items = navFor(role, unit);
   const current = activeHref(pathname, items);
   return (
     <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 bg-sidebar text-sidebar-foreground md:hidden">

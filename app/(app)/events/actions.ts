@@ -1,14 +1,14 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { EVENTS } from "@/lib/events";
+import { loadEvents } from "@/lib/live-data";
 import { outreachWired, isObjectId, outreachFetch } from "@/lib/outreach-api";
 
 export async function setActiveEvent(formData: FormData) {
   const id = formData.get("id");
-  if (typeof id !== "string" || !EVENTS.some((e) => e.id === id)) return;
+  if (typeof id !== "string" || !(await loadEvents()).some((e) => e.id === id)) return;
   const store = await cookies();
   store.set("active_event", id, { path: "/", maxAge: 60 * 60 * 24 * 90 });
   revalidatePath("/", "layout");
@@ -79,6 +79,7 @@ export async function saveEvent(input: EventFormInput): Promise<SaveEventResult>
     }
   }
 
+  revalidateTag("outreach-events", "max");
   revalidatePath("/events");
   revalidatePath("/", "layout");
   return { ok: true };

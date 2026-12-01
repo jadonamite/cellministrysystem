@@ -3,6 +3,10 @@ import { PageHeader } from "@/components/shell/page-header";
 import { ThemeSettings } from "@/components/settings/theme-settings";
 import { CallerManager } from "@/components/settings/caller-manager";
 import { AdminCodeForm } from "@/components/settings/admin-code-form";
+import { LevelsEditor } from "@/components/settings/levels-editor";
+import { getLevels, getUnits } from "@/lib/groups";
+import { currentTenantId } from "@/lib/tenant";
+import { ordered } from "@/lib/levels";
 import { callerRoster } from "@/lib/callers";
 import { getGroups, ancestryMap } from "@/lib/groups";
 import { DEFAULT_INVITE } from "@/lib/contact-links";
@@ -33,9 +37,13 @@ export default async function SettingsPage() {
     })
     .sort((a, b) => a.team.localeCompare(b.team) || a.name.localeCompare(b.name));
 
+  const tenantId = await currentTenantId();
+  const [levels, units] = tenantId ? await Promise.all([getLevels(tenantId), getUnits(tenantId)]) : [[], []];
+  const levelRows = ordered(levels).map((l) => ({ ...l, used: units.filter((u) => u.levelId === l.id).length }));
+
   return (
     <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
-      <PageHeader title="Settings" subtitle="Call center preferences" />
+      <PageHeader title="Settings" subtitle="Structure, sign-in and messages" />
 
       <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
         <div>
@@ -69,6 +77,8 @@ export default async function SettingsPage() {
           )}
         </form>
       </div>
+
+      {session?.role === "admin" && levelRows.length > 0 && <LevelsEditor levels={levelRows} />}
 
       <AdminCodeForm />
 

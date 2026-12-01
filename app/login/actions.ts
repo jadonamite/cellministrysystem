@@ -10,7 +10,11 @@ import {
   cookieOptions,
   signAdminSession,
   signCallerSession,
+  signLeaderSession,
 } from "@/lib/auth";
+import { verifyLeader } from "@/lib/leaders";
+import { getGroups } from "@/lib/groups";
+import { currentTenantId, TENANT_COOKIE } from "@/lib/tenant";
 
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -73,6 +77,7 @@ export async function callerLogin(_prev: LoginResult, formData: FormData): Promi
   const callerId = String(formData.get("callerId") ?? "");
   const pin = String(formData.get("pin") ?? "");
   if (!callerId) return { error: "Pick your name." };
+  if (callerId.startsWith("leader:")) return leaderLogin(callerId.slice(7), pin);
   if (!/^\d{4}$/.test(pin)) return { error: "Enter your 4-digit PIN." };
 
   let id = callerId;
@@ -127,6 +132,26 @@ export async function callerLogin(_prev: LoginResult, formData: FormData): Promi
   }
 
   redirect("/contacts");
+}
+
+/** A leader bound to a unit: they land on their unit's page and manage everything under it. */
+async function leaderLogin(id: string, secret: string): Promise<LoginResult> {
+  if (!secret) return { error: "Enter your PIN or password." };
+  const tenantId = await currentTenantId();
+  if (!tenantId) return { error: "This zone isn't set up yet." };
+  const row = await verifyLeader(tenantId, id, secret);
+  if (!row) return { error: /^\d{4}$/.test(secret) ? "Wrong PIN." : "Wrong password." };
+  const unit = (await getGroups(tenantId)).find((g) => g._id === row.unitId);
+  if (!unit) return { error: "Your unit was removed. Ask the leader above you." };
+
+  const store = await cookies();
+  store.set(
+    SESSION_COOKIE,
+    await signLeaderSession({ tenantId, unitId: unit._id, personId: row._id, name: row.name, unitName: unit.name, credential: row.credential }),
+    cookieOptions()
+  );
+  store.set(TENANT_COOKIE, tenantId, { path: "/", maxAge: YEAR, sameSite: "lax" });
+  redirect(`/teams/${unit._id}`);
 }
 
 /** Sign out — clear the session and any per-device caller identity. */

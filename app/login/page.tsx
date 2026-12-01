@@ -6,6 +6,8 @@ import photo from "@/public/images/zoneg/live/worship-eyes-closed.jpg";
 import { LoginForm } from "./login-form";
 import { getSession } from "@/lib/auth";
 import { callerRoster } from "@/lib/callers";
+import { listLeaders } from "@/lib/leaders";
+import { currentTenantId } from "@/lib/tenant";
 
 export const metadata = { title: "Sign in · Cell Ministry" };
 
@@ -16,8 +18,15 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const session = await getSession();
   if (session?.role === "admin") redirect("/dashboard");
   if (session?.role === "caller") redirect("/contacts");
+  if (session?.role === "leader") redirect(`/teams/${session.unitId}`);
 
-  const roster = await callerRoster();
+  const tenantId = await currentTenantId();
+  const [callers, leaders] = await Promise.all([callerRoster(), tenantId ? listLeaders(tenantId) : []]);
+  // Leaders bound to a unit sign in here; callers from the outreach roster keep working beside them.
+  const roster = [
+    ...leaders.map((l) => ({ id: `leader:${l._id}`, name: l.name, credential: l.credential })),
+    ...callers.map(({ id, name }) => ({ id, name, credential: "pin" as const })),
+  ];
 
   return (
     <div className="app-frame flex min-h-svh flex-1 flex-col bg-frame md:items-center md:p-4">
@@ -39,7 +48,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               <h1 className="display text-[2.125rem]">Sign in</h1>
               <p className="text-[0.875rem] leading-normal text-label-2">You are on a course.</p>
             </div>
-            <LoginForm roster={roster.map(({ id, name }) => ({ id, name }))} preselect={as} />
+            <LoginForm roster={roster} preselect={as} />
           </main>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { Archivo, Geist_Mono, Public_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import "@/components/ui/kit/pill-button.css";
+import "@/components/ui/kit/select-menu.css";
 
 // Downloaded at build time and served from this site.
 const sans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"] });

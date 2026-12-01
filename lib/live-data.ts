@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { outreachWired } from "./outreach-api";
-import { getEvent } from "./events";
+import { NO_EVENT, pickEvent, type OutreachEvent } from "./events";
 import { dayIndexIn, planWindow, type PlanWindow } from "./data";
 import type { Contact, ContactOutcome } from "./types";
 
@@ -70,27 +70,32 @@ async function apiGet<T>(
   }
 }
 
-/**
- * The active event's real (persisted) id. The app's active event is still the
- * static config in lib/events.ts, so we bridge to the DB event by name. Shared
- * by the write path (saves target the right event) and the read path. Null when
- * not wired or no matching persisted event exists.
- */
-export async function resolveActiveEventId(): Promise<string | null> {
-  if (!outreachWired()) return null;
-  const store = await cookies();
-  const active = getEvent(store.get("active_event")?.value);
-  const events = await apiGet<{ id: string; name: string }[]>("/api/outreach/events", {
+/** Every event from e-register, oldest first, each with a status derived from its dates. */
+export async function loadEvents(): Promise<OutreachEvent[]> {
+  if (!outreachWired()) return [];
+  const events = await apiGet<OutreachEvent[]>("/api/outreach/events", {
     revalidate: 300,
     tags: ["outreach-events"],
   });
-  return events?.find((e) => e.name === active.name)?.id ?? null;
+  return Array.isArray(events) ? events.filter((e) => e && e.id && e.eventStart) : [];
 }
 
-/** The active event's campaign window (from the static event config). */
-export async function activePlanWindow(): Promise<PlanWindow> {
+/** The event the app is following: the admin's pick, else live, else next, else NO_EVENT. */
+export async function activeEvent(): Promise<OutreachEvent> {
   const store = await cookies();
-  return planWindow(getEvent(store.get("active_event")?.value));
+  const events = await loadEvents();
+  return events.length ? pickEvent(events, store.get("active_event")?.value) : NO_EVENT;
+}
+
+/** The active event's persisted id, or null when there is none. */
+export async function resolveActiveEventId(): Promise<string | null> {
+  const e = await activeEvent();
+  return e.id === NO_EVENT.id ? null : e.id;
+}
+
+/** The active event's campaign window. */
+export async function activePlanWindow(): Promise<PlanWindow> {
+  return planWindow(await activeEvent());
 }
 
 /** Map a persisted contact + its logs to the dashboard Contact shape. */

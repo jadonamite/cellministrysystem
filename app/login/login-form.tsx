@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { useBrowserValue } from "@/lib/use-browser-value";
 import { adminLogin, callerLogin, type LoginResult } from "./actions";
 
-type RosterCaller = { id: string; name: string };
+type RosterCaller = { id: string; name: string; credential: "pin" | "password" };
 
 const initial: LoginResult = {};
 const SAVED = "cm-last-leader";
@@ -107,6 +107,8 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
   const wanted = preselect ?? savedId;
   const known = !forgotten && wanted ? roster.find((c) => c.id === wanted) ?? null : null;
   const callerId = known?.id ?? picked;
+  const usesPassword = (known ?? roster.find((c) => c.id === callerId))?.credential === "password";
+  const ready = usesPassword ? pin.length >= 8 : pin.length === 4;
 
   useEffect(() => {
     if (known) pinRef.current?.querySelector("input")?.focus();
@@ -115,7 +117,7 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
   return (
     <Tabs value={tab} onValueChange={(v) => setTab(v as "caller" | "admin")} className="w-full gap-7">
       <TabsList className="grid h-12 w-full grid-cols-2">
-        <TabsTrigger value="caller">Cell leader</TabsTrigger>
+        <TabsTrigger value="caller">Leader</TabsTrigger>
         <TabsTrigger value="admin">Admin</TabsTrigger>
       </TabsList>
 
@@ -141,7 +143,7 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
             <legend className="mb-3 px-1 text-[0.75rem] text-label-2">Your name</legend>
             {roster.length === 0 && (
               <p className="rounded-2xl bg-muted px-4 py-3 text-[0.8125rem] leading-normal text-label-2">
-                No cell leaders are set up yet. An admin adds them in Settings.
+                No leaders are set up yet. The admin sets a leader on each unit in the Hierarchy Tree.
               </p>
             )}
             <div role="radiogroup" aria-label="Your name" className="flex max-h-40 flex-wrap gap-2 overflow-y-auto p-0.5">
@@ -153,7 +155,7 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
                     type="button"
                     role="radio"
                     aria-checked={on}
-                    onClick={() => setCallerId(c.id)}
+                    onClick={() => { setCallerId(c.id); setPin(""); }}
                     className={cn(
                       "min-h-11 cursor-pointer rounded-full border px-4 text-[0.875rem] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       on ? "border-foreground bg-primary text-primary-foreground" : "border-input bg-card text-foreground hover:border-label-3",
@@ -167,13 +169,26 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
           </fieldset>
           )}
 
-          <div className="grid gap-3" ref={pinRef}>
-            <p className="text-center text-[0.75rem] text-label-2">Your 4-digit PIN</p>
-            <PinInput value={pin} onChange={setPin} />
-          </div>
+          {usesPassword ? (
+            <label className="grid gap-3" ref={pinRef as React.Ref<HTMLLabelElement>}>
+              <span className="px-1 text-[0.75rem] text-label-2">Your password</span>
+              <input
+                type="password"
+                autoComplete="current-password"
+                value={pin}
+                onChange={(e) => setPin(e.target.value)}
+                className="h-12 w-full rounded-full border border-input bg-card px-5 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-label-3 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+              />
+            </label>
+          ) : (
+            <div className="grid gap-3" ref={pinRef}>
+              <p className="text-center text-[0.75rem] text-label-2">Your 4-digit PIN</p>
+              <PinInput value={pin} onChange={setPin} />
+            </div>
+          )}
 
           <ErrorLine text={callerState.error} />
-          <SubmitPill pending={callerPending} disabled={!callerId || pin.length !== 4}>Sign in</SubmitPill>
+          <SubmitPill pending={callerPending} disabled={!callerId || !ready}>Sign in</SubmitPill>
         </form>
       </TabsContent>
 

@@ -1,5 +1,4 @@
-import { cookies } from "next/headers";
-import { getEvent } from "./events";
+import { activeEvent } from "./live-data";
 import { currentTenantId } from "./tenant";
 import { HANDOFF_TTL, INVITE_TTL, firstName, sealLink } from "./links";
 import type { Contact } from "./types";
@@ -11,8 +10,7 @@ import type { Contact } from "./types";
  * Server-only.
  */
 export async function linkMinter() {
-  const store = await cookies();
-  const event = getEvent(store.get("active_event")?.value);
+  const event = await activeEvent();
   const tenantId = (await currentTenantId()) ?? undefined;
   const now = Date.now();
   const can = Boolean(process.env.CALLCENTER_SESSION_SECRET);

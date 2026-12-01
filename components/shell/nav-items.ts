@@ -17,11 +17,23 @@ const LEADER_NAV: NavItem[] = [
   { href: "/contacts/new", label: "Add soul", short: "Add soul", icon: "user-plus" },
 ];
 
-export function navFor(role: string | undefined): NavItem[] {
+export type NavUnit = { id: string; name: string } | null | undefined;
+
+// A unit leader manages their own branch: their unit's page first, then the structure under it.
+function unitNav(unit: { id: string; name: string }): NavItem[] {
+  return [
+    { href: `/teams/${unit.id}`, label: unit.name, short: unit.name.length > 10 ? "My unit" : unit.name, icon: "dashboard" },
+    { href: "/teams", label: "Hierarchy Tree", short: "Tree", icon: "teams" },
+  ];
+}
+
+export function navFor(role: string | undefined, unit?: NavUnit): NavItem[] {
+  if (role === "leader" && unit) return unitNav(unit);
   return role === "caller" ? LEADER_NAV : ADMIN_NAV;
 }
 
-export function homeFor(role: string | undefined): string {
+export function homeFor(role: string | undefined, unit?: NavUnit): string {
+  if (role === "leader" && unit) return `/teams/${unit.id}`;
   return role === "caller" ? "/contacts" : "/dashboard";
 }
 

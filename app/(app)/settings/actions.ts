@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { getSession } from "@/lib/auth";
 import { outreachWired, outreachFetch } from "@/lib/outreach-api";
+import { currentTenantId } from "@/lib/tenant";
+import { addLevel, removeLevel, renameLevel, setLevelOptional, type Result } from "@/lib/unit-actions";
 
 export interface AdminCodeResult {
   ok?: boolean;
@@ -66,4 +68,46 @@ export async function saveInviteTemplate(formData: FormData) {
   if (clean) store.set("invite_template", clean, { path: "/", maxAge: 60 * 60 * 24 * 365 });
   else store.delete("invite_template");
   revalidatePath("/", "layout");
+}
+
+/* ---------- levels (admin only) ---------- */
+
+async function adminTenant(): Promise<string | null> {
+  const session = await getSession();
+  if (session?.role !== "admin") return null;
+  return currentTenantId();
+}
+
+const NOT_ADMIN = { ok: false as const, error: "Only the admin can change the levels." };
+
+export async function renameLevelAction(id: string, name: string): Promise<Result> {
+  const t = await adminTenant();
+  if (!t) return NOT_ADMIN;
+  const r = await renameLevel(t, id, name);
+  if (r.ok) revalidatePath("/", "layout");
+  return r;
+}
+
+export async function setLevelOptionalAction(id: string, optional: boolean): Promise<Result> {
+  const t = await adminTenant();
+  if (!t) return NOT_ADMIN;
+  const r = await setLevelOptional(t, id, optional);
+  if (r.ok) revalidatePath("/settings");
+  return r;
+}
+
+export async function addLevelAction(name: string, aboveId: string | null): Promise<Result> {
+  const t = await adminTenant();
+  if (!t) return NOT_ADMIN;
+  const r = await addLevel(t, name, aboveId);
+  if (r.ok) revalidatePath("/", "layout");
+  return r;
+}
+
+export async function removeLevelAction(id: string): Promise<Result> {
+  const t = await adminTenant();
+  if (!t) return NOT_ADMIN;
+  const r = await removeLevel(t, id);
+  if (r.ok) revalidatePath("/", "layout");
+  return r;
 }

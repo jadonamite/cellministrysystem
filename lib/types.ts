@@ -39,10 +39,28 @@ export interface Unit {
   name: string;
   levelId: string;
   parentId: string | null;
+  /** a cell holds members; a department (choir, ushering...) holds people who also belong to a cell */
+  kind?: UnitKind;
   createdAt: string;
   /** stamped when this unit was promoted to its current level */
   promotedAt: string | null;
   /** hidden from pickers; its history stays valid */
+  archivedAt: string | null;
+}
+
+export type UnitKind = "cell" | "department";
+
+/** A sign-in bound to one unit: that leader manages everything beneath it. */
+export interface LeaderLogin {
+  _id: string;
+  tenantId: string;
+  unitId: string;
+  name: string;
+  phone: string;
+  /** scrypt hash, "salt:hash" in hex */
+  secret: string;
+  credential: "pin" | "password";
+  createdAt: string;
   archivedAt: string | null;
 }
 
@@ -55,6 +73,7 @@ export interface ApiGroup {
   /** the level's rank; 0 is the top of the tree */
   levelRank: number;
   parentId: string | null;
+  kind: UnitKind;
   createdAt: string;
   promotedAt?: string | null;
 }

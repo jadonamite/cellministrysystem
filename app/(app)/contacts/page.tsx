@@ -10,7 +10,7 @@ import { ContactRowActions } from "@/components/contacts/contact-row-actions";
 import { ContactCard } from "@/components/contacts/contact-card";
 import { CallerBar } from "@/components/caller/caller-bar";
 import { CallerGateProvider } from "@/components/caller/caller-gate";
-import { getEvent } from "@/lib/events";
+import { activeEvent as loadActiveEvent } from "@/lib/live-data";
 import { callerRoster } from "@/lib/callers";
 import { getSession } from "@/lib/auth";
 import {
@@ -46,7 +46,7 @@ export default async function ContactsPage({
   const sp = await searchParams;
   const store = await cookies();
   const activeEvent = store.get("active_event")?.value;
-  const eventName = getEvent(activeEvent).name;
+  const eventName = (await loadActiveEvent()).name;
   const callerName = store.get("caller_name")?.value ?? null;
   const callerSeniorId = store.get("caller_senior_id")?.value || null;
   const callerSeniorName = store.get("caller_senior_name")?.value || null;

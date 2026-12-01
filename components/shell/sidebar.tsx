@@ -10,7 +10,7 @@ import { activeHref, homeFor, isActive, navFor } from "./nav-items";
 import { logout } from "@/app/login/actions";
 
 interface Props {
-  identity?: { role: string; name?: string } | null;
+  identity?: { role: string; name?: string; unit?: { id: string; name: string } | null } | null;
   /** The event-progress card, streamed in via Suspense so it never blocks the shell. */
   progress?: React.ReactNode;
 }
@@ -18,12 +18,12 @@ interface Props {
 // The sidebar sits on the midnight frame, beside the paper panel. Current page is a cream pill.
 export function Sidebar({ identity, progress }: Props) {
   const pathname = usePathname();
-  const items = navFor(identity?.role);
+  const items = navFor(identity?.role, identity?.unit);
   const current = activeHref(pathname, items);
 
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-16 flex-col bg-sidebar text-sidebar-foreground md:flex lg:w-60">
-      <Link href={homeFor(identity?.role)} className="flex min-h-11 items-center gap-3 px-3 pt-6 pb-6 lg:px-5" aria-label="Cell Ministry home">
+      <Link href={homeFor(identity?.role, identity?.unit)} className="flex min-h-11 items-center gap-3 px-3 pt-6 pb-6 lg:px-5" aria-label="Cell Ministry home">
         <Image src={badge} alt="" width={36} height={36} className="size-9 shrink-0 rounded-full" />
         <span className="hidden lg:block">
           <span className="display block text-[0.9375rem] tracking-[0.02em]">Cell Ministry</span>
@@ -39,7 +39,7 @@ export function Sidebar({ identity, progress }: Props) {
 
       <div className="mt-auto flex flex-col gap-1 px-2 pb-4 lg:px-3">
         {progress && <div className="hidden pb-3 lg:block">{progress}</div>}
-        {identity?.role !== "caller" && (
+        {identity?.role === "admin" && (
           <NavLink href="/settings" label="Settings" icon="settings" active={isActive(pathname, "/settings")} />
         )}
 
@@ -57,7 +57,7 @@ export function Sidebar({ identity, progress }: Props) {
                 <span className="hidden min-w-0 lg:block">
                   <span className="block truncate text-[0.8125rem] font-semibold">{identity.name || "Admin"}</span>
                   <span className="block text-[0.75rem] text-sidebar-foreground/60">
-                    {identity.role === "admin" ? "Senior admin" : "Cell leader"}
+                    {identity.role === "admin" ? "Senior admin" : identity.unit ? `Leads ${identity.unit.name}` : "Cell leader"}
                   </span>
                 </span>
               </span>

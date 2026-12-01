@@ -15,8 +15,9 @@ import { StatusProvider } from "@/components/status/status-popup";
 // The midnight frame holds the sidebar and one rounded paper panel with the page in it.
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
+  const unit = session?.role === "leader" ? { id: session.unitId, name: session.unitName ?? "My unit" } : null;
   const identity = session
-    ? { role: session.role, name: session.role === "caller" ? session.name : undefined }
+    ? { role: session.role, name: session.role === "caller" || session.role === "leader" ? session.name : undefined, unit }
     : null;
 
   return (
@@ -26,19 +27,21 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <Sidebar
             identity={identity}
             progress={
-              <Suspense fallback={<SidebarProgressSkeleton />}>
-                <SidebarProgress />
-              </Suspense>
+              session.role === "leader" ? null : (
+                <Suspense fallback={<SidebarProgressSkeleton />}>
+                  <SidebarProgress />
+                </Suspense>
+              )
             }
           />
-          <BottomNav role={session.role} />
+          <BottomNav role={session.role} unit={unit} />
           <div className="flex min-h-14 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] text-sidebar-foreground md:hidden">
-            <Link href={homeFor(session.role)} className="flex min-h-11 items-center gap-3">
+            <Link href={homeFor(session.role, unit)} className="flex min-h-11 items-center gap-3">
               <Image src={badge} alt="" width={32} height={32} className="size-8 rounded-full" />
               <span className="display text-[0.875rem] tracking-[0.02em]">Cell Ministry</span>
             </Link>
             <div className="flex items-center gap-1">
-              {session.role !== "caller" && (
+              {session.role === "admin" && (
                 <Link href="/settings" aria-label="Settings" className="grid size-11 place-items-center rounded-full text-sidebar-foreground/72 hover:text-sidebar-foreground">
                   <Icon name="settings" className="size-5" />
                 </Link>

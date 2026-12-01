@@ -1,19 +1,18 @@
 import type { Level } from "./types";
 
 /**
- * The default chain seeded for a new tenant.
- *
- * These are *seed data*, not a schema. A zone that calls the fourth rung
- * something other than PCF, or has no Team tier at all, edits its own rows —
- * no code changes. Ranks are spaced so a level can be inserted between two
- * existing ones later without renumbering the whole chain.
+ * The default chain seeded for a new tenant, top-down. Seed data, not a schema: a client renames,
+ * adds or removes levels in Settings. Ranks are spaced so a level can be inserted between two
+ * without renumbering. Growth runs upwards: Cell, Senior Cell, PCU, PCF.
  */
 export const DEFAULT_LEVELS: Omit<Level, "id">[] = [
   { name: "Zone", rank: 0, optional: false },
   { name: "Group", rank: 10, optional: false },
   { name: "Chapter", rank: 20, optional: false },
+  { name: "Church", rank: 25, optional: true },
   { name: "PCF", rank: 30, optional: false },
   { name: "Team", rank: 40, optional: true },
+  { name: "PCU", rank: 45, optional: true },
   { name: "Senior Cell", rank: 50, optional: true },
   { name: "Cell", rank: 60, optional: false },
 ];
@@ -66,4 +65,12 @@ export function nextLevelUp(levels: Level[], levelId: string): Level | undefined
 export function credentialFor(levels: Level[], levelId: string): "pin" | "password" {
   const leaf = leafLevel(levels);
   return leaf && leaf.id === levelId ? "pin" : "password";
+}
+
+/**
+ * Levels a unit may create beneath itself: strictly lower in the chain. A cell sits at the bottom, so
+ * it creates nothing until it is promoted.
+ */
+export function creatableBelow(levels: Level[], rank: number): Level[] {
+  return ordered(levels).filter((l) => l.rank > rank);
 }

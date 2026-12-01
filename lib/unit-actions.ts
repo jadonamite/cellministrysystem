@@ -2,7 +2,8 @@ import { randomUUID } from "crypto";
 import { COLLECTIONS, dbWired, scoped } from "./db";
 import { getGroups, getLevels } from "./groups";
 import { canParent, subtree } from "./units";
-import type { Level, Unit, UnitPromotion } from "./types";
+import { leafLevel } from "./levels";
+import type { Level, Unit, UnitKind, UnitPromotion } from "./types";
 
 /**
  * Structural operations on the tree: create, rename, re-parent, promote,
@@ -33,7 +34,7 @@ const NOT_WIRED: Result = {
  */
 export async function createUnit(
   tenantId: string,
-  input: { name: string; levelId: string; parentId: string | null }
+  input: { name: string; levelId: string; parentId: string | null; kind?: UnitKind }
 ): Promise<Result> {
   if (!dbWired()) return NOT_WIRED;
   const name = input.name.trim();
@@ -43,8 +44,14 @@ export async function createUnit(
     getGroups(tenantId),
     getLevels(tenantId),
   ]);
-  const level = levels.find((l) => l.id === input.levelId);
+  const kind: UnitKind = input.kind === "department" ? "department" : "cell";
+  // A department sits beside the cells, so it takes the bottom level and hangs off any unit above it.
+  const level = kind === "department" ? leafLevel(levels) : levels.find((l) => l.id === input.levelId);
   if (!level) return { ok: false, error: "Pick a level for this unit." };
+  const siblings = groups.filter((g) => g.parentId === input.parentId);
+  if (siblings.some((g) => g.name.toLowerCase() === name.toLowerCase())) {
+    return { ok: false, error: `There's already a unit called ${name} there.` };
+  }
 
   if (input.parentId) {
     if (!canParent(groups, null, input.parentId, level.rank)) {
@@ -66,6 +73,7 @@ export async function createUnit(
     name,
     levelId: level.id,
     parentId: input.parentId,
+    kind,
     createdAt: new Date().toISOString(),
     promotedAt: null,
     archivedAt: null,
@@ -232,5 +240,61 @@ export async function seedLevels(
   await levels.insertMany(
     chain.map((l) => ({ ...l, id: randomUUID() })) as never
   );
+  return { ok: true };
+}
+
+/* ---------- levels ---------- */
+
+type LevelDoc = Level & { tenantId: string };
+
+export async function renameLevel(tenantId: string, id: string, name: string): Promise<Result> {
+  if (!dbWired()) return NOT_WIRED;
+  const trimmed = name.trim();
+  if (!trimmed) return { ok: false, error: "Give the level a name." };
+  const levels = await getLevels(tenantId);
+  if (levels.some((l) => l.id !== id && l.name.toLowerCase() === trimmed.toLowerCase())) {
+    return { ok: false, error: `There's already a level called ${trimmed}.` };
+  }
+  const col = await scoped<LevelDoc>(COLLECTIONS.levels, tenantId);
+  await col.update({ id } as never, { name: trimmed } as Partial<LevelDoc>);
+  return { ok: true };
+}
+
+export async function setLevelOptional(tenantId: string, id: string, optional: boolean): Promise<Result> {
+  if (!dbWired()) return NOT_WIRED;
+  const col = await scoped<LevelDoc>(COLLECTIONS.levels, tenantId);
+  await col.update({ id } as never, { optional } as Partial<LevelDoc>);
+  return { ok: true };
+}
+
+/** Insert a level directly below `aboveId` (or at the top when null), halfway between ranks. */
+export async function addLevel(tenantId: string, name: string, aboveId: string | null): Promise<Result> {
+  if (!dbWired()) return NOT_WIRED;
+  const trimmed = name.trim();
+  if (!trimmed) return { ok: false, error: "Give the level a name." };
+  const levels = [...(await getLevels(tenantId))].sort((a, b) => a.rank - b.rank);
+  if (levels.some((l) => l.name.toLowerCase() === trimmed.toLowerCase())) {
+    return { ok: false, error: `There's already a level called ${trimmed}.` };
+  }
+  const i = aboveId ? levels.findIndex((l) => l.id === aboveId) : -1;
+  if (aboveId && i < 0) return { ok: false, error: "That level no longer exists." };
+  const upper = i >= 0 ? levels[i].rank : (levels[0]?.rank ?? 10) - 10;
+  const lower = levels[i + 1]?.rank ?? upper + 20;
+  if (lower - upper < 2) return { ok: false, error: "There's no room between those levels. Remove one first." };
+  const col = await scoped<LevelDoc>(COLLECTIONS.levels, tenantId);
+  await col.insert({ id: randomUUID(), name: trimmed, rank: Math.floor((upper + lower) / 2), optional: true } as never);
+  return { ok: true };
+}
+
+/** Remove a level nothing uses. The bottom level stays: people are attached there. */
+export async function removeLevel(tenantId: string, id: string): Promise<Result> {
+  if (!dbWired()) return NOT_WIRED;
+  const levels = await getLevels(tenantId);
+  if (leafLevel(levels)?.id === id) return { ok: false, error: "The bottom level holds the cells and can't be removed." };
+  const units = await scoped<Unit>(COLLECTIONS.units, tenantId);
+  const used = await units.count({ levelId: id, archivedAt: null } as never);
+  if (used > 0) return { ok: false, error: `${used} unit${used === 1 ? " is" : "s are"} at this level. Move them first.` };
+  const col = await scoped<LevelDoc>(COLLECTIONS.levels, tenantId);
+  await (await col.raw()).deleteOne({ id, tenantId } as never);
   return { ok: true };
 }

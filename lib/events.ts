@@ -17,15 +17,8 @@ export interface OutreachEvent {
 }
 
 /**
- * Events are defined here until they move behind the API. This system ships
- * with none — the list is empty and every event is created by an admin.
- */
-export const EVENTS: OutreachEvent[] = [];
-
-/**
- * Stand-in for "no event selected", so the plan-window maths and the shell keep
- * rendering against an empty list instead of crashing on `EVENTS[0]`. Its window
- * is a single zero-target day, which reads as a blank dashboard.
+ * Stand-in for "no event", so the plan-window maths and the shell keep rendering when there are no
+ * events. Its window is a single zero-target day, which reads as a blank dashboard.
  */
 export const NO_EVENT: OutreachEvent = {
   id: "none",
@@ -39,12 +32,19 @@ export const NO_EVENT: OutreachEvent = {
   status: "upcoming",
 };
 
-/** Id of the currently live event, or the placeholder when there is none. */
-export const LIVE_EVENT_ID =
-  EVENTS.find((e) => e.status === "live")?.id ?? NO_EVENT.id;
+/** The live event, else the next upcoming one, else the most recent. */
+export function defaultEvent(events: OutreachEvent[]): OutreachEvent {
+  return (
+    events.find((e) => e.status === "live") ??
+    events.find((e) => e.status === "upcoming") ??
+    events.at(-1) ??
+    NO_EVENT
+  );
+}
 
-export function getEvent(id: string | undefined): OutreachEvent {
-  return EVENTS.find((e) => e.id === id) ?? EVENTS[0] ?? NO_EVENT;
+/** The event the admin picked (cookie id), falling back to the default. */
+export function pickEvent(events: OutreachEvent[], id: string | undefined): OutreachEvent {
+  return events.find((e) => e.id === id) ?? defaultEvent(events);
 }
 
 export function fmtEventDay(e: OutreachEvent): string {

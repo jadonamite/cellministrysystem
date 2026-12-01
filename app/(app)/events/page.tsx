@@ -2,7 +2,8 @@ import { cookies } from "next/headers";
 import { Icon } from "@/components/icons";
 import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
-import { EVENTS, fmtEventDay, LIVE_EVENT_ID } from "@/lib/events";
+import { fmtEventDay, pickEvent } from "@/lib/events";
+import { loadEvents } from "@/lib/live-data";
 import { loadAppData } from "@/lib/page-data";
 import { setActiveEvent } from "./actions";
 import { EventFormDialog } from "@/components/events/event-form-dialog";
@@ -18,7 +19,8 @@ const STATUS_BADGE: Record<string, "default" | "secondary" | "outline"> = {
 
 export default async function EventsPage() {
   const store = await cookies();
-  const activeId = store.get("active_event")?.value ?? LIVE_EVENT_ID;
+  const events = await loadEvents();
+  const activeId = pickEvent(events, store.get("active_event")?.value).id;
   const { contacts } = await loadAppData();
   const reached = contacts.filter((c) => c.contactedDay !== null).length;
 
@@ -32,9 +34,9 @@ export default async function EventsPage() {
       </PageHeader>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {EVENTS.map((e) => {
+        {events.map((e) => {
           const active = e.id === activeId;
-          const isLive = e.id === LIVE_EVENT_ID;
+          const isLive = e.status === "live";
           const campaignEnd = new Date(
             new Date(e.campaignStart).getTime() + e.campaignDays * 86_400_000
           );
@@ -157,10 +159,9 @@ export default async function EventsPage() {
         })}
       </div>
 
-      <p className="text-muted-foreground text-xs">
-        Create and edit are wired — persistence lands with the e-register
-        outreach API, when events become records instead of config.
-      </p>
+      {events.length === 0 && (
+        <p className="text-label-2 text-[0.875rem]">No events yet. Create one to start a campaign.</p>
+      )}
     </div>
   );
 }

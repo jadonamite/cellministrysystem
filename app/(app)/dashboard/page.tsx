@@ -3,7 +3,7 @@ import { Icon } from "@/components/icons";
 import Link from "next/link";
 import { DashboardHeader } from "@/components/dashboard/header";
 import { PageHeader } from "@/components/shell/page-header";
-import { fmtEventDay, getEvent, LIVE_EVENT_ID } from "@/lib/events";
+import { fmtEventDay, NO_EVENT } from "@/lib/events";
 import { StatCards, type Stat } from "@/components/dashboard/stat-cards";
 import { OutreachChart } from "@/components/dashboard/outreach-chart";
 import { TeamDonut, type TeamSlice } from "@/components/dashboard/team-donut";
@@ -23,15 +23,15 @@ import {
   paceSeries,
   planWindow,
 } from "@/lib/data";
-import { loadContacts } from "@/lib/live-data";
+import { activeEvent as loadActiveEvent, loadContacts } from "@/lib/live-data";
 
 export default async function DashboardPage() {
   const store = await cookies();
   const adminName = store.get("admin_name")?.value ?? "Admin";
-  const activeEvent = getEvent(store.get("active_event")?.value);
+  const activeEvent = await loadActiveEvent();
 
   // an event whose campaign hasn't started yet has nothing to aggregate
-  if (activeEvent.id !== LIVE_EVENT_ID) {
+  if (activeEvent.id !== NO_EVENT.id && activeEvent.status === "upcoming") {
     const daysToCampaign = Math.max(
       Math.ceil(
         (new Date(activeEvent.campaignStart).getTime() - Date.now()) / 86_400_000
