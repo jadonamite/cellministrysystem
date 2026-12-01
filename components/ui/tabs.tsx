@@ -25,7 +25,7 @@ function Tabs({
 }
 
 const tabsListVariants = cva(
-  "group/tabs-list inline-flex items-center justify-center rounded-xl p-1 text-muted-foreground bg-muted",
+  "group/tabs-list inline-flex items-center justify-center rounded-full p-1 text-muted-foreground bg-muted",
   {
     variants: {
       variant: {
@@ -63,7 +63,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold whitespace-nowrap text-muted-foreground transition-all duration-200 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm cursor-pointer",
+        "inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full px-4 text-[0.8125rem] font-semibold whitespace-nowrap text-muted-foreground transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-[0_1px_3px_rgb(4_6_26/0.12)] cursor-pointer",
         className
       )}
       {...props}

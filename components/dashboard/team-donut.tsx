@@ -25,10 +25,10 @@ interface Props {
 }
 
 const OUTCOME_COLORS: Record<string, string> = {
-  answered: "var(--primary)",
+  answered: "var(--band)",
   no_answer: "var(--team-3)",
   messaged_only: "var(--team-2)",
-  not_contacted: "var(--chart-5)",
+  not_contacted: "var(--label-3)",
 };
 
 export function TeamDonut({ teams, outcomes, large = false }: Props) {
@@ -40,11 +40,11 @@ export function TeamDonut({ teams, outcomes, large = false }: Props) {
   const reachedTotal = outcomes.reduce((n, o) => n + o.count, 0);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white/85 p-6 sm:p-7 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-zinc-900/60 flex h-full min-w-0 flex-col">
-      <h2 className={cn("font-bold tracking-tight text-zinc-950 dark:text-white", large ? "text-xl" : "text-base")}>
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7 flex h-full min-w-0 flex-col">
+      <h2 className={cn("font-bold tracking-tight text-foreground", large ? "text-xl" : "text-base")}>
         Collation by Ministry Team
       </h2>
-      <p className={cn("text-zinc-500 dark:text-zinc-400 mt-0.5", large ? "text-sm" : "text-xs")}>
+      <p className={cn("text-label-2 mt-0.5", large ? "text-sm" : "text-xs")}>
         Every soul credited to the cell & team that brought it
       </p>
 

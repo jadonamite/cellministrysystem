@@ -44,14 +44,10 @@ export default async function TeamPage({
     <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center gap-2 text-[0.8125rem] text-label-2">
             <span>Ministry Team Drill-down</span>
-            <span>·</span>
-            <span className="font-serif italic text-purple-600 dark:text-purple-400 text-sm">
-              you are on a course
-            </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+          <h1 className="display text-[clamp(1.75rem,3.4vw,2.125rem)]">
             {team.name}
           </h1>
         </div>
@@ -70,15 +66,15 @@ export default async function TeamPage({
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {tiles.map((t) => (
-          <div key={t.label} className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white/85 p-6 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-zinc-900/60">
+          <div key={t.label} className="relative overflow-hidden rounded-3xl border border-border bg-card p-6">
             <span
               className="absolute inset-y-0 left-0 w-1"
               style={{ background: color }}
             />
-            <p className="text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white tabular-nums">
+            <p className="text-3xl font-extrabold tracking-tight text-foreground tabular-nums">
               {t.value.toLocaleString()}
             </p>
-            <p className="text-zinc-500 dark:text-zinc-400 mt-2 text-xs font-bold uppercase tracking-wider">
+            <p className="text-label-2 mt-2 text-xs font-bold uppercase tracking-wider">
               {t.label}
             </p>
           </div>

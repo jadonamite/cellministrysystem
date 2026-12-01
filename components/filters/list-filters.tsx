@@ -70,7 +70,7 @@ export function ListFilters({ tabs, teams, searchPlaceholder = "Search name or p
               type="button"
               onClick={() => push({ status: t.value })}
               className={cn(
-                "rounded-full px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition-colors",
+                "inline-flex min-h-11 items-center rounded-full px-4 text-[0.8125rem] font-semibold whitespace-nowrap transition-colors",
                 status === t.value
                   ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-muted-foreground hover:text-foreground"
@@ -107,7 +107,7 @@ export function ListFilters({ tabs, teams, searchPlaceholder = "Search name or p
             debounce.current = setTimeout(() => push({ q: v }), 300);
           }}
           placeholder={searchPlaceholder}
-          className="bg-secondary placeholder:text-muted-foreground focus:ring-ring h-9 w-full rounded-full pr-4 pl-10 text-sm font-medium outline-none focus:ring-2"
+          className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring h-11 w-full rounded-full pr-4 pl-10 text-sm font-medium outline-none"
         />
       </div>
     </div>

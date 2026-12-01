@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Icon, type IconName } from "@/components/icons";
-import { fadeInUp, staggerContainer, spring } from "@/lib/motion";
+import { fadeInUp, staggerContainer } from "@/lib/motion";
 
 export interface Stat {
   label: string;
@@ -28,95 +28,38 @@ const ICONS: Record<Stat["icon"], IconName> = {
   followup: "followups",
 };
 
-function Sparkline({ data, hero }: { data: number[]; hero?: boolean }) {
-  const max = Math.max(...data, 1);
-  return (
-    <div className="flex h-8 items-end gap-1" aria-hidden>
-      {data.map((v, i) => (
-        <motion.div
-          key={i}
-          initial={{ height: 0 }}
-          animate={{ height: `${Math.max((v / max) * 100, 12)}%` }}
-          transition={{ ...spring, delay: 0.15 + i * 0.03 }}
-          className={cn(
-            "w-1.5 rounded-full",
-            hero ? "bg-white/45" : "bg-primary/25",
-            i === data.length - 1 && (hero ? "bg-white" : "bg-primary")
-          )}
-        />
-      ))}
-    </div>
-  );
-}
-
+// One quiet strip: label, figure, hint, hairlines between. The headline figure is stage blue,
+// the one figure that needs a person to act is gold.
 export function StatCards({ stats }: { stats: Stat[] }) {
   return (
-    <motion.div
+    <motion.dl
       variants={staggerContainer}
       initial="hidden"
       animate="show"
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+      className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-border bg-border lg:grid-cols-5"
     >
-      {stats.map((s) => {
-        return (
-          <motion.div
-            key={s.label}
-            variants={fadeInUp}
-            className={cn(
-              "relative overflow-hidden rounded-3xl border p-6 backdrop-blur-2xl transition-all",
-              s.gold
-                ? "border-amber-500/40 bg-amber-500/5 dark:border-amber-500/30 dark:bg-amber-500/10"
-                : "border-zinc-200/90 bg-white/85 dark:border-white/[0.08] dark:bg-zinc-900/60"
-            )}
-          >
-            <div className="flex items-center justify-between mb-4">
-              <span className={cn(
-                "text-xs font-bold uppercase tracking-wider",
-                s.gold ? "text-amber-800 dark:text-amber-400" : "text-zinc-500 dark:text-zinc-400"
-              )}>
-                {s.label}
-              </span>
-              <span
-                className={cn(
-                  "p-2.5 rounded-2xl border flex items-center justify-center shrink-0",
-                  s.gold
-                    ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/30"
-                    : s.hero
-                      ? "bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/20"
-                      : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 border-zinc-200 dark:border-white/5"
-                )}
-              >
-                <Icon name={ICONS[s.icon]} className="size-5" />
-              </span>
-            </div>
-            
-            <div className="space-y-1">
-              <div
-                className={cn(
-                  "text-3xl font-extrabold tracking-tight tabular-nums",
-                  s.gold ? "text-amber-800 dark:text-amber-300" : "text-zinc-950 dark:text-white"
-                )}
-              >
-                {s.value}
-              </div>
-              <p
-                className={cn(
-                  "text-xs font-semibold flex items-center gap-1",
-                  s.gold
-                    ? "text-amber-800/80 dark:text-amber-400/90"
-                    : s.trend === "up"
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : s.trend === "down"
-                        ? "text-red-500 dark:text-red-400"
-                        : "text-zinc-500 dark:text-zinc-400"
-                )}
-              >
-                {s.hint}
-              </p>
-            </div>
-          </motion.div>
-        );
-      })}
-    </motion.div>
+      {stats.map((s, i) => (
+        <motion.div
+          key={s.label}
+          variants={fadeInUp}
+          className={cn("flex flex-col gap-3 bg-card p-4 sm:p-6", i === stats.length - 1 && stats.length % 2 === 1 && "col-span-2 lg:col-span-1")}
+        >
+          <dt className="flex items-center justify-between gap-3 text-[0.8125rem] text-label-2">
+            {s.label}
+            <span className={cn("grid size-8 shrink-0 place-items-center rounded-full", s.gold ? "bg-gold-soft text-[#7A5600] dark:text-gold" : "bg-muted text-label-2")}>
+              <Icon name={ICONS[s.icon]} className="size-4" />
+            </span>
+          </dt>
+          <dd className="grid gap-1">
+            <span className={cn("text-[1.75rem] sm:text-[2.125rem] leading-none font-semibold tracking-tight tabular-nums", s.hero ? "text-band" : s.gold ? "text-[#7A5600] dark:text-gold" : "text-foreground")}>
+              {s.value}
+            </span>
+            <span className={cn("text-[0.8125rem]", s.trend === "down" ? "text-destructive" : s.trend === "up" ? "text-band" : "text-label-2")}>
+              {s.hint}
+            </span>
+          </dd>
+        </motion.div>
+      ))}
+    </motion.dl>
   );
 }

@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { PillLink } from "@/components/ui/kit/PillButton";
+import { GoldDot } from "@/components/site/front/GoldDot";
 import { Icon } from "@/components/icons";
 import { cookies } from "next/headers";
 import { PageHeader } from "@/components/shell/page-header";
@@ -22,6 +23,8 @@ import {
 } from "@/components/ui/table";
 import { dateOfDayIn } from "@/lib/data";
 import { loadAppData } from "@/lib/page-data";
+import { linkMinter } from "@/lib/link-mint";
+import { linkSummaries } from "@/lib/link-activity";
 
 export const metadata = { title: "Flock Roster · Cell Ministry System" };
 
@@ -74,6 +77,13 @@ export default async function ContactsPage({
   const totalPages = Math.max(Math.ceil(rows.length / PAGE_SIZE), 1);
   const page = Math.min(Math.max(Number(sp.page) || 1, 1), totalPages);
   const pageRows = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const mint = await linkMinter();
+  const invites = await linkSummaries(pageRows.map((c) => c.id));
+  const inviteNote = (id: string) => {
+    const s = invites[id];
+    if (!s) return null;
+    return s.answer === "coming" ? "Said yes on their invite" : s.answer === "not_coming" ? "Said no on their invite" : "Opened their invite";
+  };
 
   const params = new URLSearchParams();
   for (const k of ["status", "team", "q"]) if (sp[k]) params.set(k, sp[k]!);
@@ -82,30 +92,18 @@ export default async function ContactsPage({
     <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center gap-2 text-[0.8125rem] text-label-2">
             <span>Ministry Directory</span>
-            <span>·</span>
-            <span className="font-serif italic text-purple-600 dark:text-purple-400 text-sm">
-              you are on a course
-            </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+          <h1 className="display text-[clamp(1.75rem,3.4vw,2.125rem)]">
             Flock Roster
           </h1>
-          <p className="text-zinc-500 dark:text-zinc-400 text-xs">
+          <p className="text-[0.8125rem] text-label-2">
             {rows.length.toLocaleString()} of {scopedContacts.length.toLocaleString()} souls collated across ministry units
           </p>
         </div>
 
-        <Link
-          href="/contacts/new"
-          className="group flex items-center justify-between gap-3 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100 transition-all cursor-pointer"
-        >
-          <span>Add Soul</span>
-          <span className="flex size-6 items-center justify-center rounded-full bg-white/20 dark:bg-zinc-950/20 text-white dark:text-zinc-950">
-            <Icon name="add" className="size-3.5" />
-          </span>
-        </Link>
+        <PillLink href="/contacts/new" mark={<GoldDot />}>Add soul</PillLink>
       </div>
 
       <CallerGateProvider callerName={callerName} roster={roster}>
@@ -145,13 +143,14 @@ export default async function ContactsPage({
             }
             eventName={eventName}
             inviteTemplate={inviteTemplate}
+            inviteLink={mint.invite(c, originOf[c.groupId])}
             isAdmin={isAdmin}
           />
         ))}
       </div>
 
       {/* desktop — admin table */}
-      <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white/85 p-6 sm:p-7 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-zinc-900/60 hidden md:block">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7 hidden md:block">
         <div className="scroll-x">
           <div className="min-w-[960px]">
             <Table className="sticky-first">
@@ -209,6 +208,9 @@ export default async function ContactsPage({
                       </TableCell>
                       <TableCell>
                         <StatusBadge outcome={c.outcome} />
+                        {inviteNote(c.id) && (
+                          <span className="mt-1 block text-[0.6875rem] text-label-2">{inviteNote(c.id)}</span>
+                        )}
                       </TableCell>
                       <TableCell className="text-muted-foreground tabular-nums">
                         {c.contactedDay !== null
@@ -224,6 +226,7 @@ export default async function ContactsPage({
                           contact={{ id: c.id, name: c.name, phone: c.phone }}
                           eventName={eventName}
                           inviteTemplate={inviteTemplate}
+                          inviteLink={mint.invite(c, originOf[c.groupId])}
                           isAdmin={isAdmin}
                         />
                       </TableCell>

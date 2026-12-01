@@ -1,25 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Google_Sans_Flex, Instrument_Serif, Geist_Mono } from "next/font/google";
+import { Archivo, Geist_Mono, Public_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
+import "@/components/ui/kit/pill-button.css";
 
-const googleSans = Google_Sans_Flex({
-  variable: "--font-google-sans",
-  subsets: ["latin"],
-});
-
-// the highlight face: italic serif for the one emphasised phrase
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic", "normal"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Downloaded at build time and served from this site.
+const sans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const show = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Cell Ministry",
@@ -32,8 +20,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EEF1EA" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F1612" },
+    { media: "(prefers-color-scheme: light)", color: "#070B24" },
+    { media: "(prefers-color-scheme: dark)", color: "#1B1E27" },
   ],
 };
 
@@ -45,7 +33,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${googleSans.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full`}
+      className={`${sans.variable} ${show.variable} ${geistMono.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">

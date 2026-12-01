@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import { useStatus } from "@/components/status/status-popup";
 import { Icon, Spinner } from "@/components/icons";
 import {
   Select,
@@ -38,7 +39,7 @@ const STATUS_OPTIONS = [
 ];
 
 const DEFAULT_TEMPLATE =
-  "Hi {name}! You're warmly invited to {event} this Sunday at LWC. It'll be a powerful time — I'd love to see you there. 🙏";
+  "Hi {name}! You're warmly invited to {event} this Sunday at LWC. It'll be a powerful time — I’d love to see you there.";
 
 export function BroadcastComposer({
   recipients,
@@ -59,7 +60,7 @@ export function BroadcastComposer({
   const [provider, setProvider] = useState<SmsProviderId>("termii");
   const [route, setRoute] = useState<SmsRoute>("dnd");
   const [pending, startTransition] = useTransition();
-  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const status = useStatus();
 
   const candidates = useMemo(
     () =>
@@ -93,9 +94,18 @@ export function BroadcastComposer({
   }
 
   function send() {
-    setResult(null);
+    const count = selected.length;
     startTransition(async () => {
-      const res = await sendBroadcast({
+      await status.run(
+        {
+          working: `Sending to ${count.toLocaleString()} ${count === 1 ? "person" : "people"}`,
+          done: "Messages on their way",
+          line: (r) => {
+            const res = r as typeof r & { queued?: number; skipped?: number };
+            return `${res.queued ?? 0} queued through ${meta.label}${res.skipped ? `, ${res.skipped} skipped` : ""}.`;
+          },
+        },
+        () => sendBroadcast({
         provider,
         route,
         template,
@@ -106,17 +116,8 @@ export function BroadcastComposer({
           phone: r.phone,
           cell: r.cell,
         })),
-      });
-      if (res.ok) {
-        setResult({
-          ok: true,
-          text: `Queued ${res.queued} message${res.queued === 1 ? "" : "s"} via ${meta.label}${
-            res.skipped ? ` · ${res.skipped} skipped` : ""
-          }.`,
-        });
-      } else {
-        setResult({ ok: false, text: res.error ?? "Could not send." });
-      }
+        }),
+      );
     });
   }
 
@@ -291,23 +292,13 @@ export function BroadcastComposer({
             type="button"
             onClick={send}
             disabled={pending || selected.length === 0 || template.trim().length < 5}
-            className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold disabled:opacity-40"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             {pending ? <Spinner className="size-3.5 animate-spin" /> : <Icon name="send" className="size-3.5" />}
             {pending ? "Sending…" : `Send to ${selected.length.toLocaleString()}`}
           </button>
         </div>
 
-        {result && (
-          <p
-            className={`flex items-center gap-2 text-xs font-semibold ${
-              result.ok ? "text-[var(--team-2)]" : "text-destructive"
-            }`}
-          >
-            {result.ok ? <Icon name="success" className="size-4" /> : <Icon name="error" className="size-4" />}
-            {result.text}
-          </p>
-        )}
         <p className="text-muted-foreground text-[11px]">
           Wired end-to-end — live sending starts once a {meta.label} account + Sender ID are set.
         </p>

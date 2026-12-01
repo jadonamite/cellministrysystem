@@ -6,7 +6,7 @@
 
 /** Default invite copy. Editable in Settings once that lands (cookie-backed). */
 export const DEFAULT_INVITE =
-  "Hi {name}! You're warmly invited to {event} this Sunday. It's going to be a powerful time — I'd love to see you there. 🙏";
+  "Hi {name}! You're warmly invited to {event} this Sunday. It's going to be a powerful time — I’d love to see you there.";
 
 export function fillInvite(template: string, name: string, event: string): string {
   const first = name.trim().split(/\s+/)[0] || name.trim();

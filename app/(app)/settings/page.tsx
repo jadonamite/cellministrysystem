@@ -50,11 +50,11 @@ export default async function SettingsPage() {
             defaultValue={adminName}
             maxLength={40}
             placeholder="Admin name"
-            className="bg-secondary placeholder:text-muted-foreground focus:ring-ring h-10 flex-1 rounded-full px-4 text-sm font-medium outline-none focus:ring-2"
+            className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring h-11 flex-1 rounded-full px-4 text-sm font-medium outline-none"
           />
           <button
             type="submit"
-            className="bg-primary text-primary-foreground rounded-full px-5 text-xs font-bold"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             Save
           </button>
@@ -62,7 +62,7 @@ export default async function SettingsPage() {
             <button
               type="submit"
               formAction={clearAdminName}
-              className="text-muted-foreground hover:bg-destructive hover:text-white rounded-full border border-border px-4 text-xs font-bold transition-colors"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:border-destructive hover:text-destructive"
             >
               Delete
             </button>
@@ -88,11 +88,11 @@ export default async function SettingsPage() {
             defaultValue={inviteTemplate}
             rows={4}
             maxLength={500}
-            className="bg-secondary placeholder:text-muted-foreground focus:ring-ring w-full resize-y rounded-2xl p-4 text-sm outline-none focus:ring-2"
+            className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring w-full resize-y rounded-2xl p-4 text-sm outline-none"
           />
           <button
             type="submit"
-            className="bg-primary text-primary-foreground rounded-full px-5 py-2 text-xs font-bold"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             Save invite
           </button>
@@ -130,7 +130,7 @@ export default async function SettingsPage() {
         <form action={logout}>
           <button
             type="submit"
-            className="text-muted-foreground hover:bg-destructive flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold transition-colors hover:text-white"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:border-destructive hover:text-destructive"
           >
             <Icon name="logout" className="size-4" /> Sign out
           </button>

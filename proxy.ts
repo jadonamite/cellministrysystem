@@ -12,10 +12,12 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
  * API, and static assets, so this only runs on app pages.
  */
 const PUBLIC_PATHS = new Set(["/", "/terms", "/privacy", "/cookies"]);
+// Link pages that open without a session: leader sign-in links, invites, handed-over follow-ups.
+const PUBLIC_PREFIXES = ["/gallery-photo/", "/l/", "/i/", "/f/"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (PUBLIC_PATHS.has(pathname) || pathname.startsWith("/gallery-photo/")) return NextResponse.next();
+  if (PUBLIC_PATHS.has(pathname) || PUBLIC_PREFIXES.some((p) => pathname.startsWith(p))) return NextResponse.next();
 
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const session = await verifySessionToken(token);

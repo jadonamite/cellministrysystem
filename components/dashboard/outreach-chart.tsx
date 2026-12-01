@@ -16,22 +16,22 @@ import type { DailyPoint, PacePoint } from "@/lib/data";
 const activityConfig = {
   called: {
     label: "Calls",
-    theme: { light: "#7C3AED", dark: "#8B5CF6" },
+    theme: { light: "#1E40D8", dark: "#7B93FF" },
   },
   messaged: {
     label: "Messages",
-    theme: { light: "#10B981", dark: "#34D399" },
+    theme: { light: "#D4A12E", dark: "#E9B949" },
   },
 } satisfies ChartConfig;
 
 const paceConfig = {
   actual: {
     label: "Reached (actual)",
-    theme: { light: "#7C3AED", dark: "#8B5CF6" },
+    theme: { light: "#1E40D8", dark: "#7B93FF" },
   },
   target: {
     label: "Plan target",
-    theme: { light: "#A1A1AA", dark: "#71717A" },
+    theme: { light: "#B5AC9E", dark: "#5C6180" },
   },
 } satisfies ChartConfig;
 
@@ -56,7 +56,7 @@ function PeakLabel(props: {
         width={w}
         height={22}
         rx={11}
-        fill="#7C3AED"
+        fill="var(--band)"
       />
       <text
         x={cx}
@@ -96,7 +96,7 @@ export function OutreachChart({ daily, pace, planWeeks }: Props) {
   }));
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white/85 p-6 sm:p-7 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-zinc-900/60">
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-base font-bold">

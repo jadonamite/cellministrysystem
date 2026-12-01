@@ -119,16 +119,16 @@ export function Leaderboard({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white/85 p-6 sm:p-7 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-zinc-900/60">
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold tracking-tight text-zinc-950 dark:text-white">{title}</h2>
-          <p className="text-zinc-500 dark:text-zinc-400 mt-0.5 text-xs">{subtitle}</p>
+          <h2 className="text-base font-bold tracking-tight text-foreground">{title}</h2>
+          <p className="text-label-2 mt-0.5 text-xs">{subtitle}</p>
         </div>
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="text-purple-600 dark:text-purple-400 text-xs font-bold whitespace-nowrap hover:underline"
+            className="text-band text-xs font-bold whitespace-nowrap hover:underline"
           >
             View all →
           </Link>

@@ -12,7 +12,9 @@ six hours. Photos are served from this site, so visitors never connect to Google
 
 **Cell Ministry** (`/dashboard` and the pages beside it) is for leaders. It keeps the cell
 hierarchy as a tree of any depth, the member roster, events, follow-ups and messages, and a
-caller view for the outreach team.
+caller view for the outreach team. Leaders work through their calls as a deck of cards, can
+hand one call to a helper with a link, and send each new person an invite page they can
+answer with one tap.
 
 Terms, privacy and cookie pages are at `/terms`, `/privacy` and `/cookies`.
 
@@ -39,12 +41,15 @@ All settings live in `.env.local`. `.env.example` lists each one with a note on 
 | `MONGODB_URI`, `MONGODB_DB` | Saving cells and members |
 | `OUTREACH_API`, `OUTREACH_API_KEY` | Callers and live contact data |
 | `GOOGLE_DRIVE_API_KEY`, `GALLERY_DRIVE_FOLDERS` | The live gallery (optional) |
+| `GROQ_API_KEY` | Adding souls by voice (optional; the button is hidden without it) |
 
 ## Layout
 
 - `app/(site)/`: public pages
 - `app/(app)/`: signed-in pages
 - `app/gallery-photo/`: serves gallery photos from the Drive folders
+- `app/i/`, `app/f/`, `app/l/`: link pages that open without signing in (a person's invite, a
+  follow-up handed to a helper, a leader's sign-in link)
 - `components/site/`: landing-page sections
 - `lib/`: data access, auth and site content
 - `DESIGN.md`: type, colour, spacing and motion tokens

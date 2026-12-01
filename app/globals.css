@@ -8,9 +8,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-google-sans);
-  --font-heading: var(--font-google-sans);
-  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-public-sans);
+  --font-heading: var(--font-archivo);
+  --font-serif: var(--font-archivo);
   --font-mono: var(--font-geist-mono);
   --color-label-2: var(--label-2);
   --color-label-3: var(--label-3);
@@ -60,13 +60,14 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 36px;
-  --radius-2xl: 24px;
-  --radius-3xl: 36px;
-  --radius-4xl: 36px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --radius-4xl: 28px;
+  --color-frame: var(--frame);
 
   --shadow-lift-1: var(--lift-1);
   --shadow-lift-2: var(--lift-2);
@@ -76,36 +77,39 @@
   --ease-leave: cubic-bezier(0.4, 0, 1, 1);
 }
 
+/* App foundations (DESIGN.md, "The app"). A midnight frame holds one paper panel; the
+   sidebar sits on the frame. Stage blue acts, gold marks the key number, magenta is rare. */
 :root {
   color-scheme: light;
 
-  --background: #F8F9FA;
-  --foreground: #0B0E17;
-  --label-2: #525866;
-  --label-3: #717784;
+  --frame: #070B24;
+  --background: #FBF6EF;
+  --foreground: #0B1030;
+  --label-2: #474C63;
+  --label-3: #62667B;
   --card: #FFFFFF;
-  --card-foreground: #0B0E17;
+  --card-foreground: #0B1030;
   --popover: #FFFFFF;
-  --popover-foreground: #0B0E17;
+  --popover-foreground: #0B1030;
 
-  --primary: #0B0E17;
-  --primary-foreground: #FFFFFF;
-  --band: #0B0E17;
-  --highlight: #0B0E17;
-  --highlight-foreground: #FFFFFF;
-  --gold: #0B0E17;
-  --gold-soft: #F0F1F3;
+  --primary: #0B1030;
+  --primary-foreground: #F6EBDE;
+  --band: #1E40D8;
+  --highlight: #E9B949;
+  --highlight-foreground: #0B1030;
+  --gold: #E9B949;
+  --gold-soft: #F7EBC9;
 
-  --secondary: #F0F1F3;
-  --secondary-foreground: #0B0E17;
-  --muted: #F0F1F3;
-  --muted-foreground: #525866;
-  --accent: #F0F1F3;
-  --accent-foreground: #0B0E17;
-  --destructive: #C4352B;
-  --border: #E5E7EB;
-  --input: #E5E7EB;
-  --ring: #0B0E17;
+  --secondary: #F1EADF;
+  --secondary-foreground: #0B1030;
+  --muted: #F1EADF;
+  --muted-foreground: #474C63;
+  --accent: #E8ECFB;
+  --accent-foreground: #1E40D8;
+  --destructive: #B3261E;
+  --border: #E6DED2;
+  --input: #D9CFC0;
+  --ring: #1E40D8;
 
   --team-1: #1E40D8; /* stage blue */
   --team-2: #B07D00; /* gold       */
@@ -120,57 +124,59 @@
   --chart-4: #138585;
   --chart-5: #6B3FA0;
 
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #0B1030;
-  --sidebar-primary: #1E40D8;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E6EAFB;
-  --sidebar-accent-foreground: #1E40D8;
-  --sidebar-border: #E2DCD0;
-  --sidebar-ring: #1E40D8;
+  --sidebar: #070B24;
+  --sidebar-foreground: #F6EBDE;
+  --sidebar-primary: #E9B949;
+  --sidebar-primary-foreground: #0B1030;
+  --sidebar-accent: rgb(246 235 222 / 0.1);
+  --sidebar-accent-foreground: #F6EBDE;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #E9B949;
 
-  --surface-2: #F2EDE4;
-  --lift-1: 0 1px 2px rgb(11 16 48 / 0.04), 0 8px 24px -12px rgb(11 16 48 / 0.12);
-  --lift-2: 0 12px 32px -12px rgb(11 16 48 / 0.22);
-  --lift-3: 0 24px 64px -16px rgb(11 16 48 / 0.28);
-  --glass: rgb(255 255 255 / 0.72);
+  --surface-2: #F1EADF;
+  --lift-1: none;
+  --lift-2: 0 24px 48px -16px rgb(4 6 26 / 0.28);
+  --lift-3: 0 40px 80px -30px rgb(4 6 26 / 0.5);
+  --glass: rgb(251 246 239 / 0.82);
+  --scrim: rgb(4 6 26 / 0.5);
 
-  --dur-1: 150ms;
-  --dur-2: 250ms;
-  --dur-3: 350ms;
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 280ms;
 
-  --radius: 24px;
+  --radius: 20px;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: #070B24;
+  --frame: #1B1E27;
+  --background: #242834;
   --foreground: #F6EBDE;
-  --label-2: #A9AFCB;
-  --label-3: #7E85A6;
-  --card: #10163A;
+  --label-2: #BAC0D8;
+  --label-3: #A3A9C4;
+  --card: #2C3140;
   --card-foreground: #F6EBDE;
-  --popover: #171E48;
+  --popover: #343A4B;
   --popover-foreground: #F6EBDE;
 
-  --primary: #7B93FF;
-  --primary-foreground: #070B24;
-  --band: #1E40D8;
+  --primary: #F6EBDE;
+  --primary-foreground: #0B1030;
+  --band: #7B93FF;
   --highlight: #E9B949;
   --highlight-foreground: #0B1030;
   --gold: #E9B949;
-  --gold-soft: rgb(233 185 73 / 0.14);
+  --gold-soft: rgb(233 185 73 / 0.16);
 
-  --secondary: #171E48;
+  --secondary: #343A4B;
   --secondary-foreground: #F6EBDE;
-  --muted: #171E48;
-  --muted-foreground: #A9AFCB;
-  --accent: #1A2560;
+  --muted: #343A4B;
+  --muted-foreground: #BAC0D8;
+  --accent: #353F60;
   --accent-foreground: #B5C2FF;
   --destructive: #F0645A;
-  --border: rgb(255 255 255 / 0.09);
-  --input: rgb(255 255 255 / 0.12);
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.16);
   --ring: #7B93FF;
 
   --team-1: #7B93FF;
@@ -186,36 +192,36 @@
   --chart-4: #3DBDBD;
   --chart-5: #A88BE0;
 
-  --sidebar: #0C1130;
+  --sidebar: #1B1E27;
   --sidebar-foreground: #F6EBDE;
-  --sidebar-primary: #7B93FF;
-  --sidebar-primary-foreground: #070B24;
-  --sidebar-accent: #1A2560;
-  --sidebar-accent-foreground: #B5C2FF;
-  --sidebar-border: rgb(255 255 255 / 0.09);
-  --sidebar-ring: #7B93FF;
+  --sidebar-primary: #E9B949;
+  --sidebar-primary-foreground: #0B1030;
+  --sidebar-accent: rgb(246 235 222 / 0.1);
+  --sidebar-accent-foreground: #F6EBDE;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #E9B949;
 
-  --surface-2: #141B42;
+  --surface-2: #2C3140;
   --lift-1: none;
-  --lift-2: 0 16px 40px -12px rgb(0 0 0 / 0.6);
-  --lift-3: 0 24px 64px -16px rgb(0 0 0 / 0.7);
-  --glass: rgb(16 22 58 / 0.72);
+  --lift-2: 0 24px 48px -16px rgb(0 0 0 / 0.6);
+  --lift-3: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+  --glass: rgb(36 40 52 / 0.82);
+  --scrim: rgb(17 19 25 / 0.6);
 }
 
-/* display type: landing headlines only */
+/* display type: page and section titles, in the heavy wide face */
 @utility display {
-  font-family: var(--font-google-sans), system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  font-family: var(--font-archivo), "Arial Black", sans-serif;
+  font-weight: 900;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  text-transform: uppercase;
 }
 
-/* the highlight: Instrument Serif italic, for one phrase per block */
+/* the highlight: one phrase per block, in stage blue */
 @utility serif-highlight {
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  color: var(--band);
 }
 
 /* label: sentence case, semibold, secondary. Stat captions, table headers. */
@@ -373,6 +379,18 @@
   }
 }
 
+/* Pill buttons app-wide: ink fill, stage blue on hover, gold chip. */
+html:root {
+  --pill-bg: var(--primary); --pill-fg: var(--primary-foreground);
+  --pill-accent: var(--band); --pill-accent-fg: #ffffff;
+  --pill-chip-bg: var(--gold); --pill-chip-fg: #0B1030;
+  --pill-glow: rgb(30 64 216 / 0.4); --pill-line: var(--border);
+  --pill-font: var(--font-public-sans), system-ui, sans-serif;
+}
+
+/* Behind the app, the page is the midnight frame. */
+body:has(.app-frame) { background: var(--frame); }
+
 @layer base {
   * {
     @apply border-border;
@@ -390,7 +408,40 @@
   }
 }
 
+/* 404: the figure in outline, in the display face, cream pill on the frame */
+.lost { --pill-bg: #F6EBDE; --pill-fg: #0B1030; }
+.lost-figure {
+  margin: 0; font-family: var(--font-archivo), "Arial Black", sans-serif; font-weight: 900;
+  font-variation-settings: "wdth" 125; font-size: clamp(7rem, 30vw, 15rem); line-height: 0.8;
+  letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1.5px rgb(246 235 222 / 0.85);
+}
+
+/* Calls to make: a stack of cards, the top one flips and swipes */
+.deck-stack { position: relative; display: grid; min-height: 26rem; }
+.deck-card { grid-area: 1 / 1; border-radius: 28px; background: var(--card); border: 1px solid var(--border); }
+.deck-under { --d: 1; transform: translateY(calc(var(--d) * 10px)) scale(calc(1 - var(--d) * 0.04)); opacity: calc(1 - var(--d) * 0.3); }
+.deck-top { position: relative; z-index: 2; perspective: 1400px; cursor: grab; touch-action: pan-y; transition: transform var(--dur-3) cubic-bezier(.2,.8,.2,1), opacity var(--dur-3); outline: none; background: transparent; border: 0; }
+.deck-top:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
+.deck-top.is-dragging { transition: none; cursor: grabbing; }
+.deck-top.is-done { transform: translateX(120%) rotate(8deg); opacity: 0; }
+.deck-top.is-next { transform: translateX(-120%) rotate(-8deg); opacity: 0; }
+.deck-flip { position: relative; height: 100%; min-height: 26rem; transform-style: preserve-3d; transition: transform 480ms cubic-bezier(.2,.8,.2,1); }
+.deck-flip.is-flipped { transform: rotateY(180deg); }
+.deck-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; border-radius: 28px; background: var(--card); border: 1px solid var(--border); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--lift-2); }
+.dark .deck-face, .dark .deck-card { border-color: rgb(255 255 255 / 0.08); }
+.deck-back { transform: rotateY(180deg); justify-content: flex-start; }
+.deck-back > span:last-child { margin-top: auto; }
 @media (prefers-reduced-motion: reduce) {
+  .deck-flip { transition: none; }
+  .deck-top { transition: none; }
+}
+
+/* status popup: the gold arc turns around the badge while an action works */
+.status-ring { animation: status-turn 1.1s linear infinite; transform-origin: 50% 50%; }
+@keyframes status-turn { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .status-ring { animation: none; }
   *,
   *::before,
   *::after {

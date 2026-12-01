@@ -72,6 +72,8 @@ export function LogCallDialog({
   contact,
   eventName,
   inviteTemplate = DEFAULT_INVITE,
+  inviteLink,
+  onLogged,
 }: {
   open: boolean;
   onOpenChange: (o: boolean) => void;
@@ -79,6 +81,10 @@ export function LogCallDialog({
   eventName: string;
   /** editable in Settings; falls back to the built-in invite */
   inviteTemplate?: string;
+  /** the soul's own invite page, added to the WhatsApp message when there is one */
+  inviteLink?: string | null;
+  /** told once an attempt is saved, so a list can move on to the next person */
+  onLogged?: (outcome: CallOutcome) => void;
 }) {
   const [step, setStep] = useState<Step>("reach");
   const [channel, setChannel] = useState<Channel>("call");
@@ -92,6 +98,8 @@ export function LogCallDialog({
   const savingRef = useRef(false);
 
   const invite = fillInvite(inviteTemplate, contact.name, eventName);
+  const withLink = () =>
+    inviteLink ? `${invite}\n\nYour invite, with the time and place: ${new URL(inviteLink, window.location.origin)}` : invite;
 
   function reset() {
     setStep("reach");
@@ -126,7 +134,7 @@ export function LogCallDialog({
   function startWhatsApp() {
     setChannel("message");
     setOutcome("messaged");
-    window.open(waLink(contact.phone, invite), "_blank", "noopener,noreferrer");
+    window.open(waLink(contact.phone, withLink()), "_blank", "noopener,noreferrer");
     setStep("response");
   }
 
@@ -154,6 +162,7 @@ export function LogCallDialog({
       });
       setResult(res);
       if (res.ok) {
+        onLogged?.(o);
         setStep("saved");
         setTimeout(() => {
           onOpenChange(false);
@@ -333,7 +342,7 @@ export function LogCallDialog({
                 type="button"
                 onClick={saveResponse}
                 disabled={pending || (disposition === "call_back_later" && !callBackAt)}
-                className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold disabled:opacity-40"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
               >
                 {pending && <Spinner className="size-3.5" />}
                 {pending ? "Saving…" : "Save log"}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
+import { useStatus } from "@/components/status/status-popup";
+import { HoldToSpeak } from "@/components/voice/hold-to-speak";
 import { Icon, Spinner } from "@/components/icons";
 import {
   Select,
@@ -63,14 +65,36 @@ function parseLines(text: string): ParsedRow[] {
     });
 }
 
-export function AddContactsForm({ tree }: { tree: GroupNode[] }) {
+export function AddContactsForm({ tree, voice = false }: { tree: GroupNode[]; voice?: boolean }) {
   const [teamId, setTeamId] = useState<string>("");
   const [seniorId, setSeniorId] = useState<string>("");
   const [cellId, setCellId] = useState<string>("");
   const [broughtBy, setBroughtBy] = useState("");
   const [text, setText] = useState("");
   const [pending, startTransition] = useTransition();
-  const [result, setResult] = useState<SaveContactsResult | null>(null);
+  const status = useStatus();
+  const [hearing, setHearing] = useState(false);
+
+  // A recording in, the people heard in it added as lines below whatever is already typed.
+  async function heard(audio: Blob) {
+    setHearing(true);
+    const form = new FormData();
+    form.append("audio", audio, "speech");
+    await status.run<{ ok: boolean; error?: string; count?: number }>(
+      {
+        working: "Listening back",
+        done: (r) => { const n = (r as { count?: number }).count ?? 0; return `Added ${n} ${n === 1 ? "line" : "lines"}`; },
+        line: () => "Check each name and number below before you save.",
+      },
+      async () => {
+        const res = await fetch("/api/voice", { method: "POST", body: form });
+        const d = (await res.json().catch(() => ({}))) as { lines?: string; count?: number; error?: string };
+        if (res.ok && d.lines) setText((t) => (t.trim() ? `${t.trimEnd()}\n${d.lines}` : d.lines!));
+        return { ok: res.ok, error: d.error, count: d.count };
+      },
+    );
+    setHearing(false);
+  }
 
   const team = tree.find((t) => t._id === teamId);
   const senior = team?.children.find((s) => s._id === seniorId);
@@ -104,9 +128,15 @@ export function AddContactsForm({ tree }: { tree: GroupNode[] }) {
 
   function handleSave() {
     if (!ready || !targetGroup) return;
-    setResult(null);
+    const n = valid.length;
     startTransition(async () => {
-      const res = await saveContacts({
+      const res = await status.run<SaveContactsResult>(
+        {
+          working: `Saving ${n} ${n === 1 ? "contact" : "contacts"}`,
+          done: (r) => { const x = r as SaveContactsResult; return `Saved ${x.saved} ${x.saved === 1 ? "contact" : "contacts"}`; },
+          line: (r) => { const x = r as SaveContactsResult; return x.skipped > 0 ? `${x.skipped} skipped as duplicates or invalid numbers.` : `They're in the roster under ${targetGroup.name}.`; },
+        },
+        () => saveContacts({
         groupId: targetGroup._id,
         broughtBy: broughtBy.trim(),
         contacts: valid.map((r) => ({
@@ -114,9 +144,9 @@ export function AddContactsForm({ tree }: { tree: GroupNode[] }) {
           phone: r.phone,
           location: r.location || undefined,
         })),
-      });
-      setResult(res);
-      if (res.ok) setText("");
+        }),
+      );
+      if (res?.ok) setText("");
     });
   }
 
@@ -190,7 +220,7 @@ export function AddContactsForm({ tree }: { tree: GroupNode[] }) {
             value={broughtBy}
             onChange={(e) => setBroughtBy(e.target.value)}
             placeholder="Brought by (rep's name)"
-            className="bg-secondary placeholder:text-muted-foreground focus:ring-ring h-9 w-full rounded-full px-4 text-sm font-medium outline-none focus:ring-2 sm:w-56"
+            className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring h-11 w-full rounded-full px-4 text-sm font-medium outline-none sm:w-56"
           />
         </div>
       </div>
@@ -210,6 +240,19 @@ export function AddContactsForm({ tree }: { tree: GroupNode[] }) {
           placeholder={"Chinedu Okafor, 08031234567, New Hostel\nAmara Eze - 08087654321"}
           className="bg-secondary placeholder:text-muted-foreground/60 focus:ring-ring w-full resize-y rounded-2xl p-4 font-mono text-sm outline-none focus:ring-2"
         />
+        {voice && (
+          <div className="grid gap-1.5">
+            <HoldToSpeak
+              label="Hold and say their names and numbers"
+              disabled={hearing}
+              onAudio={heard}
+              onError={(m) => status.show({ kind: "failed", title: "Nothing was sent", line: m })}
+            />
+            <p className="text-center text-[0.75rem] text-label-2">
+              For example: &ldquo;Tolu Adeyemi, zero eight zero three one two three four five six seven, Jadesola hostel.&rdquo;
+            </p>
+          </div>
+        )}
 
         {rows.length > 0 && (
           <ul className="max-h-56 space-y-1.5 overflow-y-auto">
@@ -256,7 +299,7 @@ export function AddContactsForm({ tree }: { tree: GroupNode[] }) {
             type="button"
             onClick={handleSave}
             disabled={!ready || pending}
-            className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold disabled:opacity-40"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             {pending && <Spinner className="size-3.5 animate-spin" />}
             {pending
@@ -265,22 +308,9 @@ export function AddContactsForm({ tree }: { tree: GroupNode[] }) {
           </button>
         </div>
 
-        {result?.ok ? (
-          <p className="flex items-center gap-2 text-[11px] font-semibold text-[var(--team-2)]">
-            <Icon name="success" className="size-4 shrink-0" />
-            Saved {result.saved} contact{result.saved === 1 ? "" : "s"}
-            {result.skipped > 0 && <> · {result.skipped} skipped (duplicate/invalid)</>}
-          </p>
-        ) : result?.error ? (
-          <p className="text-destructive flex items-center gap-2 text-[11px] font-semibold">
-            <Icon name="error" className="size-4 shrink-0" />
-            {result.error}
-          </p>
-        ) : (
-          <p className="text-muted-foreground text-[11px]">
+        <p className="text-muted-foreground text-[11px]">
             Persistence lands with the e-register outreach API — the flow is wired.
           </p>
-        )}
       </div>
     </div>
   );

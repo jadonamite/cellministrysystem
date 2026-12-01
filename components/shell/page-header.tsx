@@ -14,23 +14,23 @@ interface Props {
 
 export function PageHeader({ title, subtitle, eyebrow, aside, children }: Props) {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        {eyebrow && <p className="label-caps text-primary mb-1.5">{eyebrow}</p>}
-        <h1 className="text-2xl font-bold tracking-tight uppercase">{title}</h1>
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div className="grid min-w-0 gap-2">
+        {eyebrow && <p className="text-[0.8125rem] text-label-2">{eyebrow}</p>}
+        <h1 className="display text-[clamp(1.75rem,3.4vw,2.125rem)]">{title}</h1>
         {subtitle && (
-          <p className="text-muted-foreground mt-0.5 text-sm">{subtitle}</p>
+          <p className="text-[0.8125rem] text-label-2">{subtitle}</p>
         )}
         {aside && (
-          <p className="script text-primary/85 mt-1.5 text-xl">{aside}</p>
+          <p className="text-[0.9375rem] text-band">{aside}</p>
         )}
       </div>
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2">
         {children}
         <Link
           href="/settings"
           aria-label="Settings"
-          className="glass-pill text-muted-foreground hover:text-foreground flex size-10 items-center justify-center transition-colors md:hidden"
+          className="flex size-11 items-center justify-center rounded-full border border-border bg-card text-label-2 transition-colors hover:text-foreground md:hidden"
         >
           <Icon name="settings" className="size-5" />
         </Link>

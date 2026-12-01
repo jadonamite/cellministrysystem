@@ -1,19 +1,25 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
-import { Icon, Spinner } from "@/components/icons";
+import { useRef, useTransition } from "react";
+import { useStatus } from "@/components/status/status-popup";
+import { Spinner } from "@/components/icons";
 import { changeAdminCode, type AdminCodeResult } from "@/app/(app)/settings/actions";
-
-const initial: AdminCodeResult = {};
 
 /** Admin: change the shared access code used to sign in to the dashboard. */
 export function AdminCodeForm() {
-  const [state, action, pending] = useActionState(changeAdminCode, initial);
+  const [pending, startTransition] = useTransition();
+  const status = useStatus();
   const formRef = useRef<HTMLFormElement>(null);
 
-  useEffect(() => {
-    if (state.ok) formRef.current?.reset();
-  }, [state.ok]);
+  function action(form: FormData) {
+    startTransition(async () => {
+      const r = await status.run<AdminCodeResult & { ok: boolean }>(
+        { working: "Changing the access code", done: "Access code changed", line: () => "Every admin signs in with the new code from now on." },
+        async () => { const res = await changeAdminCode({}, form); return { ...res, ok: Boolean(res.ok) }; },
+      );
+      if (r?.ok) formRef.current?.reset();
+    });
+  }
 
   return (
     <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
@@ -31,26 +37,17 @@ export function AdminCodeForm() {
           autoComplete="off"
           minLength={4}
           placeholder="New access code"
-          className="bg-secondary placeholder:text-muted-foreground focus:ring-ring h-10 flex-1 rounded-full px-4 text-sm font-medium outline-none focus:ring-2 sm:min-w-56"
+          className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring h-11 flex-1 rounded-full px-4 text-sm font-medium outline-none sm:min-w-56"
         />
         <button
           type="submit"
           disabled={pending}
-          className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-5 text-xs font-bold disabled:opacity-40"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
         >
           {pending && <Spinner className="size-3.5 animate-spin" />}
           {pending ? "Saving…" : "Update code"}
         </button>
       </form>
-      {state.ok ? (
-        <p className="flex items-center gap-2 text-[11px] font-semibold text-[var(--team-2)]">
-          <Icon name="success" className="size-4 shrink-0" /> Access code updated.
-        </p>
-      ) : state.error ? (
-        <p className="text-destructive flex items-center gap-2 text-[11px] font-semibold">
-          <Icon name="error" className="size-4 shrink-0" /> {state.error}
-        </p>
-      ) : null}
     </div>
   );
 }

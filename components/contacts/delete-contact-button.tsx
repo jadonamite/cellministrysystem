@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useStatus } from "@/components/status/status-popup";
 import { Icon, Spinner } from "@/components/icons";
 import {
   Dialog,
@@ -28,13 +29,16 @@ export function DeleteContactButton({
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const status = useStatus();
 
   function confirm() {
     setError(null);
+    setOpen(false);
     startTransition(async () => {
-      const res = await deleteContact(id);
-      if (res.ok) setOpen(false);
-      else setError(res.error ?? "Could not delete.");
+      await status.run(
+        { working: `Deleting ${name}`, done: `${name} deleted`, line: () => "Their call history went with them." },
+        () => deleteContact(id),
+      );
     });
   }
 
@@ -81,7 +85,7 @@ export function DeleteContactButton({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="text-muted-foreground hover:bg-secondary rounded-full border border-border px-4 py-2 text-xs font-bold transition-colors"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:bg-muted"
               >
                 Cancel
               </button>

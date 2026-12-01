@@ -17,10 +17,10 @@ import {
 import type { OutcomeSlice } from "@/lib/data";
 
 const config = {
-  answered: { label: "Answered", theme: { light: "#2a78d6", dark: "#3987e5" } },
-  no_answer: { label: "No answer", theme: { light: "#eda100", dark: "#c98500" } },
-  messaged_only: { label: "Messaged only", theme: { light: "#1baf7a", dark: "#199e70" } },
-  not_contacted: { label: "Not yet contacted", theme: { light: "#b3b2a9", dark: "#5c5b54" } },
+  answered: { label: "Answered", theme: { light: "#1E40D8", dark: "#7B93FF" } },
+  no_answer: { label: "No answer", theme: { light: "#C2187A", dark: "#E35AA6" } },
+  messaged_only: { label: "Messaged only", theme: { light: "#D4A12E", dark: "#E9B949" } },
+  not_contacted: { label: "Not yet contacted", theme: { light: "#B5AC9E", dark: "#5C6180" } },
 } satisfies ChartConfig;
 
 export function OutcomeChart({ slices }: { slices: OutcomeSlice[] }) {

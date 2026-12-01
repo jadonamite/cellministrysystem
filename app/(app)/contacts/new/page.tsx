@@ -1,5 +1,6 @@
 import { PageHeader } from "@/components/shell/page-header";
 import { AddContactsForm } from "@/components/contacts/add-contacts-form";
+import { voiceEnabled } from "@/lib/voice";
 import { buildTree, getGroups } from "@/lib/groups";
 
 export const metadata = { title: "Add contacts · Outreach Call Center" };
@@ -14,7 +15,7 @@ export default async function NewContactsPage() {
         title="Add contacts"
         subtitle="Bulk-enter a cell's collated list"
       />
-      <AddContactsForm tree={tree} />
+      <AddContactsForm tree={tree} voice={voiceEnabled()} />
     </div>
   );
 }

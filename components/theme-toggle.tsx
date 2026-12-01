@@ -18,7 +18,7 @@ export function ThemeToggle() {
       type="button"
       aria-label="Toggle theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="glass-pill text-muted-foreground hover:text-foreground relative flex size-10 items-center justify-center overflow-hidden transition-colors"
+      className="relative flex size-11 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-border bg-card text-label-2 transition-colors hover:text-foreground"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

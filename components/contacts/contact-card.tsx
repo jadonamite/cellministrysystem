@@ -22,6 +22,7 @@ export function ContactCard({
   lastContact,
   eventName,
   inviteTemplate,
+  inviteLink,
   isAdmin = false,
 }: {
   contact: { id: string; name: string; phone: string; broughtBy: string; location?: string | null };
@@ -31,6 +32,7 @@ export function ContactCard({
   lastContact: string;
   eventName: string;
   inviteTemplate?: string;
+  inviteLink?: string | null;
   isAdmin?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -94,6 +96,7 @@ export function ContactCard({
         contact={{ id: contact.id, name: contact.name, phone: contact.phone }}
         eventName={eventName}
         inviteTemplate={inviteTemplate}
+        inviteLink={inviteLink}
       />
     </div>
   );

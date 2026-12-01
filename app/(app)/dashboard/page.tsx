@@ -40,7 +40,7 @@ export default async function DashboardPage() {
     );
     return (
       <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
-        <PageHeader title={`Hello, ${adminName} 👋`} subtitle={activeEvent.name} />
+        <PageHeader title={`Hello, ${adminName}`} subtitle={activeEvent.name} />
         <div className="card-soft bg-card flex flex-col items-center gap-3 rounded-3xl px-6 py-16 text-center">
           <span className="bg-accent text-accent-foreground flex size-12 items-center justify-center rounded-2xl">
             <Icon name="events" className="size-5" />
@@ -54,7 +54,7 @@ export default async function DashboardPage() {
           </p>
           <Link
             href="/events"
-            className="bg-primary text-primary-foreground mt-2 rounded-full px-5 py-2.5 text-xs font-bold"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer mt-2"
           >
             Switch event
           </Link>
@@ -165,7 +165,7 @@ export default async function DashboardPage() {
       {/* Event progress — the sidebar card is desktop-only, so surface it on mobile here. */}
       <div className="card-soft bg-card flex items-center gap-4 rounded-3xl p-4 md:hidden">
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-bold tracking-widest uppercase opacity-60">
+          <p className="text-[0.75rem] font-semibold text-label-2">
             Event in {Math.max(plan.days - plan.todayIndex - 1, 0)} day
             {Math.max(plan.days - plan.todayIndex - 1, 0) === 1 ? "" : "s"}
           </p>
@@ -178,12 +178,12 @@ export default async function DashboardPage() {
           <div className="bg-secondary mt-2.5 h-2 w-full overflow-hidden rounded-full">
             <div
               className="bg-primary h-full rounded-full"
-              style={{ width: `${Math.min(Math.round((reached.length / plan.target) * 100), 100)}%` }}
+              style={{ width: `${plan.target ? Math.min(Math.round((reached.length / plan.target) * 100), 100) : 0}%` }}
             />
           </div>
         </div>
-        <span className="text-primary text-2xl leading-none font-bold tabular-nums">
-          {Math.min(Math.round((reached.length / plan.target) * 100), 100)}%
+        <span className="text-band text-2xl leading-none font-bold tabular-nums">
+          {plan.target ? Math.min(Math.round((reached.length / plan.target) * 100), 100) : 0}%
         </span>
       </div>
 

@@ -11,11 +11,13 @@ export function ContactRowActions({
   contact,
   eventName,
   inviteTemplate,
+  inviteLink,
   isAdmin = false,
 }: {
   contact: { id: string; name: string; phone: string };
   eventName: string;
   inviteTemplate?: string;
+  inviteLink?: string | null;
   isAdmin?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -39,6 +41,7 @@ export function ContactRowActions({
         contact={contact}
         eventName={eventName}
         inviteTemplate={inviteTemplate}
+        inviteLink={inviteLink}
       />
     </div>
   );

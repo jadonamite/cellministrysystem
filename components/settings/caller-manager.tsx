@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useStatus } from "@/components/status/status-popup";
+import { ShareLink } from "@/components/share/share-link";
+import { slugify } from "@/lib/slug";
 import { Icon, Spinner } from "@/components/icons";
 import {
   Select,
@@ -44,6 +47,7 @@ export function CallerManager({
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [assigningId, setAssigningId] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const status = useStatus();
 
   function submit() {
     setMsg(null);
@@ -54,15 +58,16 @@ export function CallerManager({
             const s = seniorCells.find((c) => c.id === seniorId);
             return s ? { id: s.id, name: s.name } : null;
           })();
+    const who = name.trim();
     startTransition(async () => {
-      const res = await createCaller(name, pin, senior);
-      if (res.ok) {
-        setMsg({ ok: true, text: `${name.trim()} registered.` });
+      const res = await status.run(
+        { working: `Registering ${who}`, done: `${who} can start calling`, line: () => `They sign in with their name and the PIN you set${senior ? `, and see ${senior.name} only` : ""}.` },
+        () => createCaller(name, pin, senior),
+      );
+      if (res?.ok) {
         setName("");
         setPin("");
         setSeniorId(ALL_ACCESS);
-      } else {
-        setMsg({ ok: false, text: res.error ?? "Could not register." });
       }
     });
   }
@@ -97,10 +102,11 @@ export function CallerManager({
     setMsg(null);
     setRemovingId(id);
     startTransition(async () => {
-      const res = await deleteCaller(id);
+      await status.run(
+        { working: `Removing ${callerName}`, done: `${callerName} removed`, line: () => "Their PIN no longer signs them in." },
+        () => deleteCaller(id),
+      );
       setRemovingId(null);
-      if (res.ok) setMsg({ ok: true, text: `${callerName} removed.` });
-      else setMsg({ ok: false, text: res.error ?? "Could not remove." });
     });
   }
 
@@ -124,7 +130,7 @@ export function CallerManager({
                 onValueChange={(v) => reassign(c.id, c.name, v)}
                 disabled={pending}
               >
-                <SelectTrigger className="h-9 w-[200px] rounded-full text-xs">
+                <SelectTrigger className="h-11 w-[200px] rounded-full text-xs">
                   {assigningId === c.id ? (
                     <span className="text-muted-foreground inline-flex items-center gap-1.5">
                       <Spinner className="size-3.5 animate-spin" /> Saving…
@@ -142,12 +148,19 @@ export function CallerManager({
                   ))}
                 </SelectContent>
               </Select>
+              <ShareLink
+                compact
+                path={`/l/${slugify(c.name)}`}
+                title="Your Cell Ministry sign-in"
+                text={`${c.name}, this opens Cell Ministry with your name already chosen. You only type your PIN.`}
+                label={`Copy ${c.name}'s sign-in link`}
+              />
               <button
                 type="button"
                 onClick={() => remove(c.id, c.name)}
                 disabled={pending}
                 aria-label={`Remove ${c.name}`}
-                className="text-muted-foreground hover:bg-destructive hover:text-white flex size-7 items-center justify-center rounded-full transition-colors disabled:opacity-40"
+                className="text-muted-foreground hover:bg-destructive hover:text-white flex size-11 items-center justify-center rounded-full transition-colors disabled:opacity-40"
               >
                 {removingId === c.id ? (
                   <Spinner className="size-3.5" />
@@ -166,7 +179,7 @@ export function CallerManager({
           onChange={(e) => setName(e.target.value)}
           maxLength={40}
           placeholder="Caller name"
-          className="bg-secondary placeholder:text-muted-foreground focus:ring-ring h-10 min-w-40 flex-1 rounded-full px-4 text-sm font-medium outline-none focus:ring-2"
+          className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring h-11 min-w-40 flex-1 rounded-full px-4 text-sm font-medium outline-none"
         />
         <input
           inputMode="numeric"
@@ -174,7 +187,7 @@ export function CallerManager({
           onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 4))}
           maxLength={4}
           placeholder="4-digit PIN"
-          className="bg-secondary placeholder:text-muted-foreground focus:ring-ring h-10 w-32 rounded-full px-4 text-center text-sm font-bold tracking-widest tabular-nums outline-none focus:ring-2"
+          className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring h-11 w-32 rounded-full px-4 text-center text-sm font-bold tracking-widest tabular-nums outline-none"
         />
         <Select value={seniorId} onValueChange={setSeniorId}>
           <SelectTrigger className="h-10 w-[190px] rounded-full">
@@ -193,7 +206,7 @@ export function CallerManager({
           type="button"
           onClick={submit}
           disabled={pending || name.trim().length < 2 || pin.length !== 4}
-          className="bg-primary text-primary-foreground inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-xs font-bold disabled:opacity-40"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
         >
           {pending ? <Spinner className="size-3.5 animate-spin" /> : <Icon name="user-plus" className="size-3.5" />}
           Register

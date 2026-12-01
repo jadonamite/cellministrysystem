@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useStatus } from "@/components/status/status-popup";
 import { Icon, Spinner } from "@/components/icons";
 import {
   Dialog,
@@ -61,11 +62,20 @@ export function EventFormDialog({
   const [campaignDays, setCampaignDays] = useState(event ? String(event.campaignDays) : "14");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const status = useStatus();
 
   function submit() {
     setError(null);
+    if (!name.trim()) return setError("Give the event a name.");
+    setOpen(false);
     startTransition(async () => {
-      const res = await saveEvent({
+      await status.run(
+        {
+          working: mode === "add" ? "Creating the event" : "Saving your changes",
+          done: mode === "add" ? `${name.trim()} is set up` : "Changes saved",
+          line: () => (mode === "add" ? "Its outreach campaign starts on the date you chose." : undefined),
+        },
+        () => saveEvent({
         id: event?.id,
         name,
         admin,
@@ -74,10 +84,10 @@ export function EventFormDialog({
         startTime,
         endTime,
         campaignStart,
-        campaignDays: Number(campaignDays),
-      });
-      if (res.ok) setOpen(false);
-      else setError(res.error ?? "Could not save.");
+          campaignDays: Number(campaignDays),
+        }),
+        { label: "Back to the form", onClick: () => setOpen(true) },
+      );
     });
   }
 
@@ -87,7 +97,7 @@ export function EventFormDialog({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="bg-primary text-primary-foreground flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
         >
           <Icon name="add" className="size-3.5" /> New event
         </button>
@@ -201,7 +211,7 @@ export function EventFormDialog({
               type="button"
               onClick={submit}
               disabled={pending}
-              className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold disabled:opacity-40"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
             >
               {pending && <Spinner className="size-3.5 animate-spin" />}
               {pending ? "Saving…" : mode === "add" ? "Create event" : "Save changes"}

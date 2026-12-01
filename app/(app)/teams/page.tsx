@@ -15,17 +15,13 @@ export default async function TeamsPage() {
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+        <div className="flex items-center gap-2 text-[0.8125rem] text-label-2">
           <span>Structural Organization</span>
-          <span>·</span>
-          <span className="font-serif italic text-purple-600 dark:text-purple-400 text-sm">
-            you are on a course
-          </span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+        <h1 className="display text-[clamp(1.75rem,3.4vw,2.125rem)]">
           Ministry Hierarchy Tree
         </h1>
-        <p className="text-zinc-500 dark:text-zinc-400 text-xs">
+        <p className="text-[0.8125rem] text-label-2">
           Every ministry team's collation, senior cells, and cell unit coverage
         </p>
       </div>
@@ -38,7 +34,7 @@ export default async function TeamsPage() {
             <Link
               key={t.id}
               href={`/teams/${t.id}`}
-              className="group relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white/85 p-6 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-zinc-900/60 transition-all hover:-translate-y-0.5 hover:border-purple-500/30"
+              className="group relative overflow-hidden rounded-3xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-band/30"
             >
               <span
                 className="absolute inset-x-0 top-0 h-1"
@@ -50,19 +46,19 @@ export default async function TeamsPage() {
                     className="size-2.5 rounded-full"
                     style={{ background: color }}
                   />
-                  <span className="font-bold text-zinc-950 dark:text-white">{t.name}</span>
-                  <span className="text-zinc-400 text-xs font-bold">
+                  <span className="font-bold text-foreground">{t.name}</span>
+                  <span className="text-label-3 text-xs font-bold">
                     #{i + 1}
                   </span>
                 </span>
-                <Icon name="arrow-up-right" className="text-zinc-400 size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <Icon name="arrow-up-right" className="text-label-3 size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
               <div className="mt-4 flex items-end justify-between">
                 <div>
-                  <p className="text-3xl leading-none font-extrabold text-zinc-950 dark:text-white tabular-nums">
+                  <p className="text-3xl leading-none font-extrabold text-foreground tabular-nums">
                     {t.total.toLocaleString()}
                   </p>
-                  <p className="text-zinc-500 dark:text-zinc-400 mt-1 text-xs">
+                  <p className="text-label-2 mt-1 text-xs">
                     collated · {t.reached.toLocaleString()} reached
                   </p>
                 </div>
@@ -70,7 +66,7 @@ export default async function TeamsPage() {
                   {coverage}%
                 </p>
               </div>
-              <div className="bg-zinc-100 dark:bg-zinc-800 mt-3 h-2 w-full overflow-hidden rounded-full">
+              <div className="bg-muted mt-3 h-2 w-full overflow-hidden rounded-full">
                 <div
                   className="h-full rounded-full"
                   style={{ width: `${coverage}%`, background: color }}
