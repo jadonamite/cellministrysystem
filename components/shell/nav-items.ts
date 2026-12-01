@@ -4,6 +4,7 @@ export type NavItem = { href: string; label: string; short: string; icon: IconNa
 
 const ADMIN_NAV: NavItem[] = [
   { href: "/dashboard", label: "Overview", short: "Overview", icon: "dashboard" },
+  { href: "/people", label: "People", short: "People", icon: "user" },
   { href: "/contacts", label: "Flock Roster", short: "Roster", icon: "contacts" },
   { href: "/teams", label: "Hierarchy Tree", short: "Tree", icon: "teams" },
   { href: "/follow-ups", label: "Follow-ups", short: "Follow-ups", icon: "followups" },
@@ -23,6 +24,7 @@ export type NavUnit = { id: string; name: string } | null | undefined;
 function unitNav(unit: { id: string; name: string }): NavItem[] {
   return [
     { href: `/teams/${unit.id}`, label: unit.name, short: unit.name.length > 10 ? "My unit" : unit.name, icon: "dashboard" },
+    { href: "/people", label: "People", short: "People", icon: "user" },
     { href: "/teams", label: "Hierarchy Tree", short: "Tree", icon: "teams" },
   ];
 }

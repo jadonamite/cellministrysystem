@@ -43,7 +43,7 @@ const READ_TIMEOUT_MS = 7000;
  * render if the network stalls — the request keeps warming the cache in the
  * background, but the page never hangs on it. Any failure falls back to null.
  */
-async function apiGet<T>(
+export async function apiGet<T>(
   path: string,
   opts?: { revalidate?: number; tags?: string[] }
 ): Promise<T | null> {

@@ -20,6 +20,11 @@ a department. Every unit can have a leader who signs in (a PIN for a cell, a pas
 and manages everything under their unit, the way the admin manages the zone. A unit can start
 units only below its own level, so a cell starts new cells once it is promoted.
 
+Each cell's people come in three groups: members, new members (invited people who came) and
+invitees (reached out to, not come yet). A new member becomes a member after three Sunday or
+Wednesday services. The People page lists them by unit, with exco roles, and downloads any view as
+CSV.
+
 E-Register, the attendance app, reads the structure from `/api/structure` instead of keeping
 its own copy. Leaders work through their calls as a deck of cards, can
 hand one call to a helper with a link, and send each new person an invite page they can

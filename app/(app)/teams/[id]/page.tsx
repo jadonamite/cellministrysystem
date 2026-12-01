@@ -4,6 +4,8 @@ import { Icon } from "@/components/icons";
 import { UnitTools } from "@/components/structure/unit-tools";
 import { LeaderPanel } from "@/components/structure/leader-panel";
 import { chainOf, loadStructure } from "@/lib/structure";
+import { counts, loadPeople } from "@/lib/people";
+import { subtree } from "@/lib/units";
 import { credentialForUnit } from "@/lib/leaders";
 import { creatableBelow } from "@/lib/levels";
 import { slugify } from "@/lib/slug";
@@ -19,7 +21,11 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
   const row = s.rows.find((r) => r.id === id);
   if (!row || !s.tenantId) notFound();
 
-  const [chain, credential] = await Promise.all([chainOf(s.tenantId, id), credentialForUnit(s.tenantId, id)]);
+  const [chain, credential, people] = await Promise.all([chainOf(s.tenantId, id), credentialForUnit(s.tenantId, id), loadPeople(s)]);
+  const branch = new Set(subtree(s.groups, id).map((g) => g._id));
+  const mine = people.filter((p) => p.unitId && branch.has(p.unitId));
+  const n = counts(mine);
+  const excos = mine.filter((p) => p.group === "member" && p.roles.length > 0 && p.unitId === id);
   const children = s.rows.filter((r) => r.parentId === id);
   const leader = s.leaders.find((l) => l.unitId === id) ?? null;
   const levels = s.levels.map(({ id, name, rank }) => ({ id, name, rank }));
@@ -68,6 +74,34 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
           promoteTo={promoteTo}
         />
       </header>
+
+      {row.kind === "cell" && (
+        <section aria-label="People" className="grid grid-cols-3 gap-2">
+          {([
+            ["member", "Members", n.member],
+            ["new_member", "New members", n.new_member],
+            ["invitee", "Invitees", n.invitee],
+          ] as const).map(([g, label, v]) => (
+            <Link key={g} href={`/people?unit=${id}&group=${g}`} className="grid min-h-11 gap-1 rounded-3xl bg-card px-4 py-4 hover:bg-muted">
+              <span className="display text-[clamp(1.5rem,4vw,2.25rem)] leading-none tabular-nums">{v}</span>
+              <span className="text-[0.8125rem] font-medium text-label-2">{label}</span>
+            </Link>
+          ))}
+        </section>
+      )}
+
+      {excos.length > 0 && (
+        <section className="grid gap-3 rounded-3xl bg-card p-5 sm:p-6" aria-labelledby="excos-h">
+          <h2 id="excos-h" className="text-[0.8125rem] font-medium text-label-2">Excos</h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {excos.map((p) => (
+              <li key={p.id} className="text-[0.9375rem]">
+                <span className="font-semibold">{p.name}</span> <span className="text-label-2">· {p.roles.join(", ")}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <LeaderPanel
         unit={{ id: row.id, name: row.name }}

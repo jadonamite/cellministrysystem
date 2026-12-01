@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { Icon } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 interface Props {
@@ -27,13 +25,6 @@ export function PageHeader({ title, subtitle, eyebrow, aside, children }: Props)
       </div>
       <div className="flex items-center gap-2">
         {children}
-        <Link
-          href="/settings"
-          aria-label="Settings"
-          className="flex size-11 items-center justify-center rounded-full border border-border bg-card text-label-2 transition-colors hover:text-foreground md:hidden"
-        >
-          <Icon name="settings" className="size-5" />
-        </Link>
         <ThemeToggle />
       </div>
     </header>
