@@ -47,7 +47,7 @@ export function StructureTree({ rows, levels }: { rows: StructureRow[]; levels: 
             aria-level={r.depth + 1}
             aria-expanded={r.childCount ? open.has(r.id) : undefined}
             aria-selected={false}
-            className="flex items-center gap-2 py-1.5 pr-3"
+            className="flex items-center gap-2 py-2 pr-3"
             style={{ paddingLeft: `calc(${Math.min(r.depth, 6)} * 1.25rem + 0.5rem)` }}
           >
             {r.childCount ? (
@@ -67,7 +67,7 @@ export function StructureTree({ rows, levels }: { rows: StructureRow[]; levels: 
                 <span className="truncate text-[0.9375rem] font-semibold">{r.name}</span>
                 <span
                   className={cn(
-                    "shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold",
+                    "shrink-0 rounded-full px-2 py-1 text-[0.6875rem] font-semibold",
                     r.kind === "department" ? "bg-gold/20 text-foreground" : "bg-muted text-label-2"
                   )}
                 >
@@ -83,7 +83,7 @@ export function StructureTree({ rows, levels }: { rows: StructureRow[]; levels: 
               <button
                 type="button"
                 onClick={() => { setAdding(r); setAddOpen(true); }}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-medium text-label-2 hover:bg-muted hover:text-foreground"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-[0.8125rem] font-medium text-label-2 hover:bg-muted hover:text-foreground"
               >
                 <Icon name="add" className="size-4" />
                 <span className="hidden sm:inline">Add under</span>

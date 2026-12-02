@@ -122,16 +122,16 @@ export function BroadcastComposer({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* audience */}
-      <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+      <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">Who gets this?</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             Filter the audience, then uncheck anyone you want to skip
           </p>
         </div>
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-3">
           <Select value={teamFilter} onValueChange={setTeamFilter}>
             <SelectTrigger className="w-[170px] rounded-full">
               <SelectValue placeholder="Team" />
@@ -171,7 +171,7 @@ export function BroadcastComposer({
             {candidates.slice(0, 300).map((r) => (
               <label
                 key={r.id}
-                className="hover:bg-secondary/50 flex cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm"
+                className="hover:bg-secondary/50 flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-sm"
               >
                 <input
                   type="checkbox"
@@ -196,14 +196,14 @@ export function BroadcastComposer({
       </div>
 
       {/* compose */}
-      <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+      <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">Message</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             Tokens fill in per person:{" "}
-            <code className="bg-secondary rounded px-1 py-0.5">{"{name}"}</code>{" "}
-            <code className="bg-secondary rounded px-1 py-0.5">{"{event}"}</code>{" "}
-            <code className="bg-secondary rounded px-1 py-0.5">{"{cell}"}</code>
+            <code className="bg-secondary rounded px-1 py-1">{"{name}"}</code>{" "}
+            <code className="bg-secondary rounded px-1 py-1">{"{event}"}</code>{" "}
+            <code className="bg-secondary rounded px-1 py-1">{"{cell}"}</code>
           </p>
         </div>
         <textarea
@@ -215,7 +215,7 @@ export function BroadcastComposer({
         <div className="text-muted-foreground flex flex-wrap justify-between gap-2 text-xs">
           <span>{template.length} chars · {pages} SMS page{pages === 1 ? "" : "s"} each</span>
         </div>
-        <div className="bg-secondary/50 rounded-2xl p-3.5 text-sm">
+        <div className="bg-secondary/50 rounded-2xl p-4 text-sm">
           <p className="text-muted-foreground mb-1 text-[10px] font-bold tracking-widest uppercase">
             Preview
           </p>
@@ -224,7 +224,7 @@ export function BroadcastComposer({
       </div>
 
       {/* send */}
-      <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+      <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">Delivery</h2>
         </div>
@@ -235,7 +235,7 @@ export function BroadcastComposer({
               key={p.id}
               type="button"
               onClick={() => setProvider(p.id)}
-              className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                 provider === p.id
                   ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-secondary-foreground hover:bg-secondary/70"
@@ -253,7 +253,7 @@ export function BroadcastComposer({
               key={r}
               type="button"
               onClick={() => setRoute(r)}
-              className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                 route === r
                   ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-secondary-foreground hover:bg-secondary/70"
@@ -266,13 +266,13 @@ export function BroadcastComposer({
 
         {route === "generic" ? (
           <p className="flex items-start gap-2 text-xs font-medium text-[var(--team-5)]">
-            <Icon name="warning" className="mt-0.5 size-4 shrink-0" />
+            <Icon name="warning" className="mt-1 size-4 shrink-0" />
             Generic route won&apos;t deliver to numbers on DND (most personal lines) and
             can&apos;t send to MTN 8PM–8AM. Fine for tests only.
           </p>
         ) : (
           <p className="flex items-start gap-2 text-xs font-medium text-[var(--team-5)]">
-            <Icon name="warning" className="mt-0.5 size-4 shrink-0" />
+            <Icon name="warning" className="mt-1 size-4 shrink-0" />
             DND route needs a registered alphanumeric Sender ID (church name) approved
             with {meta.label} before real sends.
           </p>
@@ -292,7 +292,7 @@ export function BroadcastComposer({
             type="button"
             onClick={send}
             disabled={pending || selected.length === 0 || template.trim().length < 5}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             {pending ? <Spinner className="size-3.5 animate-spin" /> : <Icon name="send" className="size-3.5" />}
             {pending ? "Sending…" : `Send to ${selected.length.toLocaleString()}`}

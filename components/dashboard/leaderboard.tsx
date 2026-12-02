@@ -119,11 +119,11 @@ export function Leaderboard({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7">
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-8">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-bold tracking-tight text-foreground">{title}</h2>
-          <p className="text-label-2 mt-0.5 text-xs">{subtitle}</p>
+          <p className="text-label-2 mt-1 text-xs">{subtitle}</p>
         </div>
         {viewAllHref && (
           <Link
@@ -134,7 +134,7 @@ export function Leaderboard({
           </Link>
         )}
       </div>
-      <div className="scroll-x mt-4">
+      <div className="scroll-x scroll-fade mt-4">
         <div className="min-w-[840px]">
           <Table className="sticky-first">
             <TableHeader>
@@ -171,7 +171,7 @@ export function Leaderboard({
                         </TableCell>
                       )}
                       <TableCell>
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-3">
                           <Icon name="chevron-right"
                             className={cn(
                               "text-muted-foreground size-4 shrink-0 transition-transform",
@@ -187,7 +187,7 @@ export function Leaderboard({
                             {team.name}
                           </Link>
                           <span
-                            className="rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase"
+                            className="rounded-full px-2 py-1 text-[9px] font-bold tracking-wider uppercase"
                             style={{
                               background: `color-mix(in srgb, ${teamColor} 14%, transparent)`,
                               color: teamColor,
@@ -221,7 +221,7 @@ export function Leaderboard({
                             >
                               {!hideRank && <TableCell className="rounded-l-2xl" />}
                               <TableCell>
-                                <div className="flex items-center gap-2.5" style={{ paddingLeft: "20px" }}>
+                                <div className="flex items-center gap-3" style={{ paddingLeft: "20px" }}>
                                   {cells.length > 0 ? (
                                     <Icon name="chevron-right"
                                       className={cn(
@@ -238,7 +238,7 @@ export function Leaderboard({
                                   />
                                   <span className="font-medium">{senior.name}</span>
                                   <span
-                                    className="rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase"
+                                    className="rounded-full px-2 py-1 text-[9px] font-bold tracking-wider uppercase"
                                     style={{
                                       background: `color-mix(in srgb, ${teamColor} 14%, transparent)`,
                                       color: teamColor,
@@ -257,7 +257,7 @@ export function Leaderboard({
                                 <TableRow key={cell.id} className="border-border/60">
                                   {!hideRank && <TableCell className="rounded-l-2xl" />}
                                   <TableCell>
-                                    <div className="flex items-center gap-2.5" style={{ paddingLeft: "40px" }}>
+                                    <div className="flex items-center gap-3" style={{ paddingLeft: "40px" }}>
                                       <span className="size-3.5 shrink-0" />
                                       <span
                                         className="size-1.5 shrink-0 rounded-full opacity-60"
@@ -265,7 +265,7 @@ export function Leaderboard({
                                       />
                                       <span className="font-medium">{cell.name}</span>
                                       <span
-                                        className="rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase"
+                                        className="rounded-full px-2 py-1 text-[9px] font-bold tracking-wider uppercase"
                                         style={{
                                           background: `color-mix(in srgb, ${teamColor} 14%, transparent)`,
                                           color: teamColor,

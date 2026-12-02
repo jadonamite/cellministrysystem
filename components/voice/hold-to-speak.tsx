@@ -76,7 +76,7 @@ export function HoldToSpeak({ label, onAudio, onError, disabled = false }: { lab
       disabled={disabled}
       aria-pressed={recording}
       className={cn(
-        "inline-flex min-h-12 w-full touch-none items-center justify-center gap-3 rounded-full border px-5 text-[0.9375rem] font-medium transition-colors select-none disabled:opacity-45",
+        "inline-flex min-h-12 w-full touch-none items-center justify-center gap-3 rounded-full border px-6 text-[0.9375rem] font-medium transition-colors select-none disabled:opacity-45",
         recording ? "border-destructive bg-destructive text-white" : "border-border bg-card text-foreground hover:bg-muted",
       )}
       onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); start(); }}

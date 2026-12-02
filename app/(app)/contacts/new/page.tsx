@@ -10,7 +10,7 @@ export default async function NewContactsPage() {
   const tree = buildTree(groups);
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <PageHeader
         title="Add contacts"
         subtitle="Bulk-enter a cell's collated list"

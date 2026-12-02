@@ -58,7 +58,7 @@ export function StatusProvider({ children }: { children: ReactNode }) {
           {status && (
             <>
               <StatusMark kind={status.kind} />
-              <div className="space-y-1.5" role={status.kind === "failed" ? "alert" : "status"} aria-live="polite">
+              <div className="space-y-2" role={status.kind === "failed" ? "alert" : "status"} aria-live="polite">
                 <DialogTitle className="text-[1.1875rem]">{status.title}</DialogTitle>
                 {status.line ? (
                   <DialogDescription className="text-label-2 text-[0.875rem]">{status.line}</DialogDescription>

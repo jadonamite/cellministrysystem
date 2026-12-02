@@ -80,7 +80,7 @@ export function CollationReportProvider({
       {/* Off-screen capture targets — laid out (not display:none) so recharts sizes. */}
       <div className="pointer-events-none fixed -left-[9999px] top-0" aria-hidden>
         {/* Collation — standalone, big and bold. */}
-        <div ref={collationRef} className="bg-background w-[560px] space-y-5 p-8">
+        <div ref={collationRef} className="bg-background w-[560px] space-y-6 p-8">
           <div>
             <p className="text-muted-foreground text-xs font-bold tracking-widest uppercase">
               Collation report
@@ -92,7 +92,7 @@ export function CollationReportProvider({
         </div>
 
         {/* Standings — teams + senior cells, cells collapsed. */}
-        <div ref={standingsRef} className="bg-background w-[940px] space-y-5 p-8">
+        <div ref={standingsRef} className="bg-background w-[940px] space-y-6 p-8">
           <div>
             <p className="text-muted-foreground text-xs font-bold tracking-widest uppercase">
               Team standings
@@ -120,7 +120,7 @@ export function CollationDownloadButton({ kind, label }: { kind: Kind; label: st
       type="button"
       onClick={() => download(kind)}
       disabled={busy !== null}
-      className="bg-secondary text-secondary-foreground hover:bg-secondary/70 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors disabled:opacity-50"
+      className="bg-secondary text-secondary-foreground hover:bg-secondary/70 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-colors disabled:opacity-50"
     >
       {busy === kind ? (
         <Spinner className="size-3.5 animate-spin" />

@@ -16,7 +16,7 @@ export function ThemeSettings() {
   useEffect(() => setMounted(true), []);
 
   return (
-    <div className="flex gap-2.5">
+    <div className="flex gap-3">
       {OPTIONS.map((o) => {
         const active = mounted && theme === o.value;
         return (

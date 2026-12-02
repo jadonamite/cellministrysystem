@@ -66,9 +66,9 @@ export default async function CallsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <div className="space-y-1">
-        <p className="text-[0.8125rem] text-label-2">{mint.eventName}</p>
         <h1 className="display text-[clamp(1.75rem,3.4vw,2.125rem)]">Calls to make</h1>
         <p className="text-[0.8125rem] text-label-2">
+          {mint.eventName} ·{" "}
           {cards.length === 0
             ? "Nobody is waiting on a call."
             : `${due.length} follow-up${due.length === 1 ? "" : "s"} due, ${fresh.length} not called yet`}

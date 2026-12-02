@@ -7,7 +7,7 @@
  */
 export function PageSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       {/* header */}
       <div className="flex items-center justify-between gap-3">
         <div className="space-y-2">
@@ -26,7 +26,7 @@ export function PageSkeleton() {
       </div>
 
       {/* content rows */}
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         {Array.from({ length: 7 }).map((_, i) => (
           <div
             key={i}

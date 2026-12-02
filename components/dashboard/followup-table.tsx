@@ -43,12 +43,12 @@ export function FollowupTable({
   viewAllHref,
 }: Props) {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7">
+    <div className="relative overflow-hidden rounded-3xl bg-card p-4 sm:p-8">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-bold tracking-tight text-foreground">{title}</h2>
           {subtitle && (
-            <p className="text-label-2 mt-0.5 text-xs">{subtitle}</p>
+            <p className="text-label-2 mt-1 text-xs">{subtitle}</p>
           )}
         </div>
         {viewAllHref && (
@@ -60,7 +60,39 @@ export function FollowupTable({
           </Link>
         )}
       </div>
-      <div className="scroll-x mt-4">
+      {/* phones: one card per person, the details stacked under the name */}
+      <ul className="mt-4 divide-y divide-border xl:hidden">
+        {rows.length === 0 && <li className="text-muted-foreground py-8 text-center">Nothing due — all caught up.</li>}
+        {rows.map((c) => {
+          const overdue = (c.followUpDay ?? 0) < plan.todayIndex;
+          const color = colorOf[c.groupId];
+          return (
+            <li key={c.id} className="grid gap-2 py-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">{c.name}</p>
+                  <a href={`tel:${c.phone}`} className="text-muted-foreground inline-flex min-h-11 items-center font-mono text-xs tabular-nums">{c.phone}</a>
+                </div>
+                <StatusBadge outcome={c.outcome} />
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span
+                  className="rounded-full px-3 py-1 font-semibold whitespace-nowrap"
+                  style={{ background: `color-mix(in srgb, ${color} 13%, transparent)`, color }}
+                >
+                  {originOf[c.groupId] ?? "—"}
+                </span>
+                {c.broughtBy && <span className="text-muted-foreground">by {c.broughtBy}</span>}
+                <span className={overdue ? "text-destructive ml-auto font-semibold tabular-nums" : "text-muted-foreground ml-auto tabular-nums"}>
+                  Due {c.followUpDay !== null ? fmt(plan, c.followUpDay) : "—"}
+                  {overdue && " · overdue"}
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="scroll-x mt-4 hidden xl:block">
         <div className="min-w-[820px]">
           <Table className="sticky-first">
             <TableHeader>
@@ -93,7 +125,7 @@ export function FollowupTable({
                     </TableCell>
                     <TableCell>
                       <span
-                        className="rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap"
+                        className="rounded-full px-3 py-1 text-[11px] font-semibold whitespace-nowrap"
                         style={{
                           background: `color-mix(in srgb, ${color} 13%, transparent)`,
                           color,

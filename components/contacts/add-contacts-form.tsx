@@ -151,15 +151,15 @@ export function AddContactsForm({ tree, voice = false }: { tree: GroupNode[]; vo
   }
 
   return (
-    <div className="space-y-5">
-      <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+    <div className="space-y-6">
+      <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">Where is this list from?</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             Credit goes to the cell that brought the contacts
           </p>
         </div>
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-3">
           <Select
             value={teamId}
             onValueChange={(v) => {
@@ -225,10 +225,10 @@ export function AddContactsForm({ tree, voice = false }: { tree: GroupNode[]; vo
         </div>
       </div>
 
-      <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+      <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">Paste the list</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             One person per line — “Name, 080XXXXXXXX”, with an optional location:
             “Name, 080XXXXXXXX, New Hostel”. Straight from WhatsApp works.
           </p>
@@ -241,7 +241,7 @@ export function AddContactsForm({ tree, voice = false }: { tree: GroupNode[]; vo
           className="bg-secondary placeholder:text-muted-foreground/60 focus:ring-ring w-full resize-y rounded-2xl p-4 font-mono text-sm outline-none focus:ring-2"
         />
         {voice && (
-          <div className="grid gap-1.5">
+          <div className="grid gap-2">
             <HoldToSpeak
               label="Hold and say their names and numbers"
               disabled={hearing}
@@ -255,9 +255,9 @@ export function AddContactsForm({ tree, voice = false }: { tree: GroupNode[]; vo
         )}
 
         {rows.length > 0 && (
-          <ul className="max-h-56 space-y-1.5 overflow-y-auto">
+          <ul className="max-h-56 space-y-2 overflow-y-auto">
             {rows.map((r, i) => (
-              <li key={i} className="flex items-center gap-2.5 text-sm">
+              <li key={i} className="flex items-center gap-3 text-sm">
                 {r.valid ? (
                   <Icon name="success" className="size-4 shrink-0 text-[var(--team-2)]" />
                 ) : (
@@ -299,7 +299,7 @@ export function AddContactsForm({ tree, voice = false }: { tree: GroupNode[]; vo
             type="button"
             onClick={handleSave}
             disabled={!ready || pending}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             {pending && <Spinner className="size-3.5 animate-spin" />}
             {pending

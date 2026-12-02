@@ -40,15 +40,15 @@ export function TeamDonut({ teams, outcomes, large = false }: Props) {
   const reachedTotal = outcomes.reduce((n, o) => n + o.count, 0);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7 flex h-full min-w-0 flex-col">
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-8 flex h-full min-w-0 flex-col">
       <h2 className={cn("font-bold tracking-tight text-foreground", large ? "text-xl" : "text-base")}>
         Collation by Ministry Team
       </h2>
-      <p className={cn("text-label-2 mt-0.5", large ? "text-sm" : "text-xs")}>
+      <p className={cn("text-label-2 mt-1", large ? "text-sm" : "text-xs")}>
         Every soul credited to the cell & team that brought it
       </p>
 
-      <div className="mt-2 flex min-w-0 flex-wrap items-center justify-center gap-4 sm:gap-5">
+      <div className="mt-2 flex min-w-0 flex-wrap items-center justify-center gap-4 sm:gap-6">
         <div className="relative shrink-0">
           <ChartContainer config={config} className={cn("aspect-square", large ? "h-[252px]" : "h-[172px]")}>
             <PieChart>
@@ -70,12 +70,12 @@ export function TeamDonut({ teams, outcomes, large = false }: Props) {
             <span className={cn("leading-none font-bold tabular-nums", large ? "text-4xl" : "text-xl")}>
               {total.toLocaleString()}
             </span>
-            <span className={cn("text-muted-foreground mt-0.5 font-bold tracking-widest uppercase", large ? "text-[11px]" : "text-[9px]")}>
+            <span className={cn("text-muted-foreground mt-1 font-bold tracking-widest uppercase", large ? "text-[11px]" : "text-[9px]")}>
               people
             </span>
           </div>
         </div>
-        <ul className={cn("min-w-[200px] flex-1", large ? "space-y-3.5" : "space-y-2.5")}>
+        <ul className={cn("min-w-[200px] flex-1", large ? "space-y-4" : "space-y-3")}>
           {data.map((t) => (
             <li key={t.id} className={cn("flex min-w-0 items-center gap-2", large ? "text-base" : "text-sm")}>
               <span
@@ -100,7 +100,7 @@ export function TeamDonut({ teams, outcomes, large = false }: Props) {
         <p className={cn("text-muted-foreground mb-2 font-bold tracking-widest uppercase", large ? "text-xs" : "text-[10px]")}>
           Contact outcomes
         </p>
-        <div className={cn("flex w-full gap-0.5 overflow-hidden rounded-full", large ? "h-4" : "h-3")}>
+        <div className={cn("flex w-full gap-1 overflow-hidden rounded-full", large ? "h-4" : "h-3")}>
           {outcomes.map((o) => (
             <div
               key={o.outcome}
@@ -111,9 +111,9 @@ export function TeamDonut({ teams, outcomes, large = false }: Props) {
             />
           ))}
         </div>
-        <div className={cn("mt-2.5 grid grid-cols-2 gap-x-3", large ? "gap-y-2" : "gap-y-1.5")}>
+        <div className={cn("mt-3 grid grid-cols-2 gap-x-3", large ? "gap-y-2" : "gap-y-2")}>
           {outcomes.map((o) => (
-            <span key={o.outcome} className={cn("flex items-center gap-1.5", large ? "text-sm" : "text-xs")}>
+            <span key={o.outcome} className={cn("flex items-center gap-2", large ? "text-sm" : "text-xs")}>
               <span
                 className={cn("rounded-full", large ? "size-2.5" : "size-2")}
                 style={{ background: OUTCOME_COLORS[o.outcome] }}

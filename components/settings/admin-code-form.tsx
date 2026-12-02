@@ -22,15 +22,15 @@ export function AdminCodeForm() {
   }
 
   return (
-    <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+    <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
       <div>
         <h2 className="text-base font-bold">Admin access code</h2>
-        <p className="text-muted-foreground mt-0.5 text-xs">
+        <p className="text-muted-foreground mt-1 text-xs">
           The shared code admins type to sign in. Changing it takes effect
           immediately for everyone.
         </p>
       </div>
-      <form ref={formRef} action={action} className="flex flex-wrap gap-2.5">
+      <form ref={formRef} action={action} className="flex flex-wrap gap-3">
         <input
           name="code"
           type="password"
@@ -42,7 +42,7 @@ export function AdminCodeForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
         >
           {pending && <Spinner className="size-3.5 animate-spin" />}
           {pending ? "Saving…" : "Update code"}

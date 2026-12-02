@@ -165,7 +165,7 @@ export function CallDeck({ cards, eventName, inviteTemplate, handedBy }: { cards
 
   const n = cards.findIndex((c) => c.id === top.id) + 1;
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="deck-stack">
         {deck.slice(1, 3).reverse().map((id, i, arr) => (
           <div key={id} aria-hidden className="deck-card deck-under" style={{ ["--d" as string]: arr.length - i }} />
@@ -248,7 +248,7 @@ export function CallDeck({ cards, eventName, inviteTemplate, handedBy }: { cards
 function InviteState({ s }: { s: LinkSummary }) {
   const text = s.answer === "coming" ? "Said yes on their invite" : s.answer === "not_coming" ? "Said no on their invite" : "Opened their invite";
   return (
-    <p className={cn("flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-[0.8125rem] font-medium", s.answer === "coming" ? "bg-gold/20" : "bg-muted")}>
+    <p className={cn("flex w-fit items-center gap-2 rounded-full px-3 py-2 text-[0.8125rem] font-medium", s.answer === "coming" ? "bg-gold/20" : "bg-muted")}>
       <Icon name={s.answer === "coming" ? "success" : "message"} className="size-4" /> {text}
     </p>
   );

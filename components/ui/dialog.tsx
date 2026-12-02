@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Icon } from "@/components/icons"
+import { pressOrigin } from "@/lib/gsap"
 
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
@@ -26,7 +27,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-[var(--scrim)] backdrop-blur-[6px] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "dlg-scrim fixed inset-0 z-50 bg-[var(--scrim)] backdrop-blur-[6px]",
         className
       )}
       {...props}
@@ -38,15 +39,32 @@ function DialogContent({
   className,
   children,
   showClose = true,
+  ref,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & { showClose?: boolean }) {
+  // The pop-up grows out of the spot that opened it and shrinks back there on close.
+  const origin = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      if (node) {
+        const o = pressOrigin()
+        if (o) {
+          node.style.setProperty("--dlg-x", `${Math.round(o.x - window.innerWidth / 2)}px`)
+          node.style.setProperty("--dlg-y", `${Math.round(o.y - window.innerHeight / 2)}px`)
+        }
+      }
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref]
+  )
   return (
     <DialogPrimitive.Portal data-slot="dialog-portal">
       <DialogOverlay />
       <DialogPrimitive.Content
+        ref={origin}
         data-slot="dialog-content"
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-1.5rem)] max-w-[35rem] -translate-x-1/2 -translate-y-1/2 gap-5 rounded-[28px] bg-background p-6 text-foreground shadow-[var(--lift-3)] dark:bg-card dark:ring-1 dark:ring-white/10 duration-200 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 sm:p-8",
+          "fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-1.5rem)] max-w-[35rem] -translate-x-1/2 -translate-y-1/2 gap-6 glass-thick rounded-[28px] p-6 text-foreground sm:p-8",
           className
         )}
         {...props}

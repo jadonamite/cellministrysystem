@@ -50,20 +50,20 @@ export default async function FollowupsPage({
   for (const k of ["status", "team", "q"]) if (sp[k]) params.set(k, sp[k]!);
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <PageHeader
         title="Follow-ups"
         subtitle={`${rows.length.toLocaleString()} match your filters`}
       >
         <Link
           href="/contacts/calls"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-[0.875rem] font-medium text-foreground transition-colors duration-150 hover:bg-muted"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-6 text-[0.875rem] font-medium text-foreground transition-colors duration-150 hover:bg-muted"
         >
           <Icon name="cards" className="size-4" /> Work through them as cards
         </Link>
         <Link
           href="/messages"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
         >
           <Icon name="sms" className="size-3.5" /> Send SMS
         </Link>

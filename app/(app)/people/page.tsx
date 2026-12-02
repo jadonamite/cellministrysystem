@@ -18,7 +18,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
     <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <PageHeader title={root ? root.name : "People"} subtitle={root ? `People in ${root.name}` : "Everyone in every cell"} />
       {!outreachWired() ? (
-        <p className="rounded-3xl bg-card px-5 py-6 text-[0.875rem] text-label-2">Connect E-Register to see people here.</p>
+        <p className="rounded-3xl bg-card px-6 py-6 text-[0.875rem] text-label-2">Connect E-Register to see people here.</p>
       ) : (
         <PeopleView
           rows={people}

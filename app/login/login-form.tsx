@@ -79,7 +79,7 @@ function PinInput({ value, onChange }: { value: string; onChange: (val: string) 
 function ErrorLine({ text }: { text?: string }) {
   if (!text) return null;
   return (
-    <p role="alert" className="flex items-center justify-center gap-1.5 text-[0.8125rem] font-medium text-destructive">
+    <p role="alert" className="flex items-center justify-center gap-2 text-[0.8125rem] font-medium text-destructive">
       <Icon name="error" className="size-4" /> {text}
     </p>
   );
@@ -115,14 +115,14 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
   }, [known]);
 
   return (
-    <Tabs value={tab} onValueChange={(v) => setTab(v as "caller" | "admin")} className="w-full gap-7">
+    <Tabs value={tab} onValueChange={(v) => setTab(v as "caller" | "admin")} className="w-full gap-8">
       <TabsList className="grid h-12 w-full grid-cols-2">
         <TabsTrigger value="caller">Leader</TabsTrigger>
         <TabsTrigger value="admin">Admin</TabsTrigger>
       </TabsList>
 
       <TabsContent value="caller" className="mt-0">
-        <form action={callerAction} onSubmit={() => save(callerId)} className="grid gap-7">
+        <form action={callerAction} onSubmit={() => save(callerId)} className="grid gap-8">
           <input type="hidden" name="callerId" value={callerId} />
           <input type="hidden" name="pin" value={pin} />
 
@@ -146,7 +146,7 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
                 No leaders are set up yet. The admin sets a leader on each unit in the Hierarchy Tree.
               </p>
             )}
-            <div role="radiogroup" aria-label="Your name" className="flex max-h-40 flex-wrap gap-2 overflow-y-auto p-0.5">
+            <div role="radiogroup" aria-label="Your name" className="flex max-h-40 flex-wrap gap-2 overflow-y-auto p-1">
               {roster.map((c) => {
                 const on = callerId === c.id;
                 return (
@@ -177,7 +177,7 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
                 autoComplete="current-password"
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
-                className="h-12 w-full rounded-full border border-input bg-card px-5 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-label-3 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                className="h-12 w-full rounded-full border border-input bg-card px-6 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-label-3 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
               />
             </label>
           ) : (
@@ -193,7 +193,7 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
       </TabsContent>
 
       <TabsContent value="admin" className="mt-0">
-        <form action={adminAction} className="grid gap-7">
+        <form action={adminAction} className="grid gap-8">
           <label className="grid gap-3">
             <span className="px-1 text-[0.75rem] text-label-2">Access code</span>
             <input
@@ -201,7 +201,7 @@ export function LoginForm({ roster, preselect }: { roster: RosterCaller[]; prese
               type="password"
               autoComplete="current-password"
               placeholder="Enter the access code"
-              className="h-12 w-full rounded-full border border-input bg-card px-5 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-label-3 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+              className="h-12 w-full rounded-full border border-input bg-card px-6 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-label-3 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             />
           </label>
           <ErrorLine text={adminState.error} />

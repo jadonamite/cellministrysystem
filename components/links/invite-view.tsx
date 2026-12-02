@@ -44,7 +44,7 @@ export function InviteView({ code, firstName, eventName, when, venue, broughtBy,
         <h1 className="display text-[clamp(1.75rem,6vw,2.5rem)]">{eventName}</h1>
       </div>
 
-      <dl className="grid gap-4 rounded-3xl bg-card p-5 text-[0.9375rem] dark:bg-card">
+      <dl className="grid gap-4 rounded-3xl bg-card p-6 text-[0.9375rem] dark:bg-card">
         {when && (
           <Row icon="calendar" label="When">
             {when}
@@ -95,7 +95,7 @@ export function InviteView({ code, firstName, eventName, when, venue, broughtBy,
 function Row({ icon, label, children }: { icon: "calendar" | "pin" | "teams"; label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[1.5rem_1fr] gap-3">
-      <Icon name={icon} className="mt-0.5 size-5 text-band" />
+      <Icon name={icon} className="mt-1 size-5 text-band" />
       <div>
         <dt className="text-[0.75rem] text-label-2">{label}</dt>
         <dd className="m-0 font-medium">{children}</dd>

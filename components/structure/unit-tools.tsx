@@ -106,7 +106,7 @@ export function UnitTools({
       )}
 
       <Dialog open={dialog === "rename"} onOpenChange={close}>
-        <DialogContent className="max-w-[24rem] gap-5">
+        <DialogContent className="max-w-[24rem] gap-6">
           <DialogTitle className="text-[1.1875rem]">Rename {unit.name}</DialogTitle>
           <DialogDescription className="sr-only">Choose a new name</DialogDescription>
           <Field label="New name">
@@ -118,7 +118,7 @@ export function UnitTools({
       </Dialog>
 
       <Dialog open={dialog === "promote"} onOpenChange={close}>
-        <DialogContent className="max-w-[24rem] gap-5">
+        <DialogContent className="max-w-[24rem] gap-6">
           <div className="space-y-1">
             <DialogTitle className="text-[1.1875rem]">Promote {unit.name}</DialogTitle>
             <DialogDescription className="text-[0.875rem] text-label-2">
@@ -140,7 +140,7 @@ export function UnitTools({
       </Dialog>
 
       <Dialog open={dialog === "remove"} onOpenChange={close}>
-        <DialogContent className="max-w-[24rem] gap-5">
+        <DialogContent className="max-w-[24rem] gap-6">
           <div className="space-y-1">
             <DialogTitle className="text-[1.1875rem]">Remove {unit.name}?</DialogTitle>
             <DialogDescription className="text-[0.875rem] text-label-2">
@@ -148,7 +148,7 @@ export function UnitTools({
             </DialogDescription>
           </div>
           <div className="grid gap-2">
-            <button type="button" onClick={remove} className="inline-flex min-h-11 items-center justify-center rounded-full bg-destructive px-5 text-[0.9375rem] font-medium text-white">
+            <button type="button" onClick={remove} className="inline-flex min-h-11 items-center justify-center rounded-full bg-destructive px-6 text-[0.9375rem] font-medium text-white">
               Remove {unit.name}
             </button>
             <PillButton className="w-full" variant="ghost" chip={false} onClick={() => setDialog(null)}>Keep it</PillButton>

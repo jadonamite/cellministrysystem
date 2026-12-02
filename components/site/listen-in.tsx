@@ -206,13 +206,6 @@ export function ListenIn() {
 
         {/* Center Stage UI Composition */}
         <div className="relative mx-auto w-full max-w-[540px] pt-12 sm:pt-16 pb-6">
-          {/* Big background typographic watermark (mimicking the top bold lettering in reference) */}
-          <div className="pointer-events-none absolute -top-4 sm:-top-8 left-1/2 -translate-x-1/2 select-none whitespace-nowrap text-center z-0">
-            <span className="font-extrabold uppercase tracking-tight text-ink/[0.06] text-[clamp(4.5rem,14vw,8.5rem)] leading-none select-none block">
-              ZONE G
-            </span>
-          </div>
-
           {/* Carousel Next side button (matches reference image's circular right arrow) */}
           <button
             type="button"

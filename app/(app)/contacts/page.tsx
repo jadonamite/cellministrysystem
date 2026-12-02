@@ -92,9 +92,6 @@ export default async function ContactsPage({
     <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-[0.8125rem] text-label-2">
-            <span>Ministry Directory</span>
-          </div>
           <h1 className="display text-[clamp(1.75rem,3.4vw,2.125rem)]">
             Flock Roster
           </h1>
@@ -103,14 +100,18 @@ export default async function ContactsPage({
           </p>
         </div>
 
-        <PillLink href="/contacts/new" mark={<GoldDot />}>Add soul</PillLink>
+        <div className="flex items-center gap-2">
+          {/* on phones Follow-ups folds into Roster, so it is reached from here */}
+          <PillLink href="/follow-ups" variant="ghost" chip={false} className="md:hidden">Follow-ups</PillLink>
+          <PillLink href="/contacts/new" mark={<GoldDot />}>Add soul</PillLink>
+        </div>
       </div>
 
       <CallerGateProvider callerName={callerName} roster={roster}>
       <div className="bg-background/85 sticky top-0 z-20 -mx-4 space-y-3 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <CallerBar />
         {callerSeniorId && (
-          <p className="bg-primary/10 text-primary flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold">
+          <p className="bg-primary/10 text-primary flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold">
             <Icon name="teams" className="size-3.5 shrink-0" />
             Showing {callerSeniorName || "your senior cell"} only — your assigned senior cell
           </p>
@@ -119,7 +120,7 @@ export default async function ContactsPage({
       </div>
 
       {/* mobile — call queue */}
-      <div className="space-y-2.5 md:hidden">
+      <div className="space-y-3 xl:hidden">
         {pageRows.length === 0 && (
           <p className="text-muted-foreground py-8 text-center text-sm">
             No contacts match these filters.
@@ -150,7 +151,7 @@ export default async function ContactsPage({
       </div>
 
       {/* desktop — admin table */}
-      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7 hidden md:block">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-8 hidden xl:block">
         <div className="scroll-x">
           <div className="min-w-[960px]">
             <Table className="sticky-first">
@@ -184,7 +185,7 @@ export default async function ContactsPage({
                       </TableCell>
                       <TableCell>
                         <span
-                          className="rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap"
+                          className="rounded-full px-3 py-1 text-[11px] font-semibold whitespace-nowrap"
                           style={{
                             background: `color-mix(in srgb, ${color} 13%, transparent)`,
                             color,

@@ -111,10 +111,10 @@ export function CallerManager({
   }
 
   return (
-    <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+    <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
       <div>
         <h2 className="text-base font-bold">Callers</h2>
-        <p className="text-muted-foreground mt-0.5 text-xs">
+        <p className="text-muted-foreground mt-1 text-xs">
           Register the volunteers working the phones — each signs in once per device with their PIN.
           Assign a senior cell to scope their call queue, or leave it open for all cells.
         </p>
@@ -123,7 +123,7 @@ export function CallerManager({
       {callers.length > 0 && (
         <ul className="divide-border/60 divide-y">
           {callers.map((c) => (
-            <li key={c.id} className="flex flex-wrap items-center gap-2.5 py-2.5">
+            <li key={c.id} className="flex flex-wrap items-center gap-3 py-3">
               <span className="min-w-0 flex-1 text-sm font-semibold">{c.name}</span>
               <Select
                 value={c.seniorCellId ?? ALL_ACCESS}
@@ -132,7 +132,7 @@ export function CallerManager({
               >
                 <SelectTrigger className="h-11 w-[200px] rounded-full text-xs">
                   {assigningId === c.id ? (
-                    <span className="text-muted-foreground inline-flex items-center gap-1.5">
+                    <span className="text-muted-foreground inline-flex items-center gap-2">
                       <Spinner className="size-3.5 animate-spin" /> Saving…
                     </span>
                   ) : (
@@ -173,7 +173,7 @@ export function CallerManager({
         </ul>
       )}
 
-      <div className="flex flex-wrap items-end gap-2.5">
+      <div className="flex flex-wrap items-end gap-3">
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -206,7 +206,7 @@ export function CallerManager({
           type="button"
           onClick={submit}
           disabled={pending || name.trim().length < 2 || pin.length !== 4}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
         >
           {pending ? <Spinner className="size-3.5 animate-spin" /> : <Icon name="user-plus" className="size-3.5" />}
           Register

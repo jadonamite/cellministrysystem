@@ -13,11 +13,10 @@ interface Props {
 }
 
 // The overview's one focal line: the event, with the week and the main action beside it.
-export function DashboardHeader({ adminName, eventName, week, totalWeeks, contacts, teams, target }: Props) {
+export function DashboardHeader({ eventName, week, totalWeeks, contacts, teams, target }: Props) {
   return (
     <header className="flex flex-wrap items-end justify-between gap-4">
       <div className="grid min-w-0 gap-2">
-        <p className="text-[0.8125rem] text-label-2">Good day, {adminName}</p>
         <h1 className="display truncate text-[clamp(1.75rem,3.4vw,2.125rem)]">{eventName}</h1>
         <p className="text-[0.8125rem] text-label-2">
           {contacts.toLocaleString()} souls across {teams} ministry teams · target {target.toLocaleString()}

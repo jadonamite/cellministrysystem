@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { Hero } from "@/components/site/hero";
 import { Preloader } from "./Preloader";
+import { gsap } from "@/lib/gsap";
 
 // The opening, then the photo hero. Smooth scrolling starts once the opening has finished.
-export function FrontPage() {
+export function FrontPage({ photos }: { photos: string[] }) {
   const [reduced, setReduced] = useState<boolean | null>(null);
   const [ready, setReady] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -41,50 +42,35 @@ export function FrontPage() {
   }, [reduced]);
 
   useEffect(() => { if (reduced) setOpened(true); }, [reduced]);
-  useDecodeHeadings(opened);
+  useFlowHeadings(opened);
   useBackgroundShift();
 
   const open = () => { lenis.current?.start(); setOpened(true); };
 
   return (
     <>
-      {reduced === false && <Preloader ready={ready} onDone={open} />}
+      {reduced === false && <Preloader photos={photos} ready={ready} onDone={open} />}
       <Hero opened={opened} />
     </>
   );
 }
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-// Section headings scramble through random characters, then settle left to right as they come into view.
-function useDecodeHeadings(on: boolean) {
+// Section headings flow in as they come into view: each rises a little while it is revealed from its
+// baseline up, on the same long glide as the rest of the site.
+function useFlowHeadings(on: boolean) {
   useEffect(() => {
     if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const heads = Array.from(document.querySelectorAll<HTMLElement>("section h2.display"));
-    const frames: number[] = [];
-    const run = (h: HTMLElement) => {
-      h.setAttribute("aria-label", h.textContent ?? "");
-      const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-      const nodes: { n: Text; text: string }[] = [];
-      while (walker.nextNode()) nodes.push({ n: walker.currentNode as Text, text: walker.currentNode.textContent ?? "" });
-      const total = nodes.reduce((a, x) => a + x.text.length, 0);
-      const start = performance.now(), dur = 700 + total * 18;
-      const tick = (now: number) => {
-        const settled = Math.floor(((now - start) / dur) * total);
-        let i = 0;
-        for (const { n, text } of nodes) {
-          n.textContent = Array.from(text, (c) => (i++ < settled || c === " " || c === " ") ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join("");
-        }
-        if (settled < total) frames.push(requestAnimationFrame(tick));
-        else for (const { n, text } of nodes) n.textContent = text;
-      };
-      frames.push(requestAnimationFrame(tick));
-    };
+    gsap.set(heads, { clipPath: "inset(0% 0% 100% 0%)", y: 40 });
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); run(e.target as HTMLElement); }
-    }, { rootMargin: "0px 0px -20% 0px" });
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        gsap.to(e.target, { clipPath: "inset(0% 0% -20% 0%)", y: 0, duration: 1.2, ease: "expo.out", clearProps: "clipPath,transform" });
+      }
+    }, { rootMargin: "0px 0px -15% 0px" });
     heads.forEach((h) => io.observe(h));
-    return () => { io.disconnect(); frames.forEach(cancelAnimationFrame); };
+    return () => io.disconnect();
   }, [on]);
 }
 

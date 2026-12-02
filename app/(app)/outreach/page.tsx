@@ -39,7 +39,7 @@ export default async function DashboardPage() {
       0
     );
     return (
-      <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         <PageHeader title={`Hello, ${adminName}`} subtitle={activeEvent.name} />
         <div className="card-soft bg-card flex flex-col items-center gap-3 rounded-3xl px-6 py-16 text-center">
           <span className="bg-accent text-accent-foreground flex size-12 items-center justify-center rounded-2xl">
@@ -54,7 +54,7 @@ export default async function DashboardPage() {
           </p>
           <Link
             href="/events"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer mt-2"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer mt-2"
           >
             Switch event
           </Link>
@@ -151,7 +151,7 @@ export default async function DashboardPage() {
   const due = dueFollowups(contacts, plan);
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <DashboardHeader
         adminName={adminName}
         eventName={activeEvent.name}
@@ -169,13 +169,13 @@ export default async function DashboardPage() {
             Event in {Math.max(plan.days - plan.todayIndex - 1, 0)} day
             {Math.max(plan.days - plan.todayIndex - 1, 0) === 1 ? "" : "s"}
           </p>
-          <p className="mt-1.5 text-lg leading-none font-bold tabular-nums">
+          <p className="mt-2 text-lg leading-none font-bold tabular-nums">
             {reached.length.toLocaleString()}
             <span className="text-muted-foreground text-xs font-semibold">
               {" "}/ {plan.target.toLocaleString()} reached
             </span>
           </p>
-          <div className="bg-secondary mt-2.5 h-2 w-full overflow-hidden rounded-full">
+          <div className="bg-secondary mt-3 h-2 w-full overflow-hidden rounded-full">
             <div
               className="bg-primary h-full rounded-full"
               style={{ width: `${plan.target ? Math.min(Math.round((reached.length / plan.target) * 100), 100) : 0}%` }}
@@ -197,7 +197,7 @@ export default async function DashboardPage() {
         rollup={rollup}
         teamColorOf={teamColorOf}
       >
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
             <OutreachChart daily={daily} pace={pace} planWeeks={plan.weeks} />
           </div>

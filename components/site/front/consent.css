@@ -1,7 +1,7 @@
 /* Cookie notice: a small midnight panel, bottom right, button from the pill kit. */
 .consent {
   position: fixed; z-index: 50;
-  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  right: max(1rem, env(safe-area-inset-right)); top: max(1rem, env(safe-area-inset-top)); /* top corner: clear of the headline and the Sign in bar */
   max-width: 22rem; margin-left: 1rem;
   display: grid; gap: 0.75rem; padding: 1rem;
   background: rgb(7 11 36 / 0.92); color: #f6ebde;

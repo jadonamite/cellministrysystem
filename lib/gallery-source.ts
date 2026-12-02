@@ -121,6 +121,16 @@ export async function galleryPool(): Promise<GalleryPhoto[]> {
   }
 }
 
+/** Every photo in the pool as a ready-to-use source, for pickers. */
+export async function gallerySources(): Promise<{ src: string; alt: string; event: string }[]> {
+  const pool = await galleryPool();
+  return pool.map((p) => ({
+    src: p.image.kind === "local" ? p.image.src.src : `/gallery-photo/${p.image.id}/960`,
+    alt: p.alt,
+    event: p.event,
+  }));
+}
+
 /** This window's selection: the same for everyone, different every ROTATE_HOURS. */
 export async function galleryNow(now = Date.now()): Promise<GalleryPhoto[]> {
   const pool = await galleryPool();

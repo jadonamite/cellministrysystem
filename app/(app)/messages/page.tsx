@@ -28,7 +28,7 @@ export default async function MessagesPage() {
     .map((t) => ({ id: t.id, name: t.name }));
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <PageHeader
         title="Send SMS"
         subtitle="Personalized invites to a chosen audience — one message per person, valid numbers only"

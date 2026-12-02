@@ -27,9 +27,9 @@ export function TeamActivityChart({ daily, color }: Props) {
   } satisfies ChartConfig;
 
   return (
-    <div className="card-soft bg-card rounded-3xl p-5 sm:p-6">
+    <div className="card-soft bg-card rounded-3xl p-6 sm:p-6">
       <h2 className="text-base font-bold">Daily activity</h2>
-      <p className="text-muted-foreground mt-0.5 text-xs">
+      <p className="text-muted-foreground mt-1 text-xs">
         This team&apos;s contacts reached per day, by channel
       </p>
       <div className="scroll-x mt-4">

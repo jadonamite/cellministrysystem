@@ -13,13 +13,13 @@ export function LinkShell({ photo, children }: { photo: StaticImageData; childre
           <Image src={photo} alt="" fill priority placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_30%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgb(4_6_26/0.4)] to-transparent to-40% md:hidden" />
         </figure>
-        <div className="relative z-10 -mt-8 flex flex-1 flex-col rounded-t-[28px] bg-background px-5 pt-3 pb-8 md:mt-0 md:rounded-none md:px-6 md:pt-2">
+        <div className="relative z-10 -mt-8 flex flex-1 flex-col rounded-t-[28px] bg-background px-6 pt-3 pb-8 md:mt-0 md:rounded-none md:px-6 md:pt-2">
           <div aria-hidden className="mx-auto mb-2 h-1 w-10 rounded-full bg-border md:hidden" />
           <Link href="/" className="absolute top-[-22svh] left-4 flex min-h-11 items-center gap-3 text-[#F6EBDE] md:static md:text-foreground" aria-label="BLWZONEG home">
             <Image src={badge} alt="" width={32} height={32} className="size-8 rounded-full" />
             <span className="display text-[0.875rem] tracking-[0.02em]">BLWZONEG</span>
           </Link>
-          <main className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center gap-7 py-6 md:py-10">
+          <main className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center gap-8 py-6 md:py-12">
             <StatusProvider>{children}</StatusProvider>
           </main>
         </div>

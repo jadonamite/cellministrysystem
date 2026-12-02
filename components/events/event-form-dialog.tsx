@@ -97,7 +97,7 @@ export function EventFormDialog({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
         >
           <Icon name="add" className="size-3.5" /> New event
         </button>
@@ -105,7 +105,7 @@ export function EventFormDialog({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="bg-secondary text-secondary-foreground hover:bg-secondary/70 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors"
+          className="bg-secondary text-secondary-foreground hover:bg-secondary/70 inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition-colors"
         >
           <Icon name="edit" className="size-3.5" /> Edit
         </button>
@@ -201,7 +201,7 @@ export function EventFormDialog({
 
           <div className="flex items-center justify-between gap-3">
             {error ? (
-              <span className="text-destructive flex items-center gap-1.5 text-xs font-semibold">
+              <span className="text-destructive flex items-center gap-2 text-xs font-semibold">
                 <Icon name="error" className="size-4" /> {error}
               </span>
             ) : (
@@ -211,7 +211,7 @@ export function EventFormDialog({
               type="button"
               onClick={submit}
               disabled={pending}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
             >
               {pending && <Spinner className="size-3.5 animate-spin" />}
               {pending ? "Saving…" : mode === "add" ? "Create event" : "Save changes"}

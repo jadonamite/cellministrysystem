@@ -5,7 +5,7 @@ import wednesday from "@/public/images/zoneg/flyers/wednesday-service.jpg";
 import growthPattern from "@/public/images/zoneg/flyers/growth-pattern.jpg";
 import luxuriantGrowth from "@/public/images/zoneg/flyers/luxuriant-growth.jpg";
 import nuggets from "@/public/images/zoneg/sunday-nuggets.jpg";
-import lift from "@/public/images/zoneg/lift-confirmed.jpg";
+import ippc from "@/public/images/zoneg/ippc-2026.jpg";
 import laughingPair from "@/public/images/zoneg/live/laughing-pair.jpg";
 import agbadaSmile from "@/public/images/zoneg/live/agbada-smile.jpg";
 import singerPink from "@/public/images/zoneg/live/singer-pink.jpg";
@@ -110,16 +110,16 @@ export const LISTEN = {
 };
 
 export const LIVE_EVENT = {
-  name: "LIFT",
-  expansion: "Launch, Ignite, Forward, Takeover",
-  host: "BLW Campus Ministry, Nigeria Region",
-  speaker: "Pastor Doyin Dennis Oshideko",
-  speakerNote: "Confirmed",
-  date: "Date to be announced",
-  flyer: lift as StaticImageData,
-  flyerAlt: "LIFT flyer: Pastor Doyin Dennis Oshideko confirmed",
-  placeholder: true,
-};
+  name: "IPPC 2026",
+  expansion: "International Pastors' and Partners' Conference",
+  host: "Christ Embassy (LoveWorld), Lagos",
+  speaker: "Pastor Chris Oyakhilome",
+  speakerNote: "",
+  date: "9 to 15 November 2026",
+  flyer: ippc as StaticImageData,
+  flyerAlt: "IPPC 2026 flyer: Pastor Chris Oyakhilome, International Pastors' and Partners' Conference, 9th to 15th November 2026",
+  placeholder: false,
+}
 
 /** Bundled candid photos: the gallery's fallback until the Drive source is configured. */
 export type GalleryItem = {

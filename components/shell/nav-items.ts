@@ -35,6 +35,12 @@ export function navFor(role: string | undefined, unit?: NavUnit): NavItem[] {
   return role === "caller" ? LEADER_NAV : ADMIN_NAV;
 }
 
+// The phone dock holds five at most: Follow-ups folds into Roster, which links to it at the top.
+export function dockFor(role: string | undefined, unit?: NavUnit): NavItem[] {
+  const items = navFor(role, unit);
+  return items.length > 5 ? items.filter((i) => i.href !== "/follow-ups") : items;
+}
+
 export function homeFor(role: string | undefined, unit?: NavUnit): string {
   if (role === "leader" && unit) return "/dashboard";
   return role === "caller" ? "/contacts" : "/dashboard";

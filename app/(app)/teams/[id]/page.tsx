@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { UnitTools } from "@/components/structure/unit-tools";
 import { LeaderPanel } from "@/components/structure/leader-panel";
+import { UnitCover } from "@/components/structure/unit-cover";
+import { gallerySources } from "@/lib/gallery-source";
+import { getUnits } from "@/lib/groups";
 import { chainOf, loadStructure } from "@/lib/structure";
 import { counts, loadPeople } from "@/lib/people";
 import { subtree } from "@/lib/units";
@@ -21,7 +24,10 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
   const row = s.rows.find((r) => r.id === id);
   if (!row || !s.tenantId) notFound();
 
-  const [chain, credential, people] = await Promise.all([chainOf(s.tenantId, id), credentialForUnit(s.tenantId, id), loadPeople(s)]);
+  const [chain, credential, people, units, photos] = await Promise.all([
+    chainOf(s.tenantId, id), credentialForUnit(s.tenantId, id), loadPeople(s), getUnits(s.tenantId), gallerySources(),
+  ]);
+  const photo = units.find((u) => u._id === id)?.photo ?? null;
   const branch = new Set(subtree(s.groups, id).map((g) => g._id));
   const mine = people.filter((p) => p.unitId && branch.has(p.unitId));
   const n = counts(mine);
@@ -58,7 +64,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
           </nav>
         )}
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="grid gap-1.5">
+          <div className="grid gap-2">
             <h1 className="display text-[clamp(2rem,5vw,2.75rem)] break-words">{row.name}</h1>
             <p className="text-[0.875rem] text-label-2">
               {row.level}
@@ -66,6 +72,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
             </p>
           </div>
         </div>
+        <UnitCover unitId={row.id} name={row.name} photo={photo} photos={photos} canEdit={s.isAdmin || isOwn || canEdit} />
         <UnitTools
           unit={{ id: row.id, name: row.name, level: row.level, levelRank: row.levelRank, kind: row.kind, parentId: row.parentId }}
           levels={levels}
@@ -91,7 +98,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
       )}
 
       {excos.length > 0 && (
-        <section className="grid gap-3 rounded-3xl bg-card p-5 sm:p-6" aria-labelledby="excos-h">
+        <section className="grid gap-3 rounded-3xl bg-card p-6 sm:p-6" aria-labelledby="excos-h">
           <h2 id="excos-h" className="text-[0.8125rem] font-medium text-label-2">Excos</h2>
           <ul className="grid gap-2 sm:grid-cols-2">
             {excos.map((p) => (
@@ -120,7 +127,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
             <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-card">
               {children.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/teams/${c.id}`} className="flex min-h-14 items-center gap-3 px-5 py-2.5 hover:bg-muted">
+                  <Link href={`/teams/${c.id}`} className="flex min-h-14 items-center gap-3 px-6 py-3 hover:bg-muted">
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[0.9375rem] font-semibold">{c.name}</span>
                       <span className="block truncate text-[0.75rem] text-label-2">
@@ -130,7 +137,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
                     </span>
                     <span
                       className={cn(
-                        "shrink-0 rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold",
+                        "shrink-0 rounded-full px-3 py-1 text-[0.6875rem] font-semibold",
                         c.kind === "department" ? "bg-gold/20" : "bg-muted text-label-2"
                       )}
                     >
@@ -142,7 +149,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
               ))}
             </ul>
           ) : (
-            <p className="rounded-3xl bg-card px-5 py-6 text-[0.875rem] text-label-2">
+            <p className="rounded-3xl bg-card px-6 py-6 text-[0.875rem] text-label-2">
               Nothing under {row.name} yet. Use Add under {row.name} to register a cell or a department.
             </p>
           )}

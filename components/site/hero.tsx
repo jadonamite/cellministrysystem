@@ -92,7 +92,7 @@ export function Hero({ opened = true }: { opened?: boolean }) {
           animate={opened ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.9, ease: ARRIVE }}
         >
-          <FitWord className="hero-stroke" text="Zone G" />
+          <FitWord className="hero-stroke" text="Zone G" phoneGutter={0} phoneScale={1.4} />
         </motion.div>
       </motion.div>
 

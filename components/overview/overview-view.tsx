@@ -15,6 +15,8 @@ import { fileReportAction } from "@/app/(app)/dashboard/actions";
 import type { Attention, DashData, Detail, IconKey, Tile } from "@/lib/reports";
 import type { Group } from "@/lib/people";
 import { cn } from "@/lib/utils";
+import { Count } from "@/components/motion/count";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const ICON: Record<IconKey, typeof ChurchIcon> = {
   UserPlus: UserPlusIcon, EnvelopeSimple: EnvelopeSimpleIcon, Briefcase: BriefcaseIcon, Church: ChurchIcon,
@@ -39,7 +41,7 @@ type UnitOpt = { id: string; name: string; level: string; depth: number };
  * The overview: one big number, one gauge, three tiles at a time. Everything else lives one tap away
  * in a pop-up: a tile's detail, the cells that need attention, the unit picker and the weekly report.
  */
-export function OverviewView({ data, units, canPick }: { data: DashData; units: UnitOpt[]; canPick: boolean }) {
+export function OverviewView({ data, units, canPick, greeting }: { data: DashData; units: UnitOpt[]; canPick: boolean; greeting: string }) {
   const [hero, setHero] = useState<Group>("member");
   const [tab, setTab] = useState(data.tabs[1].key);
   const [open, setOpen] = useState<null | { kind: "tile"; tile: Tile } | { kind: "attention" } | { kind: "unit" } | { kind: "report" }>(null);
@@ -53,15 +55,18 @@ export function OverviewView({ data, units, canPick }: { data: DashData; units: 
     <div className="ov">
       <div className="ov-light" aria-hidden />
       <section className="ov-top">
-        <div>
-          {canPick ? (
-            <button type="button" className="ov-title" onClick={() => setOpen({ kind: "unit" })} aria-label={`${data.unit.name}. Show another unit`}>
-              {data.unit.name} <CaretDownIcon weight="bold" size={24} />
-            </button>
-          ) : (
-            <h1 className="ov-title" style={{ cursor: "default" }}>{data.unit.name}</h1>
-          )}
-          <p className="ov-level">{data.unit.level}</p>
+        <div data-rise>
+          <p className="ov-greet">{greeting}</p>
+          <div className="ov-name">
+            <span className="ov-level">{data.unit.level}</span>
+            {canPick ? (
+              <button type="button" className="ov-title" onClick={() => setOpen({ kind: "unit" })} aria-label={`${data.unit.level} ${data.unit.name}. Show another unit`}>
+                {data.unit.name} <CaretDownIcon weight="bold" size={24} />
+              </button>
+            ) : (
+              <h1 className="ov-title" style={{ cursor: "default" }}>{data.unit.name}</h1>
+            )}
+          </div>
           <div className="ov-pills" role="tablist" aria-label="Who to count">
             {HERO.map((x) => (
               <button key={x.key} type="button" role="tab" aria-selected={hero === x.key} className="ov-pill" onClick={() => setHero(x.key)}>
@@ -72,25 +77,28 @@ export function OverviewView({ data, units, canPick }: { data: DashData; units: 
           <div className="ov-hero">
             <div>
               <div className="ov-delta">{h.delta}</div>
-              <div className="ov-score" aria-label={`${h.n} ${sub}`}>{h.n}</div>
+              <div className="ov-score" aria-label={`${h.n} ${sub}`}><Count value={h.n} /></div>
             </div>
             <Gauge pct={data.gauge.pct} label={data.gauge.label} />
           </div>
         </div>
 
-        <div>
-          <div className="ov-tabs" role="tablist" aria-label="Figures">
-            {data.tabs.map((t) => (
-              <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className="ov-pill" onClick={() => setTab(t.key)}>
-                {t.label}
-              </button>
-            ))}
+        <div data-rise>
+          <div className="ov-tabrow">
+            <div className="ov-tabs" role="tablist" aria-label="Figures">
+              {data.tabs.map((t) => (
+                <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className="ov-pill" onClick={() => setTab(t.key)}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <ThemeToggle />
           </div>
           <div className="ov-grid" key={tab}>
-            {tiles.map((t) => {
+            {tiles.map((t, i) => {
               const Ic = ICON[t.icon];
               return (
-                <article key={t.key} className={cn("ov-tile", t.glass && "is-glass")}>
+                <article key={t.key} className={cn("ov-tile", t.glass && "is-glass")} style={{ ["--i" as string]: i }}>
                   <div className="ov-head">
                     <span className="ov-ic" aria-hidden>
                       <Ic weight="fill" size={18} />
@@ -102,7 +110,7 @@ export function OverviewView({ data, units, canPick }: { data: DashData; units: 
                   </div>
                   <div>
                     <div className="ov-lab">{t.label}</div>
-                    <div className="ov-val"><span className="n">{t.value}</span><small>{t.unit}</small></div>
+                    <div className="ov-val"><Count className="n" value={t.value} /><small>{t.unit}</small></div>
                   </div>
                 </article>
               );
@@ -142,16 +150,14 @@ export function OverviewView({ data, units, canPick }: { data: DashData; units: 
 
 function Gauge({ pct, label }: { pct: number; label: string }) {
   // Semicircle from left to right; the dark arc covers pct of it.
-  const a = Math.PI * (1 - Math.min(Math.max(pct, 0), 100) / 100);
-  const x = 105 + 90 * Math.cos(a);
-  const y = 120 - 90 * Math.sin(a);
+  const p = Math.min(Math.max(pct, 0), 100);
   return (
     <div className="ov-gauge" role="img" aria-label={`${pct}% ${label}`}>
       <svg viewBox="0 0 210 130" aria-hidden>
         <path d="M15 120 A90 90 0 0 1 195 120" fill="none" stroke="var(--ov-line)" strokeWidth="10" />
-        {pct > 0 && <path d={`M15 120 A90 90 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`} fill="none" stroke="var(--ov-ink)" strokeWidth="10" />}
+        <path className="ov-arc" d="M15 120 A90 90 0 0 1 195 120" pathLength={100} fill="none" stroke="var(--ov-ink)" strokeWidth="10" style={{ strokeDashoffset: 100 - p }} />
       </svg>
-      <div className="v"><b>{pct}%</b>{label}</div>
+      <div className="v"><b><Count value={`${pct}%`} /></b>{label}</div>
     </div>
   );
 }
@@ -166,7 +172,7 @@ function History({ history }: { history: { date: string; n: number }[] }) {
   const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
   const any = shown.some((p) => p.n > 0);
   return (
-    <section className="ov-band" aria-labelledby="ov-hist">
+    <section className="ov-band" aria-labelledby="ov-hist" data-rise>
       <span className="ov-notch" aria-hidden />
       <div className="ov-bhead">
         <h2 id="ov-hist">Sunday history</h2>
@@ -185,7 +191,7 @@ function History({ history }: { history: { date: string; n: number }[] }) {
               key={p.date}
               type="button"
               className={cn(i === at && "is-on")}
-              style={{ ["--h" as string]: `${(p.n / top) * 100}%` }}
+              style={{ ["--h" as string]: `${(p.n / top) * 100}%`, ["--i" as string]: i }}
               aria-label={`Sunday ${fmt(p.date)}: ${p.n}`}
               onMouseEnter={() => setPick(i)}
               onFocus={() => setPick(i)}
@@ -211,7 +217,7 @@ function History({ history }: { history: { date: string; n: number }[] }) {
   );
 }
 
-const sheet = "ov-sheet max-w-[34rem] gap-5 rounded-[32px] p-6";
+const sheet = "ov-sheet max-w-[34rem] gap-6 rounded-[32px] p-6";
 
 function DetailSheet({ detail }: { detail: Detail }) {
   const [list, setList] = useState(0);
@@ -230,7 +236,7 @@ function DetailSheet({ detail }: { detail: Detail }) {
 
   return (
     <DialogContent className={sheet} data-print>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <DialogTitle className="text-[1.375rem] font-medium">{detail.title}</DialogTitle>
         <div className="ov-big"><b>{detail.big}</b></div>
         <DialogDescription className="text-[0.875rem] text-label-2">{detail.note}</DialogDescription>
@@ -255,7 +261,7 @@ function DetailSheet({ detail }: { detail: Detail }) {
       )}
       {detail.lists.length > 0 && (
         <div className="space-y-2">
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="List" data-noprint>
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="List" data-noprint>
             {detail.lists.map((l, i) => (
               <button key={l.label} type="button" role="tab" aria-selected={i === list} onClick={() => setList(i)}
                 className={cn("min-h-11 rounded-full border px-4 text-[0.8125rem]", i === list ? "border-foreground bg-foreground text-background" : "border-border")}>
@@ -282,8 +288,8 @@ function DetailSheet({ detail }: { detail: Detail }) {
         {detail.peopleHref && <PillButton onClick={() => (window.location.href = detail.peopleHref!)}>Open in People</PillButton>}
         {current && current.people.length > 0 && (
           <>
-            <button type="button" onClick={csv} className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-[0.875rem] hover:border-label-3">CSV</button>
-            <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-[0.875rem] hover:border-label-3">PDF</button>
+            <button type="button" onClick={csv} className="inline-flex min-h-11 items-center rounded-full border border-border px-6 text-[0.875rem] hover:border-label-3">CSV</button>
+            <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center rounded-full border border-border px-6 text-[0.875rem] hover:border-label-3">PDF</button>
           </>
         )}
       </div>
@@ -303,9 +309,9 @@ function AttentionSheet({ items }: { items: Attention[] }) {
         </DialogDescription>
       </div>
       {items.length > 0 && (
-        <ul className="grid max-h-[60vh] gap-2.5 overflow-y-auto">
+        <ul className="grid max-h-[60vh] gap-3 overflow-y-auto">
           {items.map((a, i) => (
-            <li key={`${a.unitId}-${a.fix}`} className={cn("grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-3xl bg-gradient-to-br px-5 py-4 text-white", TINTS[i % 3])}>
+            <li key={`${a.unitId}-${a.fix}`} className={cn("grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-3xl bg-gradient-to-br px-6 py-4 text-white", TINTS[i % 3])}>
               <span className="min-w-0">
                 <span className="block truncate text-[1.0625rem] font-medium">{a.name}</span>
                 <span className="block text-[0.8125rem] text-white/75">{a.why}</span>
@@ -390,13 +396,13 @@ function ReportSheet({ cells, reported, week, onDone, onRetry }: { cells: { id: 
         <DialogDescription className="text-[0.875rem] text-label-2">Week of {weekLabel}. Filing again replaces it.</DialogDescription>
       </div>
       {cells.length > 1 && (
-        <label className="grid gap-1.5">
+        <label className="grid gap-2">
           <span className="text-[0.8125rem] text-label-2">Cell</span>
           <SelectMenu label="Cell" value={cell} onChange={setCell} options={cells.map((c) => ({ value: c.id, label: c.name, hint: reported.includes(c.id) ? "Filed" : undefined }))} />
         </label>
       )}
       <fieldset className="grid gap-2">
-        <legend className="mb-1.5 text-[0.8125rem] text-label-2">Did the cell meeting hold?</legend>
+        <legend className="mb-2 text-[0.8125rem] text-label-2">Did the cell meeting hold?</legend>
         <div className="grid grid-cols-2 gap-2" role="radiogroup">
           {[true, false].map((v) => (
             <button key={String(v)} type="button" role="radio" aria-checked={held === v} onClick={() => setHeld(v)}
@@ -408,17 +414,17 @@ function ReportSheet({ cells, reported, week, onDone, onRetry }: { cells: { id: 
       </fieldset>
       {held && (
         <>
-          <label className="grid gap-1.5">
+          <label className="grid gap-2">
             <span className="text-[0.8125rem] text-label-2">Which meeting</span>
             <SelectMenu label="Which meeting" value={meeting} onChange={setMeeting} placeholder="Choose" options={MEETINGS} />
           </label>
-          <label className="grid gap-1.5">
+          <label className="grid gap-2">
             <span className="text-[0.8125rem] text-label-2">How many came</span>
             <input className={field} inputMode="numeric" value={attended} onChange={(e) => setAttended(e.target.value.replace(/\D/g, "").slice(0, 3))} />
           </label>
         </>
       )}
-      <label className="grid gap-1.5">
+      <label className="grid gap-2">
         <span className="text-[0.8125rem] text-label-2">Tuesday prayer meeting: how many came</span>
         <input className={field} inputMode="numeric" value={tuesday} onChange={(e) => setTuesday(e.target.value.replace(/\D/g, "").slice(0, 3))} placeholder="Leave empty if you don't know" />
       </label>

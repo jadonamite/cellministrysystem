@@ -75,9 +75,9 @@ export function HandoffView({ code, name, phone, by, broughtBy, cell, last, mess
       </div>
 
       {done ? (
-        <p className="rounded-3xl bg-muted p-5 text-center text-[0.9375rem]">Thank you. {by} has it. You can close this page.</p>
+        <p className="rounded-3xl bg-muted p-6 text-center text-[0.9375rem]">Thank you. {by} has it. You can close this page.</p>
       ) : (
-        <div className="grid gap-5 rounded-3xl bg-card p-5">
+        <div className="grid gap-6 rounded-3xl bg-card p-6">
           <fieldset className="grid gap-2">
             <legend className="mb-2 text-[0.8125rem] font-semibold">What happened?</legend>
             <div className="flex flex-wrap gap-2">
@@ -96,7 +96,7 @@ export function HandoffView({ code, name, phone, by, broughtBy, cell, last, mess
                 ))}
               </div>
               {answer === "call_back_later" && (
-                <label className="mt-2 grid gap-1.5 text-[0.8125rem] text-label-2">
+                <label className="mt-2 grid gap-2 text-[0.8125rem] text-label-2">
                   Call back on
                   <input type="date" value={callBackAt} onChange={(e) => setCallBackAt(e.target.value)} className="h-11 rounded-full border border-input bg-background px-4 text-foreground" />
                 </label>
@@ -104,11 +104,11 @@ export function HandoffView({ code, name, phone, by, broughtBy, cell, last, mess
             </fieldset>
           )}
 
-          <label className="grid gap-1.5 text-[0.8125rem] text-label-2">
+          <label className="grid gap-2 text-[0.8125rem] text-label-2">
             Anything {by} should know (optional)
             <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} className="rounded-2xl border border-input bg-background px-4 py-3 text-[0.9375rem] text-foreground" />
           </label>
-          <label className="grid gap-1.5 text-[0.8125rem] text-label-2">
+          <label className="grid gap-2 text-[0.8125rem] text-label-2">
             Your name
             <input value={helper} onChange={(e) => setHelper(e.target.value)} maxLength={60} autoComplete="name" className="h-11 rounded-full border border-input bg-background px-4 text-[0.9375rem] text-foreground" />
           </label>

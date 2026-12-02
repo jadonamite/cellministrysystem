@@ -57,7 +57,7 @@ export function AddUnitDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[26rem] gap-5">
+      <DialogContent className="max-w-[26rem] gap-6">
         <div className="space-y-1">
           <DialogTitle className="text-[1.1875rem]">Add under {parent.name}</DialogTitle>
           <DialogDescription className="text-[0.875rem] text-label-2">

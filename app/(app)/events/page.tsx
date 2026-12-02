@@ -3,7 +3,7 @@ import { Icon } from "@/components/icons";
 import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { fmtEventDay, pickEvent } from "@/lib/events";
-import { loadEvents } from "@/lib/live-data";
+import { loadEvents, activePlanWindow } from "@/lib/live-data";
 import { loadAppData } from "@/lib/page-data";
 import { setActiveEvent } from "./actions";
 import { EventFormDialog } from "@/components/events/event-form-dialog";
@@ -23,15 +23,32 @@ export default async function EventsPage() {
   const activeId = pickEvent(events, store.get("active_event")?.value).id;
   const { contacts } = await loadAppData();
   const reached = contacts.filter((c) => c.contactedDay !== null).length;
+  const plan = await activePlanWindow();
+  const daysLeft = Math.max(plan.days - plan.todayIndex - 1, 0);
+  const reachPct = plan.target ? Math.min(Math.round((reached / plan.target) * 100), 100) : 0;
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <PageHeader
         title="Events"
         subtitle="Each event runs its own outreach campaign — the dashboard follows the active one"
       >
         <EventFormDialog mode="add" />
       </PageHeader>
+
+      <section aria-label="Reach so far" className="card-soft bg-card rounded-3xl p-6 sm:p-6">
+        <p className="text-label-2 text-[0.8125rem] font-medium">
+          Event in {daysLeft} day{daysLeft === 1 ? "" : "s"}
+        </p>
+        <p className="mt-2 text-[2rem] leading-none font-bold tabular-nums">
+          {reached.toLocaleString()}
+          <span className="text-label-2 text-[0.9375rem] font-semibold"> / {plan.target.toLocaleString()}</span>
+        </p>
+        <div className="bg-muted mt-4 h-2 w-full overflow-hidden rounded-full">
+          <div className="bg-gold h-full rounded-full" style={{ width: `${reachPct}%` }} />
+        </div>
+        <p className="text-label-2 mt-2 text-[0.8125rem]">{reachPct}% of the reach target</p>
+      </section>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {events.map((e) => {
@@ -45,14 +62,14 @@ export default async function EventsPage() {
             <div
               key={e.id}
               className={cn(
-                "card-soft bg-card rounded-3xl p-5 sm:p-6",
+                "card-soft bg-card rounded-3xl p-6 sm:p-6",
                 active && "ring-primary ring-2"
               )}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold">{e.name}</h2>
-                  <p className="text-muted-foreground mt-0.5 text-xs">
+                  <p className="text-muted-foreground mt-1 text-xs">
                     Campaign{" "}
                     {new Date(e.campaignStart).toLocaleDateString("en-GB", {
                       day: "numeric",
@@ -81,8 +98,8 @@ export default async function EventsPage() {
                 </div>
               </div>
 
-              <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-                <div className="flex items-center gap-2.5">
+              <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                <div className="flex items-center gap-3">
                   <Icon name="events" className="text-muted-foreground size-4 shrink-0" />
                   <div>
                     <dt className="text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
@@ -91,7 +108,7 @@ export default async function EventsPage() {
                     <dd className="font-semibold">{fmtEventDay(e).split(" · ")[0]}</dd>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <Icon name="clock" className="text-muted-foreground size-4 shrink-0" />
                   <div>
                     <dt className="text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
@@ -100,7 +117,7 @@ export default async function EventsPage() {
                     <dd className="font-semibold">{fmtEventDay(e).split(" · ")[1]}</dd>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <Icon name="target" className="text-muted-foreground size-4 shrink-0" />
                   <div>
                     <dt className="text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
@@ -111,7 +128,7 @@ export default async function EventsPage() {
                     </dd>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <Icon name="user" className="text-muted-foreground size-4 shrink-0" />
                   <div>
                     <dt className="text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
@@ -123,14 +140,14 @@ export default async function EventsPage() {
               </dl>
 
               {isLive && (
-                <div className="mt-5">
+                <div className="mt-6">
                   <div className="flex items-center justify-between text-xs font-semibold">
                     <span className="text-muted-foreground">
                       {reached.toLocaleString()} reached
                     </span>
                     <span className="text-primary tabular-nums">{pct}%</span>
                   </div>
-                  <div className="bg-secondary mt-1.5 h-2 w-full overflow-hidden rounded-full">
+                  <div className="bg-secondary mt-2 h-2 w-full overflow-hidden rounded-full">
                     <div
                       className="bg-primary h-full rounded-full"
                       style={{ width: `${pct}%` }}
@@ -139,13 +156,13 @@ export default async function EventsPage() {
                 </div>
               )}
 
-              <form action={setActiveEvent} className="mt-5">
+              <form action={setActiveEvent} className="mt-6">
                 <input type="hidden" name="id" value={e.id} />
                 <button
                   type="submit"
                   disabled={active}
                   className={cn(
-                    "w-full rounded-full py-2.5 text-xs font-bold transition-colors",
+                    "w-full rounded-full py-3 text-xs font-bold transition-colors",
                     active
                       ? "bg-secondary text-muted-foreground"
                       : "bg-primary text-primary-foreground"

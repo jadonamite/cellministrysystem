@@ -1,20 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { glideTo } from "@/lib/motion";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { activeHref, navFor, type NavUnit } from "./nav-items";
+import { activeHref, dockFor, type NavUnit } from "./nav-items";
 
-// Phones: the tab bar sits on the frame below the paper panel. Current tab is a cream pill.
+// Phones: a floating glass dock above the page. The current tab sits on a raised pill.
 export function BottomNav({ role, unit }: { role?: string; unit?: NavUnit }) {
   const pathname = usePathname();
-  const items = navFor(role, unit);
-  const current = activeHref(pathname, items);
+  const items = dockFor(role, unit);
+  // Follow-ups lives under Roster on the dock.
+  const current = activeHref(pathname.startsWith("/follow-ups") ? "/contacts" : pathname, items);
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 bg-sidebar text-sidebar-foreground md:hidden">
+    <nav aria-label="Main" className="glass dock fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-[28px] text-sidebar-foreground md:hidden">
       <div
-        className="grid gap-1 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="grid gap-1 p-2"
         style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       >
         {items.map((item) => {
@@ -26,12 +29,13 @@ export function BottomNav({ role, unit }: { role?: string; unit?: NavUnit }) {
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[0.75rem] font-medium transition-colors duration-150",
-                active ? "bg-sidebar-foreground text-[#0B1030]" : "text-sidebar-foreground/72 hover:text-sidebar-foreground",
+                "relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[0.75rem] font-medium transition-colors duration-500",
+                active ? "text-nav-pill-foreground" : "text-sidebar-foreground/72 hover:text-sidebar-foreground",
               )}
             >
-              <Icon name={item.icon} className={cn("size-6", active && "text-band")} />
-              <span className="leading-tight whitespace-nowrap">{item.short}</span>
+              {active && <motion.span layoutId="tab-pill" transition={glideTo} className="absolute inset-0 rounded-2xl bg-nav-pill shadow-[var(--nav-pill-shadow)]" aria-hidden />}
+              <Icon name={item.icon} className={cn("relative size-6", active && "text-band")} />
+              <span className="relative leading-tight whitespace-nowrap">{item.short}</span>
             </Link>
           );
         })}

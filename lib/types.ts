@@ -46,6 +46,8 @@ export interface Unit {
   promotedAt: string | null;
   /** hidden from pickers; its history stays valid */
   archivedAt: string | null;
+  /** cover photo, a source from the gallery pool */
+  photo?: string | null;
 }
 
 export type UnitKind = "cell" | "department";

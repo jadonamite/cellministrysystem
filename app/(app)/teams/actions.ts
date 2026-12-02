@@ -5,7 +5,8 @@ import { getScope } from "@/lib/scope";
 import { currentTenantId } from "@/lib/tenant";
 import { getGroups, getLevels } from "@/lib/groups";
 import { addLeader, removeLeader, listLeaders } from "@/lib/leaders";
-import { archiveUnit, createUnit, promoteUnit, renameUnit, type Result } from "@/lib/unit-actions";
+import { archiveUnit, createUnit, promoteUnit, renameUnit, setUnitPhoto, type Result } from "@/lib/unit-actions";
+import { gallerySources } from "@/lib/gallery-source";
 import type { UnitKind } from "@/lib/types";
 
 /**
@@ -39,6 +40,15 @@ export async function addUnitAction(input: { parentId: string; name: string; lev
     return { ok: false, error: "You can only add units inside your own branch." };
   }
   return done(await createUnit(m.tenantId, input));
+}
+
+export async function setUnitPhotoAction(id: string, photo: string | null): Promise<Result> {
+  const m = await manager();
+  if (!m.ok) return m;
+  // Leaders may dress their own unit as well as the ones under it.
+  if (m.root !== id && !m.below(id)) return { ok: false, error: "You can change photos only in your own branch." };
+  if (photo !== null && !(await gallerySources()).some((p) => p.src === photo)) return { ok: false, error: "Pick a photo from the gallery." };
+  return done(await setUnitPhoto(m.tenantId, id, photo));
 }
 
 export async function renameUnitAction(id: string, name: string): Promise<Result> {

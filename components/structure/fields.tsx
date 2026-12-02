@@ -6,7 +6,7 @@ export const inputCls =
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
-    <label className="grid gap-1.5">
+    <label className="grid gap-2">
       <span className="text-[0.8125rem] font-medium text-label-2">{label}</span>
       {children}
       {hint && <span className="text-[0.75rem] text-label-3">{hint}</span>}
@@ -36,7 +36,7 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "grid min-h-11 gap-0.5 rounded-2xl border px-4 py-2.5 text-left transition-colors",
+            "grid min-h-11 gap-1 rounded-2xl border px-4 py-3 text-left transition-colors",
             value === o.value ? "border-foreground bg-muted" : "border-border hover:border-label-3"
           )}
         >

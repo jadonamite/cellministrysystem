@@ -1,9 +1,7 @@
-import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import badge from "@/public/images/blw-badge.png";
 import { Sidebar } from "@/components/shell/sidebar";
-import { SidebarProgress, SidebarProgressSkeleton } from "@/components/shell/sidebar-progress";
 import { BottomNav } from "@/components/shell/bottom-nav";
 import { getSession } from "@/lib/auth";
 import { logout } from "@/app/login/actions";
@@ -11,6 +9,7 @@ import { Icon } from "@/components/icons";
 import { homeFor } from "@/components/shell/nav-items";
 import { cn } from "@/lib/utils";
 import { StatusProvider } from "@/components/status/status-popup";
+import { SmoothRoot } from "@/components/motion/smooth-root";
 
 // The midnight frame holds the sidebar and one rounded paper panel with the page in it.
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -26,16 +25,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <>
           <Sidebar
             identity={identity}
-            progress={
-              session.role === "leader" ? null : (
-                <Suspense fallback={<SidebarProgressSkeleton />}>
-                  <SidebarProgress />
-                </Suspense>
-              )
-            }
           />
           <BottomNav role={session.role} unit={unit} />
-          <div className="flex min-h-14 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] text-sidebar-foreground md:hidden">
+          <div className="glass sticky top-0 z-30 flex min-h-14 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] text-sidebar-foreground md:hidden">
             <Link href={homeFor(session.role, unit)} className="flex min-h-11 items-center gap-3">
               <Image src={badge} alt="" width={32} height={32} className="size-8 rounded-full" />
               <span className="display text-[0.875rem] tracking-[0.02em]">Cell Ministry</span>
@@ -55,9 +47,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </div>
         </>
       )}
-      <div className={cn("flex flex-1 flex-col", session && "pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-16 lg:pl-60")}>
+      <div className={cn("flex flex-1 flex-col", session && "pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-16 lg:pl-60")}>
         <div className="relative flex-1 rounded-t-[28px] bg-background text-foreground md:m-3 md:rounded-[28px]">
-          <StatusProvider>{children}</StatusProvider>
+          <StatusProvider><SmoothRoot>{children}</SmoothRoot></StatusProvider>
         </div>
       </div>
     </div>

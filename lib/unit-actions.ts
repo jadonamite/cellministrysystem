@@ -94,6 +94,14 @@ export async function renameUnit(
   return { ok: true };
 }
 
+/** Set or clear a unit's cover photo. */
+export async function setUnitPhoto(tenantId: string, unitId: string, photo: string | null): Promise<Result> {
+  if (!dbWired()) return NOT_WIRED;
+  const units = await scoped<Unit>(COLLECTIONS.units, tenantId);
+  await units.update({ _id: unitId } as never, { photo } as Partial<Unit>);
+  return { ok: true };
+}
+
 /** Move a unit under a different parent, rejecting cycles and flat moves. */
 export async function reparentUnit(
   tenantId: string,

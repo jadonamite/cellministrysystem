@@ -37,7 +37,10 @@ Reduced motion: no opening, no scrubbing, panels stack flat, headings do not scr
 
 ## The app
 
-A midnight frame holds the sidebar and one paper panel with 28px corners; the page sits in
+In light mode the frame is warm grey and the panel off-white, after the reference dashboard
+Jadon chose on 2 Dec: near-black ink is the only strong colour, gold stays for small marks,
+and cards separate by tone and a soft shadow rather than borders. Dark mode keeps #242834.
+A frame holds the sidebar and one paper panel with 28px corners; the page sits in
 the panel. On phones a brand row sits on the frame above the panel, the panel's top corners
 round, and the tab bar sits on the frame at the bottom. Login uses the same frame: a paper
 card with the form on the left and a service photo on the right; on phones the photo runs
@@ -50,14 +53,14 @@ quiet. Figures sit in one strip with hairlines between them rather than separate
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--frame` | `#070B24` | `#1B1E27` | Around the panel, sidebar, tab bar |
-| `--background` | `#FBF6EF` | `#242834` | The panel |
+| `--frame` | `#F3F2F0` | `#1B1E27` | Around the panel, sidebar, tab bar |
+| `--background` | `#F7F7F5` | `#242834` | The panel |
 | `--card` | `#FFFFFF` | `#2C3140` | Content groups |
 | `--popover` | `#FFFFFF` | `#343A4B` | Menus |
-| `--foreground` | `#0B1030` | `#F6EBDE` | Label |
-| `--label-2` | `#474C63` | `#BAC0D8` | Secondary label |
-| `--label-3` | `#62667B` | `#A3A9C4` | Tertiary label |
-| `--border` | `#E6DED2` | white 10% | Separator |
+| `--foreground` | `#1C1B1A` | `#F6EBDE` | Label |
+| `--label-2` | `#6F6C6A` | `#BAC0D8` | Secondary label |
+| `--label-3` | `#8A8785` | `#A3A9C4` | Tertiary label |
+| `--border` | `#E9E7E4` | white 10% | Separator |
 | `--input` | `#D9CFC0` | white 16% | Control boundary |
 | `--primary` | `#0B1030` | `#F6EBDE` | Button fill |
 | `--band` | `#1E40D8` | `#7B93FF` | Stage blue |
@@ -94,8 +97,17 @@ Figures are tabular. Hierarchy comes from weight and colour before size.
 
 ## Spacing
 
-`4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64` px. 16px is the phone edge margin, combined
-with the safe-area inset.
+One rhythm on a 4px base: `4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96` px, nothing in between.
+In Tailwind units that is `1 2 3 4 6 8 12 16 24`; half steps and 5, 7, 9, 10 are not used.
+
+- Inside a control or a row: 4 to 12 (icon to label 8, label to caption 4).
+- Between items in a group (rows, tiles, fields): 12 or 16.
+- Card padding: 16 on phones, 24 from tablet up.
+- Between groups on a page: 24 on phones, 32 from tablet up.
+- Between page regions (header to content, content to a band): 48 or 64.
+- 16px is the phone edge margin, combined with the safe-area inset.
+
+The step grows as the relationship loosens, so closeness reads as belonging.
 
 ## Targets
 
@@ -129,10 +141,27 @@ items, icon buttons. At least 8px between adjacent targets.
 Content sits flat: hairline borders, no shadows. Shadows only for things that float: menus
 (`--lift-2`) and dialogs (`--lift-3`). Glass only on navigation over photos.
 
+## Glass and depth
+
+Liquid Glass sits only on the layer that floats above content: the sidebar, the phone dock and
+header, pop-ups, and floating controls (theme toggle, Overview pills and attention bar). It is
+Liquid Glass, not glassmorphism: `glass` is a clear 22% fill with a light 6px blur, raised
+saturation, a bright rim on the top-left edge and a softer one bottom-right, and a three-layer
+shadow; `glass-thick` (pop-ups) is 58% with 24px so text holds contrast. Chrome on a flat backdrop
+(the desktop sidebar) is `raised`, a solid panel with a soft drop, because glass over flat colour
+only reads as grey. The phone dock carries a deeper lift to separate from white rows.
+Both turn solid when blur is unsupported, with reduced transparency, or with more contrast.
+Content cards never take glass; they sit one step up on `--lift-1` (hairline plus a soft drop).
+
 ## Motion
 
-120ms for colour feedback, 200ms for state changes, 280ms for an arriving panel or dialog.
-Arriving eases out `cubic-bezier(0.22, 1, 0.36, 1)`; leaving eases in. Reduced motion
+120ms for colour feedback and 200ms for small state changes. Anything that arrives glides in
+from where it came from, on `cubic-bezier(0.16, 1, 0.3, 1)`: pages rise in block by block
+(about 1s, 70ms apart), pop-ups grow out of the control that opened them (640ms) and shrink
+back into it on close (320ms), the nav pill slides between items (700ms), figures count up.
+Wheel scrolling is smoothed by Lenis on the GSAP clock; touch keeps native scrolling. The
+theme switch reveals the new theme as a circle from the toggle (900ms). No springs: nothing
+bounces or snaps. Reduced motion
 collapses durations globally and each animated component branches on it.
 
 ## Feedback and link pages

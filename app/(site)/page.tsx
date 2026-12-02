@@ -22,7 +22,7 @@ export default async function LandingPage() {
   const photos = await galleryNow();
   return (
     <>
-      <FrontPage />
+      <FrontPage photos={photos.map((p) => (p.image.kind === "local" ? p.image.src.src : `/gallery-photo/${p.image.id}/480`))} />
       <JoinUs />
       <Excerpts />
       <ListenIn />

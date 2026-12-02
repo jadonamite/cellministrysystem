@@ -42,17 +42,17 @@ export default async function SettingsPage() {
   const levelRows = ordered(levels).map((l) => ({ ...l, used: units.filter((u) => u.levelId === l.id).length }));
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <PageHeader title="Settings" subtitle="Structure, sign-in and messages" />
 
-      <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+      <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">Admin</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             Shown in the dashboard greeting and on events you run
           </p>
         </div>
-        <form action={saveAdminName} className="flex flex-wrap gap-2.5">
+        <form action={saveAdminName} className="flex flex-wrap gap-3">
           <input
             name="name"
             defaultValue={adminName}
@@ -62,7 +62,7 @@ export default async function SettingsPage() {
           />
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             Save
           </button>
@@ -70,7 +70,7 @@ export default async function SettingsPage() {
             <button
               type="submit"
               formAction={clearAdminName}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:border-destructive hover:text-destructive"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-6 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:border-destructive hover:text-destructive"
             >
               Delete
             </button>
@@ -82,14 +82,14 @@ export default async function SettingsPage() {
 
       <AdminCodeForm />
 
-      <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+      <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">Invite message</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             Sent via WhatsApp from the call dialog and seeded into the SMS composer.
             Tokens fill in per person:{" "}
-            <code className="bg-secondary rounded px-1 py-0.5">{"{name}"}</code>{" "}
-            <code className="bg-secondary rounded px-1 py-0.5">{"{event}"}</code>
+            <code className="bg-secondary rounded px-1 py-1">{"{name}"}</code>{" "}
+            <code className="bg-secondary rounded px-1 py-1">{"{event}"}</code>
           </p>
         </div>
         <form action={saveInviteTemplate} className="space-y-3">
@@ -102,17 +102,17 @@ export default async function SettingsPage() {
           />
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[0.875rem] font-medium text-primary-foreground transition-colors duration-150 hover:bg-band hover:text-white disabled:pointer-events-none disabled:opacity-45 cursor-pointer"
           >
             Save invite
           </button>
         </form>
       </div>
 
-      <div className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6">
+      <div className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">Appearance</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             Both modes are hand-tuned — pick your poison
           </p>
         </div>
@@ -128,19 +128,19 @@ export default async function SettingsPage() {
         - Active event + contacts/outreach data come from the outreach API.
       */}
 
-      <div className="card-soft bg-card flex flex-wrap items-center justify-between gap-3 rounded-3xl p-5 sm:p-6">
+      <div className="card-soft bg-card flex flex-wrap items-center justify-between gap-3 rounded-3xl p-6 sm:p-6">
         <div>
           <h2 className="text-base font-bold">
             Signed in{session?.role === "admin" ? " as Admin" : session?.role === "caller" ? ` as ${session.name}` : ""}
           </h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             End this session on this device
           </p>
         </div>
         <form action={logout}>
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:border-destructive hover:text-destructive"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-6 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:border-destructive hover:text-destructive"
           >
             <Icon name="logout" className="size-4" /> Sign out
           </button>

@@ -58,12 +58,12 @@ export function ListFilters({ tabs, teams, searchPlaceholder = "Search name or p
     <div
       aria-busy={isPending}
       className={cn(
-        "flex flex-wrap items-center gap-2.5",
+        "flex flex-wrap items-center gap-3",
         isPending && "opacity-70 transition-opacity"
       )}
     >
       {tabs && (
-        <div className="scroll-x -mx-1 flex gap-1.5 px-1">
+        <div className="scroll-x scroll-fade -mx-1 flex gap-2 px-1 pr-8">
           {tabs.map((t) => (
             <button
               key={t.value}
@@ -107,7 +107,7 @@ export function ListFilters({ tabs, teams, searchPlaceholder = "Search name or p
             debounce.current = setTimeout(() => push({ q: v }), 300);
           }}
           placeholder={searchPlaceholder}
-          className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring h-11 w-full rounded-full pr-4 pl-10 text-sm font-medium outline-none"
+          className="border border-input bg-card placeholder:text-label-3 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:border-ring h-11 w-full rounded-full pr-4 pl-12 text-sm font-medium outline-none"
         />
       </div>
     </div>

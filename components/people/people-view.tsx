@@ -101,7 +101,7 @@ export function PeopleView({
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div role="tablist" aria-label="Group" className="grid grid-cols-3 gap-2">
         {GROUPS.map((g) => (
           <button
@@ -132,7 +132,7 @@ export function PeopleView({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Name or phone"
-            className="h-12 w-full rounded-full border border-input bg-card pr-4 pl-10 text-[0.9375rem] outline-none placeholder:text-label-3 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+            className="h-12 w-full rounded-full border border-input bg-card pr-4 pl-12 text-[0.9375rem] outline-none placeholder:text-label-3 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
           />
         </label>
         <button
@@ -146,13 +146,26 @@ export function PeopleView({
       </div>
 
       {shown.length === 0 ? (
-        <p className="rounded-3xl bg-card px-5 py-8 text-center text-[0.875rem] text-label-2">
+        <p className="rounded-3xl bg-card px-6 py-8 text-center text-[0.875rem] text-label-2">
           {needle ? "Nobody matches that search." : `No ${GROUPS.find((g) => g.value === group)!.label.toLowerCase()} in ${unitName}.`}
         </p>
       ) : (
         <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-card">
-          {shown.slice(0, 400).map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-5 py-3">
+          {shown.slice(0, 400).map((r) => {
+            const tags = (
+              <>
+              {r.roles.map((x) => <Badge key={x} tone="gold">{x}</Badge>)}
+              {r.department && <Badge>{r.department}</Badge>}
+              {r.needsCell && <Badge tone="red">Ready: needs a cell</Badge>}
+              {r.group === "new_member" && !r.needsCell && r.source === "register" && (
+                <Badge>{Math.max(memberAfter - r.services, 0)} more to member</Badge>
+              )}
+              {r.movedUpRecently && <Badge tone="gold">Moved up this week</Badge>}
+              {r.fsStage > 7 ? <Badge tone="gold">Foundation School graduate</Badge> : r.fsStage > 0 ? <Badge>Foundation School class {r.fsStage}</Badge> : null}
+              </>
+            );
+            return (
+            <li key={r.id} className="flex items-center gap-3 px-4 py-3 sm:px-6">
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[0.9375rem] font-semibold">{r.name}</span>
                 <span className="block truncate text-[0.75rem] text-label-2 tabular-nums">
@@ -161,18 +174,15 @@ export function PeopleView({
                   {r.group !== "invitee" && ` · ${r.sundays} Sun, ${r.wednesdays} Wed`}
                   {r.group === "invitee" && r.invitedFor && ` · invited for ${r.invitedFor}`}
                 </span>
+                <span className="mt-2 flex flex-wrap items-center gap-2 empty:hidden sm:mt-0 sm:hidden">
+                  {tags}
+                </span>
               </span>
-              <span className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto">
-                {r.roles.map((x) => <Badge key={x} tone="gold">{x}</Badge>)}
-                {r.department && <Badge>{r.department}</Badge>}
-                {r.needsCell && <Badge tone="red">Ready: needs a cell</Badge>}
-                {r.group === "new_member" && !r.needsCell && r.source === "register" && (
-                  <Badge>{Math.max(memberAfter - r.services, 0)} more to member</Badge>
-                )}
-                {r.movedUpRecently && <Badge tone="gold">Moved up this week</Badge>}
-                {r.fsStage > 7 ? <Badge tone="gold">Foundation School graduate</Badge> : r.fsStage > 0 ? <Badge>Foundation School class {r.fsStage}</Badge> : null}
-                {r.group !== "invitee" && r.source === "register" && (r.unitId || isAdmin) && (
-                  <button
+              <span className="hidden flex-wrap items-center justify-end gap-2 sm:flex">
+                {tags}
+              </span>
+              {r.group !== "invitee" && r.source === "register" && (r.unitId || isAdmin) && (
+                <button
                     type="button"
                     onClick={() => setEditing(r)}
                     aria-label={`Roles and Foundation School for ${r.name}`}
@@ -181,11 +191,11 @@ export function PeopleView({
                     <Icon name="edit" className="size-4" />
                   </button>
                 )}
-              </span>
             </li>
-          ))}
+            );
+          })}
           {shown.length > 400 && (
-            <li className="px-5 py-3 text-[0.8125rem] text-label-2">Showing 400 of {shown.length}. Narrow by unit or search, or download the CSV for all.</li>
+            <li className="px-6 py-3 text-[0.8125rem] text-label-2">Showing 400 of {shown.length}. Narrow by unit or search, or download the CSV for all.</li>
           )}
         </ul>
       )}
@@ -198,7 +208,7 @@ function Badge({ children, tone }: { children: React.ReactNode; tone?: "gold" | 
   return (
     <span
       className={cn(
-        "rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold",
+        "rounded-full px-3 py-1 text-[0.6875rem] font-semibold",
         tone === "gold" ? "bg-gold/25" : tone === "red" ? "bg-destructive/12 text-destructive" : "bg-muted text-label-2"
       )}
     >
@@ -243,12 +253,12 @@ function RolesDialog({ person, onClose }: { person: PersonRow; onClose: () => vo
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-[24rem] gap-5">
+      <DialogContent className="max-w-[24rem] gap-6">
         <div className="space-y-1">
           <DialogTitle className="text-[1.1875rem]">{person.name}</DialogTitle>
           <DialogDescription className="text-[0.875rem] text-label-2">{person.unitName ?? "Not in a cell yet"}</DialogDescription>
         </div>
-        <label className="grid gap-1.5">
+        <label className="grid gap-2">
           <span className="text-[0.8125rem] font-medium text-label-2">Foundation School</span>
           <SelectMenu label="Foundation School" value={stage} onChange={setStage} options={FS_OPTIONS} />
           {holdsRole && Number(stage) < 8 && (

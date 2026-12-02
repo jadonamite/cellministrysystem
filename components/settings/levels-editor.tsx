@@ -28,10 +28,10 @@ export function LevelsEditor({ levels }: { levels: Level[] }) {
     });
 
   return (
-    <section id="levels" className="card-soft bg-card space-y-4 rounded-3xl p-5 sm:p-6" aria-labelledby="levels-h">
+    <section id="levels" className="card-soft bg-card space-y-4 rounded-3xl p-6 sm:p-6" aria-labelledby="levels-h">
       <div>
         <h2 id="levels-h" className="text-base font-bold">Levels</h2>
-        <p className="mt-0.5 text-[0.8125rem] text-label-2">
+        <p className="mt-1 text-[0.8125rem] text-label-2">
           The chain from the top of your structure down to the cell. Optional levels can be skipped: a cell can sit
           straight under a PCF.
         </p>
@@ -39,7 +39,9 @@ export function LevelsEditor({ levels }: { levels: Level[] }) {
       <ol className="divide-y divide-border">
         {levels.map((l) => (
           <li key={l.id} className="grid gap-2 py-2">
-            <div className="flex flex-wrap items-center gap-2">
+            {/* name and count on one line; the controls in a fixed column so every row lines up */}
+            <div className="grid gap-1 sm:flex sm:items-center sm:gap-2">
+              <span className="flex min-w-0 items-center gap-2">
               {editing === l.id ? (
                 <input
                   className={`${inputCls} max-w-[16rem]`}
@@ -59,9 +61,10 @@ export function LevelsEditor({ levels }: { levels: Level[] }) {
                 </button>
               )}
               <span className="text-[0.75rem] text-label-2">{l.used ? `${l.used} unit${l.used === 1 ? "" : "s"}` : "unused"}</span>
-              <span className="ml-auto flex flex-wrap items-center gap-1">
-                {l.id !== bottom && (
-                  <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-2 text-[0.8125rem] text-label-2">
+              </span>
+              <span className="flex items-center gap-1 sm:ml-auto">
+                {l.id !== bottom ? (
+                  <label className="inline-flex min-h-11 w-[6.5rem] cursor-pointer items-center gap-2 px-2 text-[0.8125rem] text-label-2">
                     <input
                       type="checkbox"
                       className="size-4 accent-[var(--primary)]"
@@ -70,6 +73,8 @@ export function LevelsEditor({ levels }: { levels: Level[] }) {
                     />
                     Optional
                   </label>
+                ) : (
+                  <span className="w-[6.5rem]" aria-hidden />
                 )}
                 <button type="button" onClick={() => { setInserting(l.id); setNewName(""); }} className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-[0.8125rem] text-label-2 hover:bg-muted hover:text-foreground">
                   <Icon name="add" className="size-4" /> Below

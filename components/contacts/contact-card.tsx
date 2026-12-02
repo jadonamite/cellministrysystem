@@ -56,16 +56,16 @@ export function ContactCard({
         // navigation, so a staggered fade-in would replay each tap and read as
         // jank. Cards appear instantly; whileTap keeps the touch feedback.
         whileTap={{ scale: 0.98 }}
-        className="card-soft bg-card active:bg-secondary/40 flex w-full items-center gap-3 rounded-2xl p-3.5 text-left transition-colors"
+        className="card-soft bg-card active:bg-secondary/40 flex w-full items-center gap-3 rounded-2xl p-4 text-left transition-colors"
       >
-        <div className="min-w-0 flex-1 space-y-1.5">
+        <div className="min-w-0 flex-1 space-y-2">
           <div className="flex items-center gap-2">
             <span className="truncate font-bold">{contact.name}</span>
             <StatusBadge outcome={outcome} />
           </div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
             <span
-              className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
+              className="rounded-full px-2 py-1 text-[11px] font-semibold"
               style={{
                 background: `color-mix(in srgb, ${color} 13%, transparent)`,
                 color,
@@ -77,7 +77,7 @@ export function ContactCard({
               {contact.phone}
             </span>
             {contact.location && (
-              <span className="text-muted-foreground/80 inline-flex items-center gap-0.5">
+              <span className="text-muted-foreground/80 inline-flex items-center gap-1">
                 <Icon name="pin" className="size-3 shrink-0" />
                 {contact.location}
               </span>

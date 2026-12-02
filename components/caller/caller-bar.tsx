@@ -17,7 +17,7 @@ export function CallerBar() {
   const { callerName, openSignIn, signOut } = useCallerGate();
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
       <div className="flex items-center gap-2">
         <Icon name="user" className="text-muted-foreground size-3.5" />
         {callerName ? (
@@ -47,7 +47,7 @@ export function CallerBar() {
       <form action={logout}>
         <button
           type="submit"
-          className="text-destructive hover:bg-destructive inline-flex items-center gap-1.5 rounded-full border border-destructive/40 px-3 py-1 font-semibold transition-colors hover:text-white"
+          className="text-destructive hover:bg-destructive inline-flex items-center gap-2 rounded-full border border-destructive/40 px-3 py-1 font-semibold transition-colors hover:text-white"
         >
           <Icon name="logout" className="size-3.5" /> Sign out
         </button>

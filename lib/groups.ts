@@ -23,7 +23,9 @@ export async function getLevels(tenantId: string): Promise<Level[]> {
       COLLECTIONS.levels,
       tenantId
     );
-    return await levels.find();
+    // Plain rows only: the Mongo _id cannot cross into client components.
+    const rows = await levels.find();
+    return rows.map((r) => { const { _id, ...l } = r as Level & { _id?: unknown }; void _id; return l as Level; });
   } catch {
     return [];
   }

@@ -30,7 +30,7 @@ export function ContactRowActions({
           // Gate: must be signed in as a caller before logging a call.
           if (requireCaller()) setOpen(true);
         }}
-        className="bg-secondary text-secondary-foreground hover:bg-secondary/70 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors"
+        className="bg-secondary text-secondary-foreground hover:bg-secondary/70 inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition-colors"
       >
         <Icon name="call" className="size-3.5" /> Log
       </button>

@@ -71,7 +71,7 @@ export function LeaderPanel({
   }
 
   return (
-    <section className="grid gap-3 rounded-3xl bg-card p-5 sm:p-6" aria-labelledby="leader-h">
+    <section className="grid gap-3 rounded-3xl bg-card p-6 sm:p-6" aria-labelledby="leader-h">
       <h2 id="leader-h" className="text-[0.8125rem] font-medium text-label-2">Leader</h2>
       {leader ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -100,7 +100,7 @@ export function LeaderPanel({
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-[24rem] gap-5">
+        <DialogContent className="max-w-[24rem] gap-6">
           <div className="space-y-1">
             <DialogTitle className="text-[1.1875rem]">Leader of {unit.name}</DialogTitle>
             <DialogDescription className="text-[0.875rem] text-label-2">

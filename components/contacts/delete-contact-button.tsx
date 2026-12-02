@@ -75,7 +75,7 @@ export function DeleteContactButton({
 
           <div className="flex items-center justify-between gap-3">
             {error ? (
-              <span className="text-destructive flex items-center gap-1.5 text-sm font-semibold">
+              <span className="text-destructive flex items-center gap-2 text-sm font-semibold">
                 <Icon name="error" className="size-4" /> {error}
               </span>
             ) : (
@@ -85,7 +85,7 @@ export function DeleteContactButton({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:bg-muted"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-6 text-[0.875rem] font-medium text-foreground transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 cursor-pointer hover:bg-muted"
               >
                 Cancel
               </button>
@@ -93,7 +93,7 @@ export function DeleteContactButton({
                 type="button"
                 onClick={confirm}
                 disabled={pending}
-                className="bg-destructive inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold text-white disabled:opacity-40"
+                className="bg-destructive inline-flex items-center gap-2 rounded-full px-6 py-2 text-xs font-bold text-white disabled:opacity-40"
               >
                 {pending && <Spinner className="size-3.5 animate-spin" />}
                 {pending ? "Deleting…" : "Delete"}

@@ -96,13 +96,13 @@ export function OutreachChart({ daily, pace, planWeeks }: Props) {
   }));
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-7">
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-base font-bold">
             Outreach over the {planWeeks}-week plan
           </h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs">
             {view === "pace"
               ? "Cumulative people reached vs. the plan target"
               : "People contacted, by channel"}
@@ -116,13 +116,13 @@ export function OutreachChart({ daily, pace, planWeeks }: Props) {
           </TabsList>
         </Tabs>
       </div>
-      <div className="scroll-x mt-5">
-        <div className="min-w-[560px]">
+      <div className="mt-6">
+        <div>
         {view === "pace" ? (
           <ChartContainer config={paceConfig} className="h-[290px] w-full">
             <LineChart data={pace} margin={{ left: 4, right: 12, top: 8 }}>
               <CartesianGrid vertical={false} strokeOpacity={0.3} />
-              <XAxis dataKey="label" tickLine={false} axisLine={false} interval={6} tickMargin={8} />
+              <XAxis dataKey="label" tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={24} tickMargin={8} />
               <YAxis tickLine={false} axisLine={false} width={36} />
               <ChartTooltip content={<ChartTooltipContent />} />
               <ChartLegend content={<ChartLegendContent />} />
@@ -155,7 +155,8 @@ export function OutreachChart({ daily, pace, planWeeks }: Props) {
                 dataKey="label"
                 tickLine={false}
                 axisLine={false}
-                interval={view === "daily" && barData.length > 21 ? 3 : 0}
+                interval="preserveStartEnd"
+                minTickGap={16}
                 tickMargin={8}
               />
               <YAxis tickLine={false} axisLine={false} width={32} />
