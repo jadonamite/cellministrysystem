@@ -59,5 +59,5 @@ async function writeLog(log: Record<string, unknown> & { contactId: string }) {
 
 function refresh() {
   revalidateTag("outreach", "max");
-  for (const p of ["/contacts", "/contacts/calls", "/follow-ups", "/dashboard"]) revalidatePath(p);
+  for (const p of ["/contacts", "/contacts/calls", "/follow-ups", "/dashboard", "/outreach"]) revalidatePath(p);
 }

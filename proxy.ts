@@ -41,7 +41,7 @@ export async function proxy(request: NextRequest) {
 
   if (session.role === "leader") {
     // A unit leader works inside their branch: their unit, its people and its structure.
-    const inScope = ["/teams", "/people"].some((p) => pathname === p || pathname.startsWith(p + "/"));
+    const inScope = ["/dashboard", "/teams", "/people"].some((p) => pathname === p || pathname.startsWith(p + "/"));
     if (!inScope) {
       const url = request.nextUrl.clone();
       url.pathname = typeof session.unitId === "string" ? `/teams/${session.unitId}` : "/teams";

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { PillButton } from "@/components/ui/kit/PillButton";
 import { useStatus } from "@/components/status/status-popup";
 import { setExcoAction } from "@/app/(app)/people/actions";
+import { setFoundationAction } from "@/app/(app)/dashboard/actions";
 import type { ExcoCode, Group, PersonRow } from "@/lib/people";
 import { cn } from "@/lib/utils";
 
@@ -169,11 +170,12 @@ export function PeopleView({
                   <Badge>{Math.max(memberAfter - r.services, 0)} more to member</Badge>
                 )}
                 {r.movedUpRecently && <Badge tone="gold">Moved up this week</Badge>}
-                {r.group === "member" && r.unitId && r.source === "register" && (
+                {r.fsStage > 7 ? <Badge tone="gold">Foundation School graduate</Badge> : r.fsStage > 0 ? <Badge>Foundation School class {r.fsStage}</Badge> : null}
+                {r.group !== "invitee" && r.source === "register" && (r.unitId || isAdmin) && (
                   <button
                     type="button"
                     onClick={() => setEditing(r)}
-                    aria-label={`Roles for ${r.name}`}
+                    aria-label={`Roles and Foundation School for ${r.name}`}
                     className="grid size-11 place-items-center rounded-full text-label-2 hover:bg-muted hover:text-foreground"
                   >
                     <Icon name="edit" className="size-4" />
@@ -205,19 +207,33 @@ function Badge({ children, tone }: { children: React.ReactNode; tone?: "gold" | 
   );
 }
 
+const FS_OPTIONS = [
+  { value: "0", label: "Not started" },
+  ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ value: String(n), label: `In class ${n} of 7` })),
+  { value: "8", label: "Graduated" },
+];
+
 function RolesDialog({ person, onClose }: { person: PersonRow; onClose: () => void }) {
   const [picked, setPicked] = useState<Set<ExcoCode>>(() => new Set(person.excos));
+  const [stage, setStage] = useState(String(person.fsStage));
   const [, start] = useTransition();
   const status = useStatus();
+  const canRole = person.group === "member" && Boolean(person.unitId);
+  const holdsRole = picked.size > 0 || person.roles.length > 0;
 
   function save() {
-    const changes = EXCOS.filter((e) => picked.has(e.code) !== person.excos.includes(e.code));
+    const changes = canRole ? EXCOS.filter((e) => picked.has(e.code) !== person.excos.includes(e.code)) : [];
+    const fsChanged = Number(stage) !== person.fsStage;
     onClose();
-    if (!changes.length) return;
+    if (!changes.length && !fsChanged) return;
     start(async () => {
-      await status.run({ working: "Saving roles", done: `${person.name.split(/\s+/)[0]}'s roles are saved` }, async () => {
+      await status.run({ working: "Saving", done: `${person.name.split(/\s+/)[0]}'s details are saved` }, async () => {
         for (const e of changes) {
           const r = await setExcoAction({ personId: person.id, unitId: person.unitId!, role: e.code, on: picked.has(e.code) });
+          if (!r.ok) return r;
+        }
+        if (fsChanged) {
+          const r = await setFoundationAction({ personId: person.id, unitId: person.unitId, stage: Number(stage) });
           if (!r.ok) return r;
         }
         return { ok: true as const };
@@ -230,22 +246,32 @@ function RolesDialog({ person, onClose }: { person: PersonRow; onClose: () => vo
       <DialogContent className="max-w-[24rem] gap-5">
         <div className="space-y-1">
           <DialogTitle className="text-[1.1875rem]">{person.name}</DialogTitle>
-          <DialogDescription className="text-[0.875rem] text-label-2">Exco roles in {person.unitName ?? "their cell"}.</DialogDescription>
+          <DialogDescription className="text-[0.875rem] text-label-2">{person.unitName ?? "Not in a cell yet"}</DialogDescription>
         </div>
-        <div className="grid gap-1">
-          {EXCOS.map((e) => (
-            <label key={e.code} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl px-3 hover:bg-muted">
-              <input
-                type="checkbox"
-                className="size-4 accent-[var(--primary)]"
-                checked={picked.has(e.code)}
-                onChange={(ev) => setPicked((s) => { const n = new Set(s); if (ev.target.checked) n.add(e.code); else n.delete(e.code); return n; })}
-              />
-              <span className="text-[0.9375rem]">{e.label}</span>
-            </label>
-          ))}
-        </div>
-        <PillButton className="w-full" onClick={save}>Save roles</PillButton>
+        <label className="grid gap-1.5">
+          <span className="text-[0.8125rem] font-medium text-label-2">Foundation School</span>
+          <SelectMenu label="Foundation School" value={stage} onChange={setStage} options={FS_OPTIONS} />
+          {holdsRole && Number(stage) < 8 && (
+            <span className="text-[0.75rem] text-destructive">Leadership roles normally need a Foundation School graduate.</span>
+          )}
+        </label>
+        {canRole && (
+          <div className="grid gap-1">
+            <span className="text-[0.8125rem] font-medium text-label-2">Exco roles in {person.unitName}</span>
+            {EXCOS.map((e) => (
+              <label key={e.code} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl px-3 hover:bg-muted">
+                <input
+                  type="checkbox"
+                  className="size-4 accent-[var(--primary)]"
+                  checked={picked.has(e.code)}
+                  onChange={(ev) => setPicked((s) => { const n = new Set(s); if (ev.target.checked) n.add(e.code); else n.delete(e.code); return n; })}
+                />
+                <span className="text-[0.9375rem]">{e.label}</span>
+              </label>
+            ))}
+          </div>
+        )}
+        <PillButton className="w-full" onClick={save}>Save</PillButton>
       </DialogContent>
     </Dialog>
   );

@@ -1,0 +1,114 @@
+/* Overview dashboard. Light grey screen with one large warm light behind the figures, thin geometric
+   type, white tiles, and a near-black band for history. Scoped to .ov so the rest of the app keeps
+   its own look. Targets are 44px; motion follows the app's 120/200/280ms steps. */
+.ov {
+  --ov-ink: #111111; --ov-ink-2: #6E6E73; --ov-ink-3: #8E8E93; --ov-line: #DADADF;
+  --ov-paper: #ECECEE; --ov-tile: #FFFFFF; --ov-night: #0F0F10; --ov-orange: #F2662B; --ov-up: #1F7A4D;
+  --ov-glass: linear-gradient(165deg, rgb(150 170 190 / .55), rgb(95 135 175 / .62) 40%, rgb(70 110 160 / .55) 62%, rgb(235 150 70 / .5));
+  --ov-light-a: rgb(30 16 8 / .95); --ov-light-b: rgb(242 102 43 / .95); --ov-light-c: rgb(250 196 40 / .95); --ov-light-d: rgb(255 240 200 / .9);
+  position: relative; overflow: hidden; border-radius: inherit; display: flex; flex-direction: column; min-height: calc(100svh - 1.5rem);
+  background: var(--ov-paper); color: var(--ov-ink);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+.dark .ov {
+  --ov-ink: #F5F5F7; --ov-ink-2: #AEB3C2; --ov-ink-3: #9AA0B2; --ov-line: #3A4050;
+  --ov-paper: #242834; --ov-tile: #2C3140; --ov-up: #5BD49A;
+  --ov-light-a: rgb(20 12 8 / .7); --ov-light-b: rgb(242 102 43 / .55); --ov-light-c: rgb(250 196 40 / .4); --ov-light-d: rgb(255 240 200 / .12);
+}
+.ov-light { position: absolute; left: 30%; top: -22%; width: 44%; height: 640px; pointer-events: none; filter: blur(46px);
+  background: radial-gradient(55% 30% at 44% 6%, var(--ov-light-a), transparent 72%), radial-gradient(70% 45% at 52% 34%, var(--ov-light-b), transparent 72%),
+    radial-gradient(70% 50% at 50% 58%, var(--ov-light-c), transparent 70%), radial-gradient(60% 40% at 55% 80%, var(--ov-light-d), transparent 75%); }
+.ov-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; padding: 32px 40px 64px; align-items: end; }
+.ov-title { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0 0 6px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  font: 400 clamp(2.5rem, 5vw, 4rem)/1 var(--font-outfit), system-ui, sans-serif; letter-spacing: -.02em; text-align: left; }
+.ov-title svg { color: var(--ov-ink-2); flex: none; }
+.ov-level { font-size: .875rem; color: var(--ov-ink-2); margin: 0 0 18px; }
+.ov-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.ov-pill { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgb(17 17 17 / .18); background: rgb(255 255 255 / .45); color: var(--ov-ink-2);
+  font: inherit; font-size: .875rem; cursor: pointer; transition: background-color 120ms, color 120ms, border-color 120ms; backdrop-filter: blur(8px); }
+.dark .ov-pill { border-color: var(--ov-line); background: rgb(255 255 255 / .04); }
+.ov-pill:hover { color: var(--ov-ink); }
+.ov-pill[aria-selected="true"], .ov-pill[aria-pressed="true"] { border-color: var(--ov-ink); color: var(--ov-ink); background: transparent; }
+.ov-tabs .ov-pill[aria-selected="true"] { background: var(--ov-ink); color: var(--ov-paper); }
+.ov-pill:focus-visible, .ov-go:focus-visible, .ov-title:focus-visible, .ov-attn:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.ov-hero { display: flex; align-items: flex-end; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
+.ov-delta { font-size: .9375rem; color: var(--ov-ink-2); }
+.ov-score { font-weight: 500; font-size: clamp(5.5rem, 10vw, 8rem); letter-spacing: -.04em; line-height: .82; font-variant-numeric: tabular-nums; }
+.ov-gauge { position: relative; width: 210px; }
+.ov-gauge svg { display: block; width: 100%; height: auto; }
+.ov-gauge .v { margin-top: -34px; text-align: center; font-size: .8125rem; color: var(--ov-ink-2); }
+.ov-gauge .v b { display: block; font-weight: 500; font-size: 1.75rem; color: var(--ov-ink); }
+.ov-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.ov-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ov-tile { position: relative; background: var(--ov-tile); border-radius: 30px; padding: 18px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; animation: ov-in 200ms var(--ease-arrive) both; }
+.ov-tile.is-glass { background: var(--ov-glass); color: #fff; backdrop-filter: blur(24px); }
+.ov-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.ov-ic { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--ov-line); display: grid; place-items: center; color: var(--ov-ink-2); }
+.is-glass .ov-ic { border-color: rgb(255 255 255 / .45); color: #fff; }
+.ov-dot { position: absolute; right: -3px; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ov-orange); border: 2px solid var(--ov-tile); }
+.ov-go { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ov-ink); color: var(--ov-paper); display: grid; place-items: center; cursor: pointer; flex: none; transition: transform 120ms; }
+.ov-go:hover { transform: rotate(45deg); }
+.is-glass .ov-go { background: #fff; color: #111; }
+.ov-lab { font-size: 1rem; margin-bottom: 6px; }
+.ov-val { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-weight: 500; }
+.ov-val .n { font-size: 3rem; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ov-val small { font-size: .8125rem; color: var(--ov-ink-3); font-weight: 400; }
+.is-glass .ov-val small { color: rgb(255 255 255 / .82); }
+.ov-attn { margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 8px 0 20px; border: 0; border-radius: 999px;
+  background: rgb(255 255 255 / .72); color: var(--ov-ink); font: inherit; font-size: .9375rem; cursor: pointer; text-align: left; }
+.dark .ov-attn { background: var(--ov-tile); }
+.ov-attn span { display: flex; align-items: center; gap: 10px; }
+.ov-attn i { width: 10px; height: 10px; border-radius: 50%; background: var(--ov-orange); }
+.ov-attn.is-calm i { background: var(--ov-up); }
+.ov-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.ov-band { flex: 1; position: relative; background: var(--ov-night); color: #F5F5F7; border-radius: 34px 34px 0 0; padding: 36px 40px 44px; }
+.ov-notch { position: absolute; left: 50%; top: -1px; transform: translateX(-50%); width: 120px; height: 16px; background: var(--ov-paper); border-radius: 0 0 20px 20px; }
+.ov-bhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ov-band h2 { font-weight: 400; font-size: 1.875rem; margin: 0; }
+.ov-seg { display: flex; gap: 8px; }
+.ov-seg button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A3A3C; background: none; color: #AEAEB2; font: inherit; font-size: .8125rem; cursor: pointer; }
+.ov-seg button[aria-pressed="true"] { border-color: #F5F5F7; color: #F5F5F7; }
+.ov-chart { position: relative; display: flex; align-items: flex-end; gap: 1%; height: 220px; margin-top: 30px; padding-left: 40px; }
+.ov-chart button { flex: 1; height: 100%; position: relative; border: 0; padding: 0; background: none; cursor: pointer; }
+.ov-chart button::after { content: ""; position: absolute; left: 50%; bottom: 0; height: var(--h); border-left: 1px dashed #3A3A3C; }
+.ov-chart button::before { content: ""; position: absolute; left: 50%; bottom: var(--h); width: min(24px, 80%); height: 2px; transform: translateX(-50%); background: #D1D1D6; border-radius: 2px; transition: background-color 120ms; }
+.ov-chart button.is-on::before { background: var(--ov-orange); height: 3px; }
+.ov-chart button:focus-visible { outline: 2px solid #F5F5F7; outline-offset: 2px; }
+.ov-yl { position: absolute; left: 0; font-size: .6875rem; color: #8E8E93; }
+.ov-tip { position: absolute; top: -8px; transform: translateX(-50%); background: #1F1F21; border-radius: 16px; padding: 10px 14px; font-size: .75rem; color: #AEAEB2; white-space: nowrap; pointer-events: none; }
+.ov-tip b { font-weight: 500; font-size: 1.5rem; color: #fff; margin-right: 6px; }
+.ov-empty { color: #AEAEB2; font-size: .875rem; margin-top: 24px; }
+@keyframes ov-in { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 1100px) { .ov-top { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .ov-top { padding: 20px 16px 48px; gap: 26px; }
+  .ov-light { left: -20%; width: 120%; height: 520px; top: -12%; }
+  .ov-gauge { width: 170px; }
+  .ov-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ov-grid .ov-tile:last-child { grid-column: 1 / -1; min-height: 130px; }
+  .ov-tile { min-height: 160px; border-radius: 26px; padding: 14px; }
+  .ov-val .n { font-size: 2.375rem; }
+  .ov-band { padding: 28px 16px 36px; }
+  .ov-chart { padding-left: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .ov-tile { animation: none; } .ov-go, .ov-pill, .ov-chart button::before { transition: none; } .ov-go:hover { transform: none; } }
+
+/* Detail pop-ups. */
+.ov-sheet { font-family: var(--font-outfit), system-ui, sans-serif; }
+.ov-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ov-big b { font-weight: 500; font-size: 3.5rem; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ov-rows { list-style: none; margin: 0; padding: 0; }
+.ov-rows li { border-bottom: 1px solid var(--border); }
+.ov-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 52px; font-size: .9375rem; width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 6px 0; font-family: inherit; }
+a.ov-row:hover, button.ov-row:hover { color: var(--band); }
+.ov-meter { height: 6px; border-radius: 6px; background: var(--muted); overflow: hidden; margin-top: 6px; }
+.ov-meter i { display: block; height: 100%; background: var(--foreground); border-radius: 6px; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  [data-print], [data-print] * { visibility: visible !important; }
+  [data-print] { position: absolute !important; inset: 0 auto auto 0 !important; transform: none !important; width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; }
+  [data-print] [data-noprint] { display: none !important; }
+}
+
+.ov-sheet { background: var(--card); }

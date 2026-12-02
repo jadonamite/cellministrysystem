@@ -18,7 +18,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const session = await getSession();
   if (session?.role === "admin") redirect("/dashboard");
   if (session?.role === "caller") redirect("/contacts");
-  if (session?.role === "leader") redirect(`/teams/${session.unitId}`);
+  if (session?.role === "leader") redirect("/dashboard");
 
   const tenantId = await currentTenantId();
   const [callers, leaders] = await Promise.all([callerRoster(), tenantId ? listLeaders(tenantId) : []]);

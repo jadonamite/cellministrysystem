@@ -4,6 +4,7 @@ import { outreachWired } from "./outreach-api";
 import { COLLECTIONS, dbWired, scoped } from "./db";
 import { getUnits } from "./groups";
 import type { Structure } from "./structure";
+import { loadFoundation } from "./leader-reports";
 
 /**
  * The three groups of people under every cell, read from e-register:
@@ -41,10 +42,16 @@ export interface PersonRow {
   roles: string[];
   excos: ExcoCode[];
   department: string | null;
+  /** Foundation School: 0 not started, 1-7 in that class, 8 graduated (reported by leaders) */
+  fsStage: number;
   services: number;
   sundays: number;
   wednesdays: number;
   lastSeen: string | null;
+  /** service dates in the last year: yyyy-mm-dd plus S (Sunday) or W (Wednesday) */
+  dates: string[];
+  /** when they were first put on the register */
+  joinedAt: string | null;
   movedUpAt: string | null;
   /** promoted to member in the last 7 days */
   movedUpRecently: boolean;
@@ -68,6 +75,8 @@ type RegisterPerson = {
   wednesdays: number;
   lastSeen: string | null;
   promotedAt: string | null;
+  createdAt: string | null;
+  dates?: string[];
 };
 type Invite = { id: string; name: string; phone: string; groupId: string };
 type ExcoDoc = { _id: string; tenantId: string; personId: string; unitId: string; role: ExcoCode };
@@ -96,11 +105,12 @@ async function loadExcos(tenantId: string): Promise<ExcoDoc[]> {
 /** Everyone the signed-in person may see, each in one of the three groups. */
 export async function loadPeople(s: Structure): Promise<PersonRow[]> {
   if (!s.tenantId || !outreachWired()) return [];
-  const [register, events, units, excos] = await Promise.all([
+  const [register, events, units, excos, foundation] = await Promise.all([
     apiGet<{ people: RegisterPerson[]; checkedIn: string[] }>("/api/outreach/people", { revalidate: 60, tags: ["outreach", "people"] }),
     loadEvents(),
     getUnits(s.tenantId),
     loadExcos(s.tenantId),
+    loadFoundation(s.tenantId),
   ]);
   const inviteLists = await Promise.all(
     events.map(async (e) => ({ event: e.name, list: (await apiGet<Invite[]>(`/api/outreach/contacts?eventId=${e.id}`)) ?? [] }))
@@ -153,10 +163,13 @@ export async function loadPeople(s: Structure): Promise<PersonRow[]> {
       roles,
       excos: ex,
       department: p.department,
+      fsStage: foundation.get(p.id)?.stage ?? 0,
       services: p.services,
       sundays: p.sundays,
       wednesdays: p.wednesdays,
       lastSeen: p.lastSeen,
+      dates: p.dates ?? [],
+      joinedAt: p.createdAt,
       movedUpAt: p.promotedAt,
       movedUpRecently: Boolean(p.promotedAt && now - Date.parse(p.promotedAt) < WEEK),
       needsCell: p.status === "FirstTimer" && p.services >= MEMBER_AFTER && !unitId,
@@ -177,10 +190,13 @@ export async function loadPeople(s: Structure): Promise<PersonRow[]> {
       roles: [],
       excos: [],
       department: null,
+      fsStage: 0,
       services: 0,
       sundays: 0,
       wednesdays: 0,
       lastSeen: null,
+      dates: [],
+      joinedAt: null,
       movedUpAt: null,
       movedUpRecently: false,
       needsCell: false,

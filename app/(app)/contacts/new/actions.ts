@@ -71,6 +71,7 @@ export async function saveContacts(input: SaveContactsInput): Promise<SaveContac
       revalidateTag("outreach", "max");
       revalidatePath("/contacts");
       revalidatePath("/dashboard");
+      revalidatePath("/outreach");
       // The API re-dedupes against contacts already on the event; add its skips.
       return {
         ok: true,
@@ -85,5 +86,6 @@ export async function saveContacts(input: SaveContactsInput): Promise<SaveContac
   // Demo stub: persist nothing, report the batch-local counts.
   revalidatePath("/contacts");
   revalidatePath("/dashboard");
+  revalidatePath("/outreach");
   return { ok: true, saved: clean.length, skipped };
 }

@@ -57,6 +57,8 @@ export const COLLECTIONS = {
   attendance: "attendance_snapshots",
   linkActivity: "link_activity",
   excos: "excos",
+  cellReports: "cell_reports",
+  foundation: "foundation_school",
 } as const;
 
 export type CollectionName = (typeof COLLECTIONS)[keyof typeof COLLECTIONS];

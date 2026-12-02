@@ -151,7 +151,7 @@ async function leaderLogin(id: string, secret: string): Promise<LoginResult> {
     cookieOptions()
   );
   store.set(TENANT_COOKIE, tenantId, { path: "/", maxAge: YEAR, sameSite: "lax" });
-  redirect(`/teams/${unit._id}`);
+  redirect("/dashboard");
 }
 
 /** Sign out — clear the session and any per-device caller identity. */

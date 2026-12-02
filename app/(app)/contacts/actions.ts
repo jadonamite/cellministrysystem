@@ -62,6 +62,7 @@ export async function logOutcome(input: LogOutcomeInput): Promise<LogOutcomeResu
   revalidatePath("/contacts");
   revalidatePath("/follow-ups");
   revalidatePath("/dashboard");
+  revalidatePath("/outreach");
   return { ok: true };
 }
 
@@ -90,5 +91,6 @@ export async function deleteContact(id: string): Promise<DeleteContactResult> {
   revalidatePath("/contacts");
   revalidatePath("/follow-ups");
   revalidatePath("/dashboard");
+  revalidatePath("/outreach");
   return { ok: true };
 }
