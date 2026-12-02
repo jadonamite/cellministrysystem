@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { PillLink } from "@/components/ui/kit/PillButton";
 import { GoldDot } from "./front/GoldDot";
 import Image from "next/image";
@@ -61,6 +61,10 @@ function SwingPanel({ index, tone, still, children }: { index: number; tone: "pa
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
   const rotate = useTransform(scrollYProgress, [0, 1], [index === 0 ? 0 : 9, 0]);
   const y = useTransform(scrollYProgress, [0, 1], [index === 0 ? 0 : 80, 0]);
+  // The slide row takes touches only once the panel has landed; before that a swipe scrolls the page.
+  const land = (v: number) => ref.current?.toggleAttribute("data-landed", still || v >= 0.97);
+  useMotionValueEvent(scrollYProgress, "change", land);
+  useEffect(() => { land(scrollYProgress.get()); });
   return (
     <div ref={ref} className="swing-slot">
       <motion.div

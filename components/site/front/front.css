@@ -75,6 +75,7 @@
   box-shadow: 0 -20px 50px -24px rgb(4 6 26 / 0.35);
 }
 .swing-paper { background: var(--z-paper); border: 1px solid var(--z-hair); }
+.swing-slot:not([data-landed]) .swing-panel ul { pointer-events: none; }
 .swing-midnight { background: var(--z-midnight); color: var(--z-cream); --pill-bg: var(--z-cream); --pill-fg: var(--z-ink); }
 @media (prefers-reduced-motion: reduce) { .swing-slot { position: static; height: auto; min-height: 70svh; } }
 

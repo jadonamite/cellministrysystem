@@ -43,6 +43,12 @@
 .pill:disabled { opacity: 0.45; cursor: not-allowed; }
 .pill:focus-visible { outline: 3px solid var(--pill-accent); outline-offset: 3px; }
 
+/* Large pill: for the one main action on a screen. */
+.pill-lg { height: 56px; padding: 4px 60px 4px 26px; font-size: 17px; }
+.pill-lg .pill-chip { width: 40px; height: 40px; right: 8px; }
+.pill-lg:hover:not(:disabled), .pill-lg:focus-visible { padding: 4px 26px 4px 60px; }
+.pill-lg:hover:not(:disabled) .pill-chip, .pill-lg:focus-visible .pill-chip { right: calc(100% - 48px); }
+
 /* Plain pill, no chip: even padding, only the fill changes on hover. */
 .pill-bare, .pill-bare:hover:not(:disabled), .pill-bare:focus-visible { padding: 4px 20px; }
 

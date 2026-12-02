@@ -12,7 +12,7 @@ export function HeroNav() {
       <Link href="/" aria-label="BLWZONEG home" className="inline-flex min-h-11 items-center">
         <Wordmark />
       </Link>
-      <PillLink href="/login" variant="glass" style={{ ["--pill-fg" as string]: "#fff" }}>Sign in</PillLink>
+      <PillLink href="/login" variant="glass" className="pill-lg" style={{ ["--pill-fg" as string]: "#fff" }}>Sign in</PillLink>
     </nav>
   );
 }
